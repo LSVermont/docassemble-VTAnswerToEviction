@@ -25,8 +25,8 @@ id: edde interview_short_title
 code: |
   interview_short_title = "Eviction Answer"
 ---
-code: |
-  al_interview_languages = ["en", "es"]  
+#code: |
+#  al_interview_languages = ["en", "es"]  
 ---
 default screen parts:
   navigation bar html: |
@@ -46,17 +46,17 @@ sections:
   - review_eviction_answer: Review your answers
   - section_eviction_answer_download: Download, print, deliver, and file
 ---
-language: es
-sections:
-  - section_eviction_answer_intro: Empezar
-  - section_eviction_answer_can_i: ¿Debería presentar una respuesta?
-  - section_eviction_answer_you: Sobre usted
-  - section_eviction_answer_other: Sobre su arrendador
-  - section_eviction_answer_case: Sobre su caso judicial
-  - section_eviction_answer_tenancy: Sobre su arrendamiento
-  - section_eviction_answer_defenses: Reclamaciones y defensas
-  - review_eviction_answer: Revisar sus respuestas
-  - section_eviction_answer_download: Descargar, imprimir, entregar y presentar  
+#language: es
+#sections:
+#  - section_eviction_answer_intro: Empezar
+#  - section_eviction_answer_can_i: ¿Debería presentar una respuesta?
+#  - section_eviction_answer_you: Sobre usted
+#  - section_eviction_answer_other: Sobre su arrendador
+#  - section_eviction_answer_case: Sobre su caso judicial
+#  - section_eviction_answer_tenancy: Sobre su arrendamiento
+#  - section_eviction_answer_defenses: Reclamaciones y defensas
+#  - review_eviction_answer: Revisar sus respuestas
+#  - section_eviction_answer_download: Descargar, imprimir, entregar y presentar  
 ---
 id: edde user role
 code: |
@@ -601,7 +601,7 @@ buttons:
   - Exit: exit
     url: https://motenanthelp.org/
 ---
-id: yep file an answer
+id: yes file an answer
 question: |
   % if person_answering == "tenant":
   Tenants in your situation usually {file} an {answer}
@@ -611,7 +611,7 @@ question: |
 subquestion: |
   % if person_answering == "tenant":
   % if tenant_got_summons:
-  You said that you got the {Summons} and {Petition} by 
+  You said that you got the Summons and Complaint by 
   % if method_of_summons_service['sheriff']:
   personal delivery.
   % elif method_of_summons_service['certified_mail']:
@@ -620,23 +620,24 @@ subquestion: |
   mail and posting.
   % endif
   
-  In your situation, most tenants file an answer.  An answer is a document that you file with the court to respond to the landlord's petition.  You can explain why you shouldn't be evicted in an answer.
+  In your situation, most tenants file an answer. An answer is a document that you file with the court to respond to the landlord's petition. You can explain why you shouldn't be evicted in an answer.
   % else:
-  You said you do not know if you got the {Summons} and {Petition}.  You should try to find out if you received the Summons and Petition to determine whether you should file an Answer.  An Answer makes it easier to defend against an eviction, but if you file an Answer in a case where you were not served the Summons and Petition, you could end up owing the landlord money.
+  You said you do not know if you got the Summons and Complaint. You should try to find out if you received the Summons and Complaint to determine whether you should file an Answer. An Answer makes it easier to defend against an eviction, but if you file an Answer in a case where you were not served the Summons and Complaint, you could end up owing the landlord money.
   % endif
 
   Filing an answer may:
 
-  * Stop your {eviction}, or
-  * Lower the amount that you need to pay your landlord, or
-  * both.
+  * stop your {eviction}
+  * give you more time
+  * lower the amount that you need to pay your landlord, or
+  * all of the above.
 
-  The rest of the questions on this website will complete your
+  The rest of the questions in this tool will complete your
   answer.
   
   % else:
   % if tenant_got_summons:
-  You said that the tenant got the {Summons} and {Petition} by
+  You said that the tenant got the Summons and Complaint by
   % if method_of_summons_service['sheriff']:
   personal delivery.
   % elif method_of_summons_service['certified_mail']:
@@ -657,7 +658,7 @@ subquestion: |
   * Lower the amount that the tenant needs to pay their landlord, or
   * both.
 
-  The rest of the questions on this website will complete the tenant's
+  The rest of the questions in this tool will complete the tenant's
   answer.
   % endif
 continue button field: recommend_filing_answer
@@ -671,7 +672,6 @@ code: |
   landlord_problems_section = True
 
 ---
-### not changing "you" reference language on this question because it appears before selection of person_answering
 id: basic questions intro screen
 decoration: form-lineal
 question: | 
@@ -702,23 +702,25 @@ continue button field: al_intro_screen
 ---
 id: you can do it affirmation
 question: |
-  ${ users[0].familiar() }, you can do this!
+  To keep in mind...
 subquestion: |
-  It takes most people about **30 minutes** to use this website. But you can 
-  save your work and come back at any time.
+  ${ users[0].name.first }, it may take you about **xx minutes** to use this tool. 
+  
+  - You can make an account to save your work and come back at any time.
 
-  Just answer the questions on each screen as well as you can. Make sure
-  to tell the truth.
+  - You will have a chance to review and edit your answers before you finish.
 
-  At the end you will have customized documents, ready to {file} in court.
+  - At the end you will have customized documents, ready to {file} in court.
 continue button field: greet_user
 ---
 id: how to answer
-decoration: info-circle
+#decoration: info-circle
 question: |
   About this interview
 subquestion: |
-  **What's this about?**: This is a place to tell your side of the story about you, 
+  NEED TO EDIT THIS INTO OUR OWN WORDS
+  
+  This is a place to tell your side of the story about you, 
   your landlord, and why they want to evict you.
 
   Your answers complete your **{answer|Eviction Answer}** form and any other forms that you need.
@@ -744,13 +746,13 @@ subquestion: |
   1. The {Summons} from the court
   1. The Landlord's {petition}
   1. The eviction {notice}
-  1. Your {lease}
+  1. Your {lease}/rental agreement
 
   If you can't find a document, it is okay to keep going. Just do your best to answer
   the questions from what you remember.
 continue button field: eviction_defender_intro
-buttons:
-  - I agree: continue
+#buttons:
+#  - I agree: continue
 ---
 id: case type kickout for answer
 only sets: case_type_kickout
