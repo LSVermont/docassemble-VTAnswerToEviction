@@ -337,7 +337,7 @@ content: |
 id: defense_estoppel_illegality_template
 template: defense_estoppel_illegality_template
 subject: | 
-  Landlord is estopped from enforcement of the lease because it has violated Missouri law
+  Landlord is estopped from enforcement of the lease because it has violated Vermont law
 content: |
   "Estopped" means that a landlord should be prevented from benefiting from a lease if a landlord already violated the law.
 ---
@@ -1338,7 +1338,7 @@ review:
       ${ end_accordion() }
     show if: defense_breach_of_habitability
   - raw html: |
-      ${ start_accordion('Landlord is estopped from enforcement of the lease because it has violated Missouri law') }
+      ${ start_accordion('Landlord is estopped from enforcement of the lease because it has violated Vermont law') }
     show if: defense_estoppel_illegality
   - note: |
       "Estopped" means that the landlord should be prevented from benefiting from a lease if the landlord already violated the law.
@@ -2196,7 +2196,7 @@ review:
       ${ end_accordion() }
     show if: not defense_breach_of_habitability
   - raw html: |
-      ${ start_accordion('Landlord is estopped from enforcement of the lease because it has violated Missouri law') }
+      ${ start_accordion('Landlord is estopped from enforcement of the lease because it has violated Vermont law') }
     show if: not defense_estoppel_illegality
   - note: |
       "Estopped" means that the landlord should be prevented from benefiting from a lease if the landlord already violated the law.

@@ -4,14 +4,11 @@ metadata:
   short title: |
     Motion to Continue
   title url: |
-    https://www.lsmo.org/
+    https://www.vtcourtforms.org/
   tags:
     - HO-02-00-00-00
   authors:
-    - Quinten Steenhuis
-    - Toby Fey
-    - Ian Eisaman
-    - Mia Bonardi
+    - Authors
 ---
 id: main interview order
 comment: |
@@ -139,42 +136,16 @@ code: |
 id: basic questions intro screen
 decoration: form-lineal
 question: |
-  File a {Motion} to {continuance|Continue} in an {Eviction|Eviction Case}: Missouri Tenant Help
+  File a {Motion} to {continuance|Continue} in an {Eviction|Eviction Case}: VTCourtForms
 subquestion: |
-  Missouri Tenant Help can help you complete and download forms  in 3 steps:
+  VTCourtForms can help you complete and download forms in 3 steps:
 
   
-  Step 1. Fill in your form.
+  Step 1. 
   
-  Step 2. Preview the completed form.
-    
-  % if form_approved_for_email_filing:  
-  Step 3. Email the form to the court using this secure website and save copies
-  for yourself for later reference.  
-  % elif al_form_type in ['starts_case','existing_case','appeal']:
-  Step 3. Download and print the final form. **You will need to deliver it
-  to the court on your own.**
-  % else:
-  Step 3. Download and print the final form. **You will need to deliver it 
-  on your own.**
-  % endif
-  
-  This site is not a {attorney|lawyer}. If you would like a lawyer, find [a Missouri legal aid provider](https://www.lsmo.org/).  If you are outside Missouri, find your [your local
-  legal aid provider](https://www.lsc.gov/what-legal-aid/find-legal-aid).
-  
-  Tap the {green words} in any screen for a definition or more information.
-  
-  You can also click an underlined link with a triangle next to it to see more information.
-  ${ collapse_template(collapsible_info_template) }
-  
-  % if chat_partners_available().help:
-  Live help is currently available in this interview. Click the speech bubble
-  (:comment-alt:) in the navigation bar to connect to a live advocate for help.
-  % endif
-  
-  ${ display_template(about_page_contents, scrollable=True, collapse=True) }  
+
 fields:
-  - To continue, you must accept our [terms of use](https://www.lsmo.org/node/15/web-site-privacy-policy): acknowledged_information_use
+  - To continue, you must accept our [terms of use](https://vtlawhelp.org/vtcourtforms/terms-of-use): acknowledged_information_use
     datatype: checkboxes
     none of the above: False    
     minlength: 1

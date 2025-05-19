@@ -15,7 +15,7 @@ metadata:
   tags:
     - HO-00-00-00-00
   authors:
-    - Quinten Steenhuis
+    - Authors
 ---
 mandatory: True
 comment: |
@@ -48,10 +48,10 @@ code: |
 ---
 code: |
   # This controls the default state in address field questions
-  AL_DEFAULT_STATE = "MO"
+  AL_DEFAULT_STATE = "VT"
 ---
 code: |
-  github_repo_name =  'docassemble-MOHudEvictionProject'
+  github_repo_name =  'docassemble-VTAnswerToEviction'
 ---
 code: |
   interview_short_title = "Postpone your eviction hearing"
@@ -60,7 +60,7 @@ code: |
   al_form_type = "existing_case" 
 ---
 code: |
-  AL_ORGANIZATION_TITLE = "Legal Services of Eastern Missouri"
+  AL_ORGANIZATION_TITLE = "VTCourtForms"
 ---
 code: |
   user_started_case = False

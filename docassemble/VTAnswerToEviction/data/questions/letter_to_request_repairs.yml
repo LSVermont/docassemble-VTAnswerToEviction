@@ -37,7 +37,7 @@ default screen parts:
 ---
 id: github_repo_name
 code: |
-  github_repo_name =  'docassemble-MOHUDEvictionProject'
+  github_repo_name =  'docassemble-VTAnswerToEviction'
 ---
 id: logo
 objects:
@@ -49,15 +49,15 @@ code: |
 ---
 id: AL_DEFAULT_STATE
 code: |  
-  AL_DEFAULT_STATE = "MO"
+  AL_DEFAULT_STATE = "VT"
 ---
 id: AL_ORGANIZATION_TITLE
 code: |
-  AL_ORGANIZATION_TITLE = "Missouri Tenant Help"
+  AL_ORGANIZATION_TITLE = "VTCourtForms"
 ---
 id: AL_ORGANIZATION_HOMEPAGE
 code: |
-  AL_ORGANIZATION_HOMEPAGE = "https://motenanthelp.org/"
+  AL_ORGANIZATION_HOMEPAGE = "https://vtlawhelp.org/"
 ---
 modules:
   - docassemble.ALToolbox.llms
@@ -68,10 +68,10 @@ metadata:
   short title: >-
     Repair request
   description: |-
-    If you are a Missouri tenant, you can use this interview to help you
+    If you are a Vermont tenant, you can use this interview to help you
     write a letter to your landlord to get repairs made to your home.
   can_i_use_this_form: |
-    You can use this interview if you are a Missouri tenant.
+    You can use this interview if you are a Vermont tenant.
   before_you_start: |
     Before you start, you need to know:
 
@@ -79,24 +79,23 @@ metadata:
     - The problems in your home that need to be fixed
   languages:
     - en
-    - es
   authors:
-    - Quinten Steenhuis
+    - Authors
   maturity: production
   estimated_completion_minutes: 10
   estimated_completion_delta: 5
-  help_page_url: https://motenanthelp.org
+  help_page_url: https://vtlawhelp.org/vtcourtforms
   LIST_topics: 
     - HO-05-01-00-00
   tags: 
     - HO-05-01-00-00
-  jurisdiction: NAM-US-US+MO
+  jurisdiction: NAM-US-US+VT
   review_date: 2024
   typical_role: "plaintiff"
   al_weaver_version: "1.10.2"
   generated_on: "2024-07-30"
   update_notes: |
-    New as of July 2024. This is a general letter and does not depend on specific law.
+    None
 ---
 code: |
   al_form_requires_digital_signature = False
@@ -107,7 +106,7 @@ code: |
 ---
 code: |
   # This controls the default state in address field questions
-  AL_DEFAULT_STATE = "MO"
+  AL_DEFAULT_STATE = "VT"
 ---
 code: |
   interview_short_title = "Write a Letter to request repairs"
