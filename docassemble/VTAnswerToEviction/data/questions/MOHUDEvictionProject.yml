@@ -1,4 +1,3 @@
-
 ---
 id: edde include
 include:
@@ -113,7 +112,7 @@ code: |
   store_variables_snapshot(
       persistent=True,
       data={
-          "start_time": start_time(timezone = 'America/Chicago'),
+          "start_time": start_time(timezone = 'America/New_York'),
           "person_answering": showifdef("person_answering"),
           "is_right_to_counsel": showifdef("is_right_to_counsel"),
           "posting_warning": showifdef("posting_warning"),
@@ -133,7 +132,7 @@ code: |
           "defenses_list": showifdef("defenses_list"),
           "review_to_discovery_duration": review_to_discovery_duration.minutes,
           "assembled_documents": assembled_documents,
-          "download_time": current_datetime(timezone = 'America/Chicago'),
+          "download_time": current_datetime(timezone = 'America/New_York'),
           "discovery_to_final_duration": discovery_to_final_duration.minutes,
           "total_interview_duration": total_interview_duration.minutes,
           "reached_interview_end": True
@@ -143,15 +142,15 @@ code: |
 ---
 id: snapshot_user_information_time
 code: |
-  snapshot_user_information_time = current_datetime(timezone = 'America/Chicago')
+  snapshot_user_information_time = current_datetime(timezone = 'America/New_York')
 ---
 id: beginning_to_user_information_duration
 code: |
-  beginning_to_user_information_duration = date_difference(starting=start_time(timezone = 'America/Chicago'),ending = snapshot_user_information_time)
+  beginning_to_user_information_duration = date_difference(starting=start_time(timezone = 'America/New_York'),ending = snapshot_user_information_time)
 ---
 id: snapshot_case_information_time
 code: |
-  snapshot_case_information_time = current_datetime(timezone = 'America/Chicago')
+  snapshot_case_information_time = current_datetime(timezone = 'America/New_York')
 ---
 id: user_to_case_information_duration
 code: |
@@ -159,7 +158,7 @@ code: |
 ---
 id: snapshot_review_time
 code: |
-  snapshot_review_time = current_datetime(timezone = 'America/Chicago')
+  snapshot_review_time = current_datetime(timezone = 'America/New_York')
 ---
 id: case_to_review_duration
 code: |
@@ -167,7 +166,7 @@ code: |
 ---
 id: snapshot_discovery_time
 code: |
-  snapshot_discovery_time = current_datetime(timezone = 'America/Chicago')
+  snapshot_discovery_time = current_datetime(timezone = 'America/New_York')
 ---
 id: review_to_discovery_duration
 code: |
@@ -175,11 +174,11 @@ code: |
 ---
 id: discovery_to_final_duration
 code: |
-  discovery_to_final_duration = date_difference(starting=snapshot_discovery_time, ending = current_datetime(timezone = 'America/Chicago') )
+  discovery_to_final_duration = date_difference(starting=snapshot_discovery_time, ending = current_datetime(timezone = 'America/New_York') )
 ---
 id: total_interview_duration
 code: |
-  total_interview_duration = date_difference(starting=start_time(timezone = 'America/Chicago'),ending = current_datetime(timezone = 'America/Chicago') )
+  total_interview_duration = date_difference(starting=start_time(timezone = 'America/New_York'),ending = current_datetime(timezone = 'America/New_York') )
 ---
 id: defenses_list
 comment: |
@@ -245,7 +244,7 @@ code: |
   store_variables_snapshot(
     persistent=True, 
     data={
-        "start_time": start_time(timezone = 'America/Chicago'),
+        "start_time": start_time(timezone = 'America/New_York'),
         "reached_interview_end": False
       },
   )
@@ -256,7 +255,7 @@ code: |
   store_variables_snapshot(
     persistent=True,
     data={
-        "start_time": start_time(timezone = 'America/Chicago'),
+        "start_time": start_time(timezone = 'America/New_York'),
         "person_answering": showifdef("person_answering"),
         "is_right_to_counsel": showifdef("is_right_to_counsel"),
         "posting_warning": showifdef("posting_warning"),
@@ -275,7 +274,7 @@ code: |
   store_variables_snapshot(
     persistent=True,
     data={
-        "start_time": start_time(timezone = 'America/Chicago'),
+        "start_time": start_time(timezone = 'America/New_York'),
         "person_answering": showifdef("person_answering"),
         "is_right_to_counsel": showifdef("is_right_to_counsel"),
         "posting_warning": showifdef("posting_warning"),
@@ -299,7 +298,7 @@ code: |
   store_variables_snapshot(
     persistent=True,
     data={
-        "start_time": start_time(timezone = 'America/Chicago'),
+        "start_time": start_time(timezone = 'America/New_York'),
         "person_answering": showifdef("person_answering"),
         "is_right_to_counsel": showifdef("is_right_to_counsel"),
         "posting_warning": showifdef("posting_warning"),
@@ -327,7 +326,7 @@ code: |
   store_variables_snapshot(
       persistent=True,
       data={
-          "start_time": start_time(timezone = 'America/Chicago'),
+          "start_time": start_time(timezone = 'America/New_York'),
           "person_answering": showifdef("person_answering"),
           "is_right_to_counsel": showifdef("is_right_to_counsel"),
           "posting_warning": showifdef("posting_warning"),
@@ -675,41 +674,20 @@ code: |
 ### not changing "you" reference language on this question because it appears before selection of person_answering
 id: basic questions intro screen
 decoration: form-lineal
-question: |
-  Answer and defend against an {eviction}: Missouri Tenant Help
-subquestion: |
-  Missouri Tenant Help can help you complete and download forms in 3 steps:
+question: | 
+  **VERY ROUGH DRAFT TO CUSTOMIZE FOR VT --- ${interview_short_title} in Vermont**
+subquestion: |   
+  <p>${ intro_vtcourtforms_3_steps }</p>
+  
+  <i class="fas fa-file-text fa-2x"></i> This tool will produce a completed xxxx for Vermont courts. It is used when yyyyyy
+  
+  <i class="fas fa-clock fa-2x"></i> It may take you 45 minutes to complete this.
 
-  
-  Step 1. Answer the questions that are asked.  
-  
-  Step 2. Preview the completed forms.  
-  
-  % if form_approved_for_email_filing:  
-  Step 3. Email the forms to the court using this secure website and save copies
-  for yourself for later reference.  
-  % elif al_form_type in ['starts_case','existing_case','appeal']:
-  Step 3. Download and print the final forms. **You will need to deliver the forms
-  to the court on your own.**
-  % else:
-  Step 3. Download and print the final forms. **You will need to deliver the forms 
-  on your own.**
-  % endif
-  
-  This site is not a {attorney|lawyer}. If you would like a lawyer, find [a Missouri legal aid provider](https://www.lsmo.org/).  If you are outside Missouri, find your [your local
-  legal aid provider](https://www.lsc.gov/what-legal-aid/find-legal-aid).
-  
-  Tap the {green words} in any screen for a definition or more information.
-  
-  You can also click an underlined link with a triangle next to it to see more information.
-  ${ collapse_template(collapsible_info_template) }
- 
-  % if chat_partners_available().help:
-  Live help is currently available in this interview. Click the speech bubble
-  (:comment-alt:) in the navigation bar to connect to a live advocate for help.
-  % endif
-  
-  ${ display_template(about_page_contents, scrollable=True, collapse=True) }
+  <i class="fas fa-circle-info fa-2x"></i> It is free to use this program. This site is not a lawyer. Visit our [VTLawHelp.org website](https://vtlawhelp.org/) for legal information.
+
+  Learn about the eviction process on the [VTLawHelp.org website](https://vtlawhelp.org/evictions).
+
+  <p>${ intro_vtcourtforms_created_by }</p>
 fields:
   - To continue, you must accept the terms of use: acknowledged_information_use
     datatype: checkboxes

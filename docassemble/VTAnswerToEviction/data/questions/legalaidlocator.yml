@@ -14,14 +14,11 @@ metadata:
   short title: |
     LAL
   title url: |
-    https://motenantassistance.org/
+    https://vtlawhelp.org/
   tags:
     - HO-02-00-00-00
   authors:
-    - Quinten Steenhuis
-    - Toby Fey
-    - Ian Eisaman
-    - Mia Bonardi
+    - Authors
 ---
 id: locate legal aid program
 mandatory: True
@@ -45,5 +42,5 @@ code: |
 ---
 id: AL_DEFAULT_STATE
 code: |
-  AL_DEFAULT_STATE = "Missouri"
+  AL_DEFAULT_STATE = "Vermont"
 ---

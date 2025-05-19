@@ -10,14 +10,11 @@ metadata:
   short title: |
     File a Motion
   title url: |
-    https://motenanthelp.org/
+    https://vtlawhelp.org/
   tags:
     - HO-02-00-00-00
   authors:
-    - Quinten Steenhuis
-    - Toby Fey
-    - Ian Eisaman
-    - Mia Bonardi
+    - Authors
 ---
 id: file a motion order
 mandatory: True
@@ -365,30 +362,11 @@ subquestion: |
 id: basic questions intro screen
 decoration: form-lineal
 question: |
-  File a Motion: Missouri Tenant Help
+  File a Motion: VTCourtForms
 subquestion: |
-  Missouri Tenant Help can help you complete and download forms in 3 steps:
+  VTCourtForms can help you complete and download forms in 3 steps:
 
-  Step 1. Answer the questions that are asked.  
-  
-  Step 2. Preview the completed forms.  
-  
-  Step 3. Download and print the final forms. **You will need to deliver the forms that you complete.**
-  
-  This site is not a lawyer. If you would like a lawyer, find [a Missouri legal aid provider](https://www.lsmo.org/). If you are outside Missouri, find your [your local
-  legal aid provider](https://www.lsc.gov/what-legal-aid/find-legal-aid).
-  
-  Tap the {green words} in any screen for a definition or more information.
-  
-  You can also click an underlined link with a triangle next to it to see more information.
-  ${ collapse_template(collapsible_info_template) }
-  
-  % if chat_partners_available().help:
-  Live help is currently available in this interview. Click the speech bubble
-  (:comment-alt:) in the navigation bar to connect to a live advocate for help.
-  % endif
-  
-  ${ display_template(about_page_contents, scrollable=True, collapse=True) }
+  Step 1. 
 fields:
   - To continue, you must accept the terms of use: acknowledged_information_use
     datatype: checkboxes
