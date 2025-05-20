@@ -222,8 +222,7 @@ question: |
   % endif
 subquestion: |
   A landlord and tenant can agree to "settle" an eviction case, which means an agreement to stop the eviction.
-  
-  <iframe width="480" height="270" src="https://www.powtoon.com/embed/fzjDGEV2MRU/" frameborder="0" allowfullscreen></iframe>
+
 fields:
   - label: |
       % if person_answering == "tenant":
@@ -1048,8 +1047,8 @@ subquestion: |
 
   If:
 
-  1. You are a member of a protected class, and
-  2. The reason you are being treated differently or denied housing is 
+  1. you are a member of a protected class, and
+  2. the reason you are being treated differently or denied housing is 
      **because** of your protected class,
 
   Discrimination law protects you from:
@@ -1058,16 +1057,16 @@ subquestion: |
 
   If:
 
-  1. The tenant is a member of a protected class, and
-  2. The reason the tenant is being treated differently or denied housing is 
+  1. the tenant is a member of a protected class, and
+  2. the reason the tenant is being treated differently or denied housing is 
      **because** of their protected class,
 
   Discrimination law protects the tenant from:
   % endif
   
-  * Being treated differently,
-  * Being denied housing, or
-  * Being unfairly evicted.
+  * being treated differently,
+  * being denied housing, or
+  * being unfairly evicted.
 fields:
   - label: |
       % if person_answering == 'tenant':

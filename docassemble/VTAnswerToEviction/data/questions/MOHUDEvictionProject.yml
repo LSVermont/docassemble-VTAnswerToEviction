@@ -76,12 +76,12 @@ code: |
 
   signpost_service_of_process
   nav.set_section("section_eviction_answer_download")  
-  signature_date
+
   if other_parties[0].service_method == "email":
     other_parties[0].service_email
   elif other_parties[0].service_method in ["mail", "hand"]:
     other_parties[0].service_address.address
-    
+  signature_date  
   review_eviction_answer
   track_review
 
@@ -100,13 +100,13 @@ code: |
 
   signpost_service_of_process
   nav.set_section("section_eviction_answer_download")  
-  signature_date
+
   if other_parties[0].service_method == "email":
     other_parties[0].service_email
   elif other_parties[0].service_method in ["mail", "hand"]:
     other_parties[0].service_address.address
 
-
+  signature_date
   docket_review_conclusion
   set_progress(100)
   store_variables_snapshot(

@@ -828,11 +828,13 @@ content: |
 id: service method
 generic object: ALIndividual
 question: |
+  Serving the other party
+subquestion: |
   % if other_parties[0].attorney.there_are_any:
   % if person_answering == "tenant":
-  ${ x } is represented by attorney ${ x.attorney }. When somebody is represented by an {attorney}, the attorney must be served.
+  ${ x } is represented by attorney ${ x.attorney }. When somebody is represented by an {attorney}, the attorney must be "served" with the documents you give to the court.
   % else:
-  ${ x } is represented by attorney ${ x.attorney }. When somebody is represented by an {attorney}, the attorney must be served.
+  ${ x } is represented by attorney ${ x.attorney }. When somebody is represented by an {attorney}, the attorney must be "served" with the documents you give to the court.
   % endif
   % else:
   % if person_answering == "tenant":
@@ -1451,7 +1453,7 @@ subquestion: |
   
   **2. Print the forms.** You may be able to use a printer at a public library or the county law library.
   
-  **3. Deliver the forms to:**
+  **3. Email, mail or deliver the forms to:**
   
   % if other_parties[0].attorney.there_are_any: 
   Plaintiff's attorney: ${ other_parties[0].attorney[0].name }
@@ -1503,15 +1505,13 @@ subquestion: |
  
   ${ al_user_bundle.send_button_html(show_editable_checkbox=True) }
 
-  ${ only_once_review_widget() }
-  
-  <iframe width="480" height="270" src="https://www.powtoon.com/embed/bUGsl5GXhsp/" frameborder="0" allowfullscreen></iframe>
+#  ${ only_once_review_widget() }
   
 progress: 100
 ---
 id: eviction_defender_post_interview_instructions
 objects:
-  - eviction_defender_post_interview_instructions: ALDocument.using(title="Instructions", filename="eviction_helper_next_steps.docx", enabled=True, has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
+  - eviction_defender_post_interview_instructions: ALDocument.using(title="NEXT STEPS - Instructions for filing these forms with the court and other party", filename="eviction_helper_next_steps.docx", enabled=True, has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
 ---
 id: eviction_motion_to_continue_attachment
 objects:
@@ -1556,7 +1556,7 @@ content: |
   Terms of use ...
 ---
 id: signpost service of process
-decoration: clipboard-check
+#decoration: clipboard-check
 question: |
   You are almost done!
 subquestion: |
