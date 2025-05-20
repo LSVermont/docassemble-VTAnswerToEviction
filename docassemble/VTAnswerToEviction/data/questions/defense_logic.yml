@@ -252,18 +252,18 @@ depends on:
 id: duress
 question: |
   % if person_answering == "tenant":
-  Did the landlord unfairly pressure you to enter this lease?
+  Did the landlord unfairly pressure you to enter this rental agreement?
   % else: 
-  Did the landlord unfairly pressure the tenant to enter this lease?
+  Did the landlord unfairly pressure the tenant to enter this rental agreement?
   % endif
 subquestion: |
   ${ collapse_template(unfair_duress_explanation_template) }
 fields:
   - label: |
       % if person_answering == "tenant":
-      Did the landlord unfairly pressure you to enter this lease?
+      Did the landlord unfairly pressure you to enter this rental agreement?
       % else: 
-      Did the landlord unfairly pressure the tenant to enter this lease?
+      Did the landlord unfairly pressure the tenant to enter this rental agreement?
       % endif
     field: unfair_duress
     datatype: yesnoradio
@@ -298,16 +298,16 @@ code: |
 id: landlord lied
 question: |
   % if person_answering == "tenant":
-  Did your landlord tell you something that was not true to get you to enter this lease?
+  Did your landlord tell you something that was not true to get you to enter this lease / rental agreement?
   % else:
-  Did the landlord tell the tenant something that was not true to get them to enter this lease?
+  Did the landlord tell the tenant something that was not true to get them to enter this lease / rental agreement?
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  If your landlord tricked you into this lease by telling you
+  If your landlord tricked you into this rental agreement by telling you
   something that was not true, you may have a {defense}.
   % else:
-  If the tenant's landlord tricked them into this lease by telling them
+  If the tenant's landlord tricked them into this rental agreement by telling them
   something that was not true, they may have a {defense}.
   % endif
   
@@ -315,9 +315,9 @@ subquestion: |
 fields:
   - label: |
       % if person_answering == "tenant":
-      Did your landlord make any false promises to you to get you to enter this lease?
+      Did your landlord make any false promises to you to get you to enter this lease / rental agreement?
       % else: 
-      Did the landlord make any false promises to the tenant to get them to enter this lease?
+      Did the landlord make any false promises to the tenant to get them to enter this lease / rental agreement?
       % endif
     field: false_promises_exists
     datatype: yesnoradio
@@ -336,7 +336,7 @@ template: false_promise_example_template
 subject: |
   What counts as a false promise?
 content: |
-  If your landlord told you something that got you to enter the lease and
+  If your landlord told you something that got you to enter the rental agreement and
   what they said was not true, it may be a false promise.
 
   For example:
@@ -462,7 +462,7 @@ fields:
       code: |
         has_written_lease
   - label: |
-      Is there a part of the {lease} that allows the landlord to charge the late fee?
+      Is there a part of the lease / rental agreement that allows the landlord to charge the late fee?
     field: late_fees_lease_provision
     datatype: yesnomaybe
     show if: 
@@ -471,7 +471,7 @@ fields:
       code: |
         has_written_lease
   - label: |
-      Do the late fees charged by the landlord comply with the lease provision?
+      Do the late fees charged by the landlord comply with the rental agreement provision?
     field: late_fee_doesnt_comply_with_lease
     datatype: noyesmaybe
     show if: 
@@ -550,7 +550,7 @@ depends on:
 ---
 id: had foreclosure
 question: |
-  Did the bank ever foreclose on this home?
+  Did the bank ever foreclose on this rental unit?
 fields:
   - label: |
       % if person_answering == "tenant":
@@ -588,17 +588,17 @@ if: |
   trial_court.classification.strip() != "Class 1"
 question: |
   % if person_answering == "tenant":
-  Did your landlord ever sell the house while you were a tenant at this address?
+  Did your landlord ever sell the building while you were a tenant at this address?
   % else:
-  Did the landlord ever sell the house while the tenant lived at this address?
+  Did the landlord ever sell the building while the tenant lived at this address?
   % endif
   
 fields:
   - label: |
       % if person_answering == "tenant":
-      Was your house sold to a new landlord while you lived in it?
+      Was your building sold to a new landlord while you lived in it?
       % else:
-      Was the tenant's house sold to a new landlord while they lived in it?
+      Was the tenant's building sold to a new landlord while they lived in it?
       % endif
     datatype: yesnomaybe
     field: previous_landlord_sold_property
@@ -622,16 +622,16 @@ if: |
   trial_court.classification.strip() == "Class 1"
 question: |
   % if person_answering == "tenant":
-  Did your landlord ever sell the house while you were living at this address?
+  Did your landlord ever sell the building while you were living at this address?
   % else:
-  Did the landlord ever sell the house while the tenant was living at this address?
+  Did the landlord ever sell the building while the tenant was living at this address?
   % endif
 fields:
   - label: |
       % if person_answering == "tenant":
-      Was your house sold to a new landlord while you lived in it?
+      Was your building sold to a new landlord while you lived in it?
       % else: 
-      Was the house sold to a new landlord while the tenant lived in it?
+      Was the building sold to a new landlord while the tenant lived in it?
       % endif
     field: previous_landlord_sold_property
     datatype: yesnomaybe
@@ -691,11 +691,11 @@ question: |
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  It may help to look at your lease to answer this question.
+  It may help to look at your rental agreement to answer this question.
   
   If you do not have it, do your best to answer from your memory.
   % else:
-  It may help to look at the tenant's lease to answer this question.
+  It may help to look at the tenant's rental agreement to answer this question.
   % endif
   
 
@@ -752,9 +752,9 @@ fields:
       - ${ number_of_units_in_building_text['four_or_more'] }: four_or_more
   - label: |
       % if person_answering == "tenant":
-      What kind of lease do you have?
+      What kind of lease / rental agreement do you have?
       % else:
-      What kind of lease does the tenant have?
+      What kind of lease / rental agreement does the tenant have?
       % endif
     field: kind_of_lease_agreement
     input type: radio
@@ -763,21 +763,21 @@ fields:
       - ${ lease_type_text['periodic'] }: periodic
       - ${ lease_type_text['no_written_lease'] }: no_written_lease
       - ${ lease_type_text['dont_know'] }: dont_know
-  - What day does the lease end?: fixed_period_end_date
+  - What day does the rental agreement end?: fixed_period_end_date
     datatype: date
     show if:
       variable: kind_of_lease_agreement
       is: fixed_period
   - label: |
-      **Self-extending leases.**
+      **Self-extending leases / rental agreements.**
 
-      Some leases include a term that says the lease will automatically renew
-      or that it will turn into a month-to-month lease when the term ends.
+      Some rental agreements include a term that says it will automatically renew
+      or that it will turn into a month-to-month rental agreement when the term ends.
 
       For example: _"a new tenancy from month-to-month shall be created between Landlord and Tenant...,"_
-      or: _"This lease shall automatically renew for successive terms ... unless..."_
+      or: _"This rental agreement shall automatically renew for successive terms ... unless..."_
 
-      Does this lease include a {term} like that?
+      Does this rental agreement include a {term} like that?
     label above field: True
     show if:
       variable: kind_of_lease_agreement
@@ -810,14 +810,14 @@ variable name: lease_type_text
 use objects: True
 data:
   fixed_period:
-    question: A lease for a fixed period of time (like 1 year)
-    document: A lease for a fixed period of time (like 1 year)   
+    question: A rental agreement for a fixed period of time (like 1 year)
+    document: A rental agreement for a fixed period of time (like 1 year)   
   periodic:
-    question: A month-to-month, week-to-week or other lease that automatically renews
-    document: A month-to-month, week-to-week or other lease that automatically renews
+    question: A month-to-month, week-to-week or other rental agreement that automatically renews
+    document: A month-to-month, week-to-week or other rental agreement that automatically renews
   no_written_lease:
-    question: No written lease
-    document: No written lease
+    question: No written rental agreement
+    document: No written rental agreement
   dont_know:
     question: Unknown
     document: Unknown
@@ -1240,7 +1240,7 @@ fields:
     field: excessive_rent
     datatype: yesnoradio
 ---
-id: petition requirements - rent amount
+id: Complaint requirements - rent amount
 question: |
   % if person_answering == "tenant":
   How much rent does your landlord say that you owe?
@@ -1249,37 +1249,37 @@ question: |
   % endif
 subquestion: |
   % if tenant_got_summons:
-  Look at the Petition to answer this question.
+  Look at the Complaint to answer this question.
 
   Look for a line that looks something like this:
 
   [FILE ComplaintRentAmount.png, 100%]
 
-  The landlord's petition may look different.
+  The landlord's Complaint may look different.
   % endif
 fields:
   - label: |
       % if person_answering == "tenant":
-      Does the {petition} say what amount of rent you owe?
+      Does the Complaint say what amount of rent you owe?
       % else:
-      Does the {petition} say what amount of rent the tenant owes?
+      Does the Complaint say what amount of rent the tenant owes?
       % endif 
     field: petition_states_rent_amount
     datatype: yesnoradio
   - label: |
       % if person_answering == "tenant":
-      How much does the Landlord's Petition say that you owe **in rent**?
+      How much does the Landlord's Complaint say that you owe **in rent**?
       % else:
-      How much does the Landlord's Petition say that the tenant owes **in rent**?
+      How much does the Landlord's Complaint say that the tenant owes **in rent**?
       % endif 
     field: rent_amount_owed
     datatype: currency
     show if: petition_states_rent_amount
   - label: |
       % if person_answering == "tenant":
-      Does the petition say you owe an amount **other** than rent?  (Not including attorney fees and {court costs|costs from the eviction case}.)
+      Does the Complaint say you owe an amount **other** than rent?  (Not including attorney fees and {court costs|costs from the eviction case}.)
       % else:
-      Does the petition say the tenant owes an amount **other** than rent? (Not including attorney fees and {court costs|costs from the eviction case}.)
+      Does the Complaint say the tenant owes an amount **other** than rent? (Not including attorney fees and {court costs|costs from the eviction case}.)
       % endif 
     field: other_charges_alleged
     datatype: yesnomaybe
@@ -1289,9 +1289,9 @@ fields:
 id: rent separated from other charges
 question: |
   % if person_answering == "tenant":
-  Does the {petition} separate the amount you owe in rent from other charges?
+  Does the Complaint separate the amount you owe in rent from other charges?
   % else:
-  Does the {petition} separate the amount the tenant owes in rent from other charges?
+  Does the Complaint separate the amount the tenant owes in rent from other charges?
   % endif
 fields:
   - Are rent charges separated from other charges: petition_separates_nonrent
@@ -1307,7 +1307,7 @@ code: |
 ---
 id: notice to terminate
 question: |
-  Notice to terminate tenancy
+  Notice to Vacate
 subquestion: |
   % if person_answering == "tenant":
   Your landlord must give you a notice to end your tenancy
@@ -1398,31 +1398,31 @@ data:
 id: lease requirement for notice
 question: |
   % if person_answering == "tenant":
-  Notice requirements in your lease
+  Notice requirements in your lease / rental agreement
   % else:
-  Notice requirements in the tenant's lease
+  Notice requirements in the tenant's lease / rental agreement
   % endif
 subquestion: |
   % if person_answering == "tenant": 
-  Look at the lease to answer this question. If you do not have
-  the lease in front of you, do your best to answer from memory.
+  Look at your rental agreement to answer this question. If you do not have
+  it in front of you, do your best to answer from memory.
   %endif
 
-  Most leases will include a specific amount of notice that the landlord
+  Most rental agreements will include a specific amount of notice that the landlord
   must give the tenant before filing an eviction case. For example:
   it may say that you must act to fix any problem they notify you about
-  within 7, 10, or 30 days. In the lease, look for a section labeled
+  within 7, 10, or 30 days. In the rental agreement, look for a section labeled
   "Termination," "Notice" or "Default."
 fields:
-  - Does the lease say how much {notice} the landlord must give to the tenant?: lease_says_how_much_notice
+  - Does the rental agreement say how much {notice} the landlord must give to the tenant?: lease_says_how_much_notice
     datatype: yesnomaybe
   - label: |
-      **Summarize the notice amount from the lease.**
+      **Summarize the notice amount from the rental agreement.**
       
       For example:
 
       you can write "30 days" or "the end of next rental period,"
-      depending on what the lease says.
+      depending on what the rental agreement says.
     label above field: True
     field: notice_required_by_lease
     datatype: area
@@ -1430,13 +1430,13 @@ fields:
     show if: lease_says_how_much_notice
   - label: |
       % if person_answering == "tenant":
-      **Did the landlord give you the amount of notice required by the lease?**
+      **Did the landlord give you the amount of notice required by the rental agreement?**
 
       % if notice_to_terminate_includes_specific_day == "specific_day":
       Earlier, you said you got ${ (termination_of_tenancy_date - received_notice_date).days } days notice.
       % endif
       % else:
-      **Did the landlord give the tenant the amount of notice required by the lease?**
+      **Did the landlord give the tenant the amount of notice required by the rental agreement?**
 
       % if notice_to_terminate_includes_specific_day == "specific_day":
       Earlier, you said the tenant got ${ (termination_of_tenancy_date - received_notice_date).days } days notice.
@@ -1493,40 +1493,40 @@ code: |
 ---
 id: lease attached to petition
 question: |
-  Is a copy of the lease attached to the petition?
+  Is a copy of the rental agreement attached to the Complaint?
 fields:
-  - "Is the lease attached to the Landlord's Petition?": lease_attached
+  - "Is the rental agreement attached to the Landlord's Complaint?": lease_attached
     datatype: yesnoradio
 ---
-id: petition requirements - terms of lease
+id: Complaint requirements - terms of lease
 question: |
   % if person_answering == "tenant":
-  Does the petition say what the terms of your rental agreement are?
+  Does the Complaint say what the terms of your rental agreement are?
   % else:
-  Does the petition say what the terms of the tenant's rental agreement are?
+  Does the Complaint say what the terms of the tenant's rental agreement are?
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  With the Landlord's Petition, your landlord must have either:
+  With the Landlord's Complaint, your landlord must have either:
   
-   1. attached a copy of the lease, or
+   1. attached a copy of the rental agreement, or
    2. written a summary of your rental agreement, including the monthly rent, the kind of agreement (year to year or {month-to-month lease|month to month}), and the day rent is due.
   % else: 
-    With the Landlord's Petition, the tenant's landlord needs to either:
+    With the Landlord's Complaint, the tenant's landlord needs to either:
   
-   1. attach a copy of the lease, or
+   1. attach a copy of the rental agreement, or
    2. write a summary of the tenant's rental agreement, including the monthly rent, the kind of agreement (year to year or {month-to-month lease|month to month}), and the day rent is due.
   % endif
   
-  You said that a copy of the lease is not attached to the petition.
+  You said that a copy of the rental agreement is not attached to the Complaint.
   
-  A rental summary in the petition may look like this:
+  A rental summary in the Complaint may look like this:
 
   [FILE ComplaintTerms.png, 100%]
 fields:
   - note: |
       <h2 class="h4">Summary of rental agreement</h2>
-      The Petition should include a summary of the rental agreement. It should include 
+      The Complaint should include a summary of the rental agreement. It should include 
       at least:
 
       * The rent amount,
@@ -1546,25 +1546,25 @@ fields:
       code: |
         has_written_lease == False or lease_attached == False
 ---
-id: petition requirements - periods due
+id: Complaint requirements - periods due
 question: |
   % if person_answering == "tenant":
-  Does the petition say the amount you owe for each month?
+  Does the Complaint say the amount you owe for each month?
   % else: 
-  Does the petition say the amount the tenant owes for each month?
+  Does the Complaint say the amount the tenant owes for each month?
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  The Landlord's Petition must say what months you allegedly owe rent for.
+  The Landlord's Complaint must say what months you allegedly owe rent for.
   % else: 
-  The Landlord's Petition must say what months the tenant allegedly owes rent for.
+  The Landlord's Complaint must say what months the tenant allegedly owes rent for.
   % endif
 fields:
   - label: |
       % if person_answering == "tenant":
-      Does the {petition} say a specific amount for each month your landlord says you owe rent?
+      Does the Complaint say a specific amount for each month your landlord says you owe rent?
       % else:
-      Does the {petition} say a specific amount for each month the landlord says the tenant owes rent?
+      Does the Complaint say a specific amount for each month the landlord says the tenant owes rent?
       % endif 
     field: petition_states_rent_periods
     datatype: yesnomaybe
@@ -1575,14 +1575,14 @@ if: |
 code: |
   petition_states_rent_periods = False
 ---
-id: petition requirements - demand
+id: Complaint requirements - demand
 question: |
-  Does the Petition say that the landlord demanded rent?
+  Does the Complaint say that the landlord demanded rent?
 subquestion: |
   % if person_answering == "tenant":
-  The Landlord's Petition must say that the "landlord demanded rent", meaning that the landlord told you that you had to pay rent or leave.
+  The Landlord's Complaint must say that the "landlord demanded rent", meaning that the landlord told you that you had to pay rent or leave.
   % else:
-  The Landlord's Petition must say that the "landlord demanded rent", meaning that the landlord told the tenant that they had to pay rent or leave.
+  The Landlord's Complaint must say that the "landlord demanded rent", meaning that the landlord told the tenant that they had to pay rent or leave.
   % endif
   
   The Demand may look like this, but can have different language:
@@ -1603,9 +1603,9 @@ help:
   label: |
     How do I find this?
   content: |
-    This information can be found on the **Docket** or the **Petition**.
+    This information can be found on the **Docket** or the **Complaint**.
     
-    (TODO: Insert information to help user locate this information on the Docket and Petition)
+    (TODO: Insert information to help user locate this information on the Docket and Complaint)
 fields:
   - "": is_rent_sought
     datatype: yesno
@@ -1799,9 +1799,9 @@ fields:
 id: warranty of habitability
 question: |
   % if person_answering == "tenant":
-  Does your home have any of the problems listed below?
+  Does your rental agreement have any of the problems listed below?
   % else: 
-  Does the tenant's home have any of the problems listed below?
+  Does the tenant's rental agreement have any of the problems listed below?
   % endif
 subquestion: |
   ${ collapse_template(bad_conditions_explanation_template) }
@@ -1856,7 +1856,7 @@ question: |
 subquestion: |
   Answer this question if there are other violations that you know about. The previous questions asked about the most important violations, but this question is intended to allow you to add any other legal violations that you know about.
   
-  For example, some cities and towns require a landlord have an occupancy permit to rent a home. The occupancy permit is a document that says the home is safe to live in.
+  For example, some cities and towns require a landlord have an occupancy permit to rent a rental unit. The occupancy permit is a document that says the rental unit is safe to live in.
   
   It is OK to answer "None of the above".
 fields:
@@ -1897,8 +1897,8 @@ template: estoppel_explanation_template
 subject: |
   What other laws does a landlord have to follow?
 content: |
-  Some cities and towns require a landlord have an occupancy permit to rent a home.
-  The occupancy permit is a document that says the home is safe to live in.
+  Some cities and towns require a landlord have an occupancy permit to rent a rental unit.
+  The occupancy permit is a document that says the rental unit is safe to live in.
 
   If you are not sure, it is OK to leave this question blank.
 ---
@@ -2019,19 +2019,19 @@ id: bad_conditions_explanation_template
 template: bad_conditions_explanation_template
 subject: |
   % if person_answering == "tenant":
-  Why does the condition of my house matter?
+  Why does the condition of my building matter?
   % else: 
-  Why does the condition of the tenant's house matter?
+  Why does the condition of the tenant's building matter?
   % endif
 content: |
   % if person_answering == "tenant":
-  Your landlord may owe you money if there are problems in your home. The money your landlord owes you might
+  Your landlord may owe you money if there are problems in your rental unit. The money your landlord owes you might
   mean you do not owe part or all of the rent your landlord says you owe.
   
-  Problems in your home may give you a claim for **Breach of {Implied Warranty of Habitability}** 
+  Problems in your rental unit may give you a claim for **Breach of {Implied Warranty of Habitability}** 
   if the condition of your home affected your life, health, or safety, and made the dwelling {uninhabitable living condition|uninhabitable} in whole or in part.
   % else: 
-  The landlord may owe the tenant money if there are problems in their home. The money the landlord owes the tenant might
+  The landlord may owe the tenant money if there are problems in their rental unit. The money the landlord owes the tenant might
   mean they do not owe part or all of the rent the landlord says the tenant owes.
   
   Problems in the tenant's home may give them a claim for **Breach of {Implied Warranty of Habitability}** 

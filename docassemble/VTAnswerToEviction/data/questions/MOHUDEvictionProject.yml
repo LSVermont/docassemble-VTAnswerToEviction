@@ -885,7 +885,7 @@ code: |
   eviction_answer_attachment.enabled = not motion_to_set_aside_attachment.enabled
 ---
 id: signpost claims and defenses section
-decoration: user-shield
+#decoration: user-shield
 question: |
   Claims and defenses
 subquestion: |
