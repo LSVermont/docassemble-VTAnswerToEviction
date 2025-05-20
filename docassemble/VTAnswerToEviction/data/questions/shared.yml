@@ -229,24 +229,7 @@ question: |
 subquestion:  |
   You have already told us about ${ other_parties.complete_elements() }.
   
-  % if tenant_got_summons and petition_available:
-    If you have the {Summons} and {Petition}, the name of each {Plaintiff} is listed
-    in the box labeled "Plaintiff".
-    
-    [FILE ComplaintCaptionPlaintiff.png, 100%]
-    
-    ${ collapse_template(find_other_plaintiffs_template) }
-
-  % else:
-    You can find the name of each {Plaintiff} in the "Parties and Attorneys" tab 
-    on [Case.net](https://www.courts.mo.gov/cnet).
-
-    If Case.net lists "Doing business as" but not
-    another plaintiff you can answer "no" to this question.
-    
-    ${ collapse_template(find_other_plaintiffs_template) }
-  
-  % endif
+  [FILE VTsummons_plaintiffs.png, 100%]
 fields:
   - Is there another {Plaintiff}?: other_parties.there_is_another
     datatype: yesnomaybe
@@ -272,21 +255,11 @@ Content: |
 ---
 id: Landlord representation
 question: |
-  Does ${ other_parties[i] } have an attorney?
+  Does ${ other_parties[i] } have a lawyer?
 subquestion: |
-  % if tenant_got_summons and petition_available:
-    If the landlord is represented by an attorney, then the attorney's name and address will be in the box next to the Landlord's name.
-  
-  [FILE MOSummonsPlaintiffAttorney.png, 100%]
-  
-  ${ collapse_template(find_plaintiff_attorney_representation_template) }
-  
-  % else:
-    You can find out if the landlord is represented by an attorney in the "Parties and Attorneys" tab on [Case.net](https://www.courts.mo.gov/cnet).
-  
-    ${ collapse_template(find_plaintiff_attorney_representation_template) }
-  
-  % endif
+    If the landlord is represented by an attorney, then the attorney's name and address will be found on the court papers where???.
+
+    You can check the courts' public portal if you need to.
 fields:
   - Is ${ other_parties[i] } represented by an {attorney}?: other_parties[i].attorney.there_are_any
     datatype: yesnoradio
@@ -320,20 +293,6 @@ sets:
   - other_parties[i].attorney[j].name.suffix
 question: |
   What is the name of ${ other_parties[i] }'s {attorney}?
-subquestion: |
-  % if tenant_got_summons and petition_available: 
-  If the landlord is represented by an attorney, then the attorney's name and address will be in the box next to the Landlord's name.
-  
-  [FILE MOSummonsPlaintiffAttorney.png, 100%]
-  
-  ${ collapse_template(find_plaintiff_attorney_name_template) }
-  
-  % else: 
-  You can find the name and address of the landlord's attorney in the "Parties and Attorneys" tab on [Case.net](https://www.courts.mo.gov/cnet).
-  
-  ${ collapse_template(find_plaintiff_attorney_name_template) }
-  
-  % endif
 fields:
   - code: |
       other_parties[i].attorney[j].name_fields()
@@ -376,9 +335,9 @@ question: |
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  Write the **Vermont** address that you are being evicted from.
+  Write the Vermont address that you are being evicted from.
   % else:
-  Write the **Vermont** address that the tenant is being evicted from.
+  Write the Vermont address that the tenant is being evicted from.
   % endif
 fields:
   - code: |
@@ -522,23 +481,11 @@ question: |
   What is the tenant's landlord's name?
   % endif
 subquestion: |
+  Look at the Summons and Complaint, and write the name of the ${ ordinal(i) } "Plaintiff" exactly as it is written on the Summons and Complaint.   
+    
+  If you don't enter the landlord's name as seen on the court papers, it might be a bit tricky for the court staff to put your answer in the right place. If you need to, use the courts' public portal to find how to spell their name or company name.
 
-    If the landlord's name isn't right, it might be a bit tricky for the court person to put your answer in the right spot, so it is best to find this information on Case.net. But, if you know the name they used on the court papers, you can just write it down without checking online.
-    
-    % if tenant_got_summons and petition_available:
-    Look at the {Summons} and {Petition}, and write the name of the ${ ordinal(i) } "Plaintiff" exactly as it is written on the Summons and Petition.
-    
-    [FILE ComplaintCaptionPlaintiff.png, 100%]
-
-    ${ collapse_template(find_landlord_name_on_casenet_template) }
-    
-    % else:
-    
-    ${ collapse_template(find_landlord_name_on_casenet_template) }
-    
-    % endif
-    
-
+  [FILE VTsummons_plaintiffs.png, 100%]
 
 fields:
   - label: |
@@ -604,7 +551,7 @@ template: warn_picture_is_example_template
 content: |
   <div class="alert alert-warning" role="alert">
     <i class="fas fa-exclamation-triangle"></i>
-    <strong>Important</strong>: the picture above is just a sample. Make sure you are looking at the results on Case.net for your case.
+    <strong>Important</strong>: the picture above is just a sample.
   </div>
 ---
 id: use case net for online docket
@@ -613,36 +560,21 @@ only sets: use_case_net_for_online_docket
 continue button field: use_case_net_for_online_docket
 question: |
   % if person_answering == "tenant":
-  Use Case.net to lookup your case
+  Use the courts' public portal to lookup your case
   % else:
-  Use Case.net to lookup the tenant's case
+  Use the courts' public portal to lookup the tenant's case
   % endif
 subquestion: |
   % if not (tenant_got_summons and petition_available):
-  You said you don't have the {Summons} and {Petition} with you. 
+  You said you don't have the Summons and Complaint with you. 
   % endif
 
-  You can use Case.net to help answer some questions on this website. You can check the landlord's name and other information, like the court date and the case number online.
+  You can use the courts' public portal to help answer some questions on this website. You can check the landlord's name and other information, like the court date and the case number online.
 
-  Case.net is a free website from the xxx Court. You do not need an
-  account for Case.net.
-
-  Using Case.net is optional, but it can help you answer the questions more
+  It is optional, but it can help you answer the questions more
   accurately.
   
-  To use Case.net to answer questions in this interview, you need to:
-
-  1. Click the button below to open a search page on Case.net with your address
-     and court name filled in.
-  1. Find your case name in the search results and open it.
-
-  You will need both this website and the Case.net website open at the same time. You will
-  need to switch back and forth between the two windows.
-
-  Look for your eviction case in the search results. Click the link with the case number for your case to see the details about your case. If you do not see your case, try a different
-  search.
-
-  ${ action_button_html(formatted_casenet_url, label="Search Case.net in a new window", icon="up-right-from-square") }
+  ...
 ---
 id: docket number
 comment: |
@@ -703,43 +635,39 @@ content: |
 
   ${ warn_picture_is_example_template }
 ---
-###################### PETITION REVIEW ######################
+###################### COMPLAINT REVIEW ######################
 id: Petition_introduction
 question: |
   % if person_answering == "tenant":
-  Did you get a Summons and Petition?
+  Did you get a Summons and Complaint?
   % else:
-  Did the tenant get a Summons and Petition?
+  Did the tenant get a Summons and Complaint?
   % endif
 subquestion: |
-  The Summons will look like this:
+  The Summons may look like this redacted example:
  
   [CENTER]
-  [FILE MOSummons.png]
+  [FILE VTsummons.png]
  
-  The Petition looks different in some counties, but it may look like this:
+  The Complaint may look like this redacted example:  NEED TO DO THE VT VERSION
  
   [CENTER]
   [FILE ComplaintForm.png]
-under: |  
-  This video explains the Summons.
-  
-  <iframe width="480" height="270" src="https://www.powtoon.com/embed/dvKxPdVmlhD/" frameborder="0" allowfullscreen></iframe>
   
 fields:
   - label: |
       % if person_answering == "tenant":
-      I got a copy of the {Summons} and {Petition}
+      I got a copy of the Summons and Complaint
       % else:
-      Did the tenant get a copy of the {Summons} and {Petition}?
+      Did the tenant get a copy of the Summons and Complaint?
       % endif
     field: tenant_got_summons
     datatype: yesnomaybe
   - label: |
       % if person_answering == "tenant":
-      How did you get the Summons and Petition?
+      How did you get the Summons and Complaint?
       % else:
-      How did the tenant get the Summons and Petition?
+      How did the tenant get the Summons and Complaint?
       % endif
     field: method_of_summons_service
     datatype: checkboxes
@@ -750,7 +678,7 @@ fields:
       - ${ method_of_summons_service_text["left"] }: left
       - ${ method_of_summons_service_text["sheriff"] }: sheriff
       - ${ method_of_summons_service_text["other_delivery"] }: other_delivery
-      - "Some other method of getting the petition": other
+      - "Some other method of getting the Complaint": other
     none of the above: False
     show if: tenant_got_summons
   - label: |
@@ -764,11 +692,11 @@ fields:
     show if: tenant_got_summons
   - note: |
       % if person_answering == "tenant":
-      **You may want to stop and get the Summons and Petition now.** It can help you answer
+      **You may want to stop and get the Summons and Complaint now.** It can help you answer
       the questions on this website more accurately. If you cannot easily get it,
       it is OK to keep going.
       % else: 
-      **The tenant may want to stop and get the Summons and Petition now.** It can help them answer
+      **The tenant may want to stop and get the Summons and Complaint now.** It can help them answer
       the questions on this website more accurately. If they cannot easily get it,
       it is OK to keep going.
       % endif
@@ -820,9 +748,9 @@ data:
       It was handed to the tenant by the landlord or somebody other than the sheriff
   other:
     question: >-
-      Some other method of getting the petition
+      Some other method of getting the Complaint
     document: >-
-      Some other method of getting the petition
+      Some other method of getting the Complaint
 ---
 id: other tenants
 question: |
@@ -830,13 +758,13 @@ question: |
 subquestion: |
   In an eviction case, tenants are called Defendants. Defendants are listed underneath the {Plaintiff|Plaintiffs}.
   % if person_answering == "tenant":
-  Your name and address should be included as a Defendant.
+  Your name should be included as a Defendant.
   % else:
-  The tenant's name and address should be included as a Defendant.
+  The tenant's name should be included as a Defendant.
   % endif
   % if tenant_got_summons and petition_available:
   
-  [FILE ComplaintCaptionDefendant.png, 100%]
+  [FILE VTsummons_defendants.png, 100%]
   
   % endif
 
@@ -871,7 +799,7 @@ content: |
 ## Consider adding petition date example from complaint
 id: petition_date 
 question: |
-  When did the {Plaintiff} {file} their {petition} in this case?
+  When did the {Plaintiff} {file} their Complaint in this case?
 subquestion: |
   Using [Case.net](https://www.courts.mo.gov/cnet), you can find the filing date on the "Case Header" tab.
 
@@ -1323,9 +1251,9 @@ fields:
     datatype: yesnoradio
   - label: |
       % if person_answering == "tenant":
-      Did you have enough time to ask questions or disagree with the Plaintiff's petition?
+      Did you have enough time to ask questions or disagree with the Plaintiff's Complaint?
       % else: 
-      Did the tenant have enough time to ask questions or disagree with the Plaintiff's petition?
+      Did the tenant have enough time to ask questions or disagree with the Plaintiff's Complaint?
       % endif
     field: enough_time 
     datatype: yesnoradio
