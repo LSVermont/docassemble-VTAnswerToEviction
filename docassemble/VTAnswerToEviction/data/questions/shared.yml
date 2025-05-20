@@ -796,14 +796,13 @@ content: |
 
   ${ warn_picture_is_example_template }
 ---
-## Consider adding petition date example from complaint
 id: petition_date 
 question: |
   When did the {Plaintiff} {file} their Complaint in this case?
 subquestion: |
-  Using [Case.net](https://www.courts.mo.gov/cnet), you can find the filing date on the "Case Header" tab.
-
-  ${ collapse_template(find_petition_date_on_casenet_template) }
+  You can find the filing date in the upper-right corner of your court papers.
+  
+  [FILE VTsummons_courtstamp.png, 100%]
   
 fields:
   - Date: petition_date
