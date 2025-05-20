@@ -1,5 +1,4 @@
 ---
-id: edde include
 include:
   - shared.yml
 ---
@@ -17,11 +16,11 @@ metadata:
   al_weaver_version: "1.7.0"
   generated on: "2022-09-08"
 ---
-id: edde modules
+id:  modules
 modules:
   - docassemble.ALToolbox.al_income
 ---
-id: edde interview_short_title
+id:  interview_short_title
 code: |
   interview_short_title = "Eviction Answer"
 ---
@@ -34,7 +33,7 @@ default screen parts:
     ${ get_language_list_dropdown(al_interview_languages,current=al_user_language, extra_class="text-dark", icon="fa-solid fa-language fa-xl" ) }
     % endif
 ---
-id: edde sections block
+id:  sections block
 sections:
   - section_eviction_answer_intro: Getting started
   - section_eviction_answer_can_i: Should you file an Answer?
@@ -58,7 +57,7 @@ sections:
 #  - review_eviction_answer: Revisar sus respuestas
 #  - section_eviction_answer_download: Descargar, imprimir, entregar y presentar  
 ---
-id: edde user role
+id:  user role
 code: |
   user_role = user_ask_role = "defendant"
 ---
@@ -398,9 +397,9 @@ code: |
   set_progress(25)
   ######### About your court case
   nav.set_section("section_eviction_answer_case")
-  trial_court.county
-  trial_court.circuit
-  trial_court.name
+  user_selected_county
+  if defined("user_selected_county"):
+    trial_court.address.county
 
   original_hearing_date
   if original_hearing_date_past:
