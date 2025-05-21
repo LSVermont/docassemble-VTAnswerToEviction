@@ -158,12 +158,11 @@ depends on:
   - petition_states_terms_of_lease
   - petition_states_rent_periods
   - petition_states_demand_made
-  - trial_court.circuit
   - petition_separates_nonrent
   - has_written_lease
 code: |
   if eviction_reason["nonpayment of rent"] and tenant_got_summons:
-    if petition_alleges_nonrent or not petition_states_rent_amount or (not has_written_lease and not petition_states_terms_of_lease) or (has_written_lease and not lease_attached and not petition_states_terms_of_lease) or not petition_states_rent_periods or not petition_states_demand_made or (trial_court.circuit == 21 and not petition_separates_nonrent):
+    if petition_alleges_nonrent or not petition_states_rent_amount or (not has_written_lease and not petition_states_terms_of_lease) or (has_written_lease and not lease_attached and not petition_states_terms_of_lease) or not petition_states_rent_periods or not petition_states_demand_made:
       defense_rent_pleading_requirement = True
     else:
       defense_rent_pleading_requirement = False
@@ -549,7 +548,7 @@ depends on:
 ---
 id: had foreclosure
 question: |
-  Did the bank ever foreclose on this rental unit?
+  Did the bank ever foreclose on the building?
 fields:
   - label: |
       % if person_answering == "tenant":
@@ -579,12 +578,8 @@ depends on:
   - previous_landlord_sold_property
   - notice_of_sale_provided_new_landlord
   - notice_contains_sale_document
-  - trial_court.classification
 ---
 id: new owner facts for non-class 1 counties
-depends on: trial_court.classification
-if: |
-  trial_court.classification.strip() != "Class 1"
 question: |
   % if person_answering == "tenant":
   Did your landlord ever sell the building while you were a tenant at this address?
@@ -616,9 +611,6 @@ fields:
     show if: notice_of_sale_provided_new_landlord
 ---
 id: new owner facts for class 1 counties
-depends on: trial_court.classification
-if: |
-  trial_court.classification.strip() == "Class 1"
 question: |
   % if person_answering == "tenant":
   Did your landlord ever sell the building while you were living at this address?
@@ -1267,9 +1259,9 @@ fields:
     datatype: yesnoradio
   - label: |
       % if person_answering == "tenant":
-      How much does the Landlord's Complaint say that you owe **in rent**?
+      How much does the landlord's Complaint say that you owe **in rent**?
       % else:
-      How much does the Landlord's Complaint say that the tenant owes **in rent**?
+      How much does the landlord's Complaint say that the tenant owes **in rent**?
       % endif 
     field: rent_amount_owed
     datatype: currency
@@ -1494,7 +1486,7 @@ id: lease attached to petition
 question: |
   Is a copy of the rental agreement attached to the Complaint?
 fields:
-  - "Is the rental agreement attached to the Landlord's Complaint?": lease_attached
+  - "Is the rental agreement attached to the landlord's Complaint?": lease_attached
     datatype: yesnoradio
 ---
 id: Complaint requirements - terms of lease
@@ -1506,12 +1498,12 @@ question: |
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  With the Landlord's Complaint, your landlord must have either:
+  With the landlord's Complaint, your landlord must have either:
   
    1. attached a copy of the rental agreement, or
    2. written a summary of your rental agreement, including the monthly rent, the kind of agreement (year to year or {month-to-month lease|month to month}), and the day rent is due.
   % else: 
-    With the Landlord's Complaint, the tenant's landlord needs to either:
+    With the landlord's Complaint, the tenant's landlord needs to either:
   
    1. attach a copy of the rental agreement, or
    2. write a summary of the tenant's rental agreement, including the monthly rent, the kind of agreement (year to year or {month-to-month lease|month to month}), and the day rent is due.
@@ -1535,9 +1527,9 @@ fields:
       val("has_written_lease") === false || val("lease_attached") === false    
   - label: |
       % if person_answering == "tenant":
-      Does the {petition|Landlord's Petition} include a summary of your rental agreement?
+      Does the {petition|landlord's Petition} include a summary of your rental agreement?
       % else:
-      Does the {petition|Landlord's Petition} include a summary of the tenant's rental agreement?
+      Does the {petition|landlord's Petition} include a summary of the tenant's rental agreement?
       % endif 
     field: petition_states_terms_of_lease
     datatype: yesnomaybe
@@ -1554,9 +1546,9 @@ question: |
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  The Landlord's Complaint must say what months you allegedly owe rent for.
+  The landlord's Complaint must say what months you allegedly owe rent for.
   % else: 
-  The Landlord's Complaint must say what months the tenant allegedly owes rent for.
+  The landlord's Complaint must say what months the tenant allegedly owes rent for.
   % endif
 fields:
   - label: |
@@ -1579,9 +1571,9 @@ question: |
   Does the Complaint say that the landlord demanded rent?
 subquestion: |
   % if person_answering == "tenant":
-  The Landlord's Complaint must say that the "landlord demanded rent", meaning that the landlord told you that you had to pay rent or leave.
+  The landlord's Complaint must say that the "landlord demanded rent", meaning that the landlord told you that you had to pay rent or leave.
   % else:
-  The Landlord's Complaint must say that the "landlord demanded rent", meaning that the landlord told the tenant that they had to pay rent or leave.
+  The landlord's Complaint must say that the "landlord demanded rent", meaning that the landlord told the tenant that they had to pay rent or leave.
   % endif
   
   The Demand may look like this, but can have different language:
@@ -1589,7 +1581,7 @@ subquestion: |
   [FILE ComplaintDemand.png, 100%]
  
 fields:
-  - "Does the {petition|Landlord's Petition} say the landlord demanded rent?": petition_states_demand_made
+  - "Does the {petition|landlord's Petition} say the landlord demanded rent?": petition_states_demand_made
     datatype: yesnomaybe
 ---
 id: is seeking past due rent true
@@ -1752,7 +1744,7 @@ fields:
     datatype: yesnoradio
 ---
 id: pay and stop eviction
-decoration: circle-info
+decoration: exclamation-circle
 question: |
   % if person_answering == "tenant":
   You may be able to {PAY AND STAY|pay and stop the eviction}
