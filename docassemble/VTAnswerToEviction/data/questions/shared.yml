@@ -1043,28 +1043,30 @@ question: |
 subquestion: |
   % if tenant_got_summons and petition_available:
     % if person_answering == "tenant":
-    The {Summons} will say the time and date of your original court hearing?????????
+    Not everyone gets a notice of a "rent-into-court" hearing (DEFINE THIS) right away. If you got a notice for a hearing for rent-into-court, it will will say the time and date of that hearing.
     % else:
-    The {Summons} will say the time and date of the tenant's original court hearing??????????
+    Not everyone gets a notice of a "rent-into-court" hearing (DEFINE THIS) right away. If the tenant got a notice for a hearing for rent-into-court, it will will say the time and date of that hearing.
     % endif
   
   % else:
     % if person_answering == "tenant":
-    Using the courts' public portal, you can find the time and date of your original court hearing.
+    If you got a notice of a "rent-into-court" hearing (DEFINE THIS), you can use the courts' public portal to find the time and date of your court hearing.
     % else:
-    Using the courts' public portal, you can find the time and date of the tenant's original court hearing.
+    If the tenant got a notice of a "rent-into-court" hearing (DEFINE THIS), you can use the courts' public portal to find the time and date of the court hearing.
     % endif
     
   % endif
 fields:
-  - "Date of original hearing": original_hearing_date
+  - "Date of hearing": original_hearing_date
     datatype: date
-  - "Original hearing time": original_hearing_time
+    required: False
+  - "Hearing time": original_hearing_time
     datatype: radio
     choices: 
       - 9:00 AM
       - Other
     default: 9:00 AM
+    required: False
   - Time: other_time
     js show if: |
       val("original_hearing_time") == "Other"
