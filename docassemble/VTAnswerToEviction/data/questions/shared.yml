@@ -141,7 +141,7 @@ content: |
 ---
 id: who is using this interview
 question: |
-  Who is using this website?
+  Who is using this tool?
 fields:
   - I am: person_answering
     datatype: radio
@@ -378,7 +378,7 @@ content: |
   With the tenant's case open on Case.net, click on the "Docket Entries" tab and look for an entry that says "Judgement Entered." The date to the left will be the judgment date.
   % endif
   
-  You results may look like this:
+  Your results may look like this:
   
   [FILE OutcomeAnon.png, 100%]
 
@@ -483,7 +483,7 @@ question: |
 subquestion: |
   Look at the Summons and Complaint, and write the name of the ${ ordinal(i) } "Plaintiff" exactly as it is written on the Summons and Complaint.   
     
-  If you don't enter the landlord's name as seen on the court papers, it might be a bit tricky for the court staff to put your answer in the right place. If you need to, use the courts' public portal to find how to spell their name or company name.
+  If you don't enter the landlord's name as seen on the court papers, it might be a bit tricky for the court staff to put your Answer in the right place. If you need to, use the courts' public portal to find how to spell their name or company name.
 
   [FILE VTsummons_plaintiffs.png, 100%]
 
@@ -569,7 +569,7 @@ subquestion: |
   You said you don't have the Summons and Complaint with you. 
   % endif
 
-  You can use the courts' public portal to help answer some questions on this website. You can check the landlord's name and other information, like the court date and the case number online.
+  You can use the courts' public portal to help answer some questions in this tool. You can check the landlord's name and other information, like the court date and the case number online.
 
   It is optional, but it can help you answer the questions more
   accurately.
@@ -647,12 +647,12 @@ subquestion: |
   The Summons may look like this redacted example:
  
   [CENTER]
-  [FILE VTsummons.png]
+  [FILE VTsummons.png, 60%]
  
   The Complaint may look like this redacted example:  NEED TO DO THE VT VERSION
  
   [CENTER]
-  [FILE ComplaintForm.png]
+  [FILE ComplaintForm.png, 60%]
   
 fields:
   - label: |
@@ -693,11 +693,11 @@ fields:
   - note: |
       % if person_answering == "tenant":
       **You may want to stop and get the Summons and Complaint now.** It can help you answer
-      the questions on this website more accurately. If you cannot easily get it,
+      the questions in this tool more accurately. If you cannot easily get it,
       it is OK to keep going.
       % else: 
       **The tenant may want to stop and get the Summons and Complaint now.** It can help them answer
-      the questions on this website more accurately. If they cannot easily get it,
+      the questions in this tool more accurately. If they cannot easily get it,
       it is OK to keep going.
       % endif
     show if: 
@@ -784,17 +784,13 @@ fields:
 id: find_other_defendants_template
 template: find_other_defendants_template
 subject: |
-  How do I find out if there are other Defendants on Case.net?
+  How do I find out if there are other defendants?
 content: |
   % if person_answering == "tenant":
-    With your case open on [Case.net](https://www.courts.mo.gov/cnet), look for other defendants. Other Defendant's names will be listed directly below yours with the word "Defendent" next to each one.
+    Look at your court papers where it says Defendant(s). Or, use the courts' public portal to look up this information.
   % else:
-    With the tenant's case open on [Case.net](https://www.courts.mo.gov/cnet), look for other defendants. Other Defendant's names will be listed directly below the first tenant's name with the word "Defendent" next to each one.
+    Look at the court papers where it says Defendant(s). Or, use the courts' public portal to look up this information.
   % endif
-  
-  [FILE DocketMultipleDefendants.png, 100%]
-
-  ${ warn_picture_is_example_template }
 ---
 id: petition_date 
 question: |
@@ -1123,30 +1119,24 @@ fields:
 id: original hearing
 question: |
   % if person_answering == "tenant":
-  When is your court {hearing}?
+  Did you get a notice about a court {hearing}?
   % else:
-  When is the tenant's court {hearing}?
+  Did the tenant get a notice about a court {hearing}?
   % endif
 subquestion: |
   % if tenant_got_summons and petition_available:
     % if person_answering == "tenant":
-    The {Summons} will say the time and date of your original court hearing.
+    The {Summons} will say the time and date of your original court hearing?????????
     % else:
-    The {Summons} will say the time and date of the tenant's original court hearing.
+    The {Summons} will say the time and date of the tenant's original court hearing??????????
     % endif
-  
-  [FILE MOSummonsHearingDate.png, 100%]
-  
-  ${ collapse_template(find_original_hearing_on_casenet_template) }
   
   % else:
     % if person_answering == "tenant":
-    Using [Case.net](https://www.courts.mo.gov/cnet), you can find the time and date of your original court hearing on the "Scheduled Hearings and Trials" tab of your case.
+    Using the courts' public portal, you can find the time and date of your original court hearing.
     % else:
-  Using [Case.net](https://www.courts.mo.gov/cnet), you can find the time and date of the tenant's original court hearing on the "Scheduled Hearings and Trials" tab of their case.
+    Using the courts' public portal, you can find the time and date of the tenant's original court hearing.
     % endif
-    
-    ${ collapse_template(find_original_hearing_on_casenet_template) }
     
   % endif
 fields:
@@ -1415,10 +1405,10 @@ subquestion: |
   
   ${ al_court_bundle.as_pdf(key='preview') }
 
-  Click the image to open it in a new tab. Click the "Edit answers" button
+  Click the image to open it in a new tab. Click the "Edit your answers" button
   to edit your answers.
 
-  ${ action_button_html(url_action('review_eviction_answer'), label='Edit answers', color='info') }
+  ${ action_button_html(url_action('review_eviction_answer'), label='Edit your answers', color='info') }
   
   % if person_answering == "tenant":
   Remember to come back to this window to continue and sign your form.
@@ -1449,7 +1439,7 @@ question: |
 subquestion: |
   Thank you, ${users}. The forms are ready to download, print, deliver, and file.
   
-  **1. View and download the forms below.** Click the "Edit answers" button to fix any mistakes.
+  **1. View and download the forms below.** Click the "Edit your answers" button to fix any mistakes.
   
   **2. Print the forms.** You may be able to use a printer at a public library or the county law library.
   
@@ -1490,12 +1480,12 @@ subquestion: |
   
   Deliver and file these forms **as soon as possible**. 
   % if original_hearing_date_past: 
-  The original hearing date on ${ original_hearing_date } was the deadline to file the answer. Ask the court for more time to file the answer by delivering and filing the **Motion for Leave to File Responsive Pleadings**.
+  The original hearing date on ${ original_hearing_date } was the deadline to file the Answer. Ask the court for more time to file the Answer by delivering and filing the **Motion for Leave to File Responsive Pleadings**.
   % else:
   The forms must be delivered and filed by **${ original_hearing_date }**. Bring copies with you to court for the hearing.
   % endif
 
-  ${ action_button_html(url_action('review_eviction_answer'), label='Edit answers', color='info') }
+  ${ action_button_html(url_action('review_eviction_answer'), label='Edit your answers', color='info') }
     
   % if device().is_mobile:
   ${ al_user_bundle.download_list_html(format="pdf") }

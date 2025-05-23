@@ -1,109 +1,141 @@
-############# Need to use VT court info
+############# Need to use VT court info and then remove other court info
 ---
-id: county information
-depends on: users[0].address.address
+id: all_courts object
+objects:
+  - all_courts: ALCourtLoader.using(file_name='docassemble.VTSharedYMLFile:data/sources/courts_list_full.xlsx')
+---
+id: trial_court_index
 code: |
-  users[0].address.address
-  trial_court = ALCourt("trial_court")
-  if not hasattr(users[0].normalized_address(), "county") and users[0].normalized_address().city.lower() in ["st. louis", "saint louis"]:
-    trial_court.county = "St. Louis, City of"
-    trial_court.circuit = 22
-  else:
-    if hasattr(users[0].normalized_address(), "county") and users[0].normalized_address().county in county_dictionary:
-      trial_court.county = users[0].normalized_address().county
-      trial_court.circuit = county_dictionary[trial_court.county]['circuit']
-    else:
-      trial_court.county = trial_court_county_selected
-      trial_court.circuit = county_dictionary[trial_court.county]['circuit']
-  if len(county_dictionary[trial_court.county]["courts"]) == 1:
-    trial_court.location_name = None
-    potential_courts = list()
-  else:
-    potential_courts = list()
-    for index in range(len(county_dictionary[trial_court.county]["courts"])):
-      potential_courts.append({index:county_dictionary[trial_court.county]["courts"][index]["location_name"]})
-  trial_court.division = "Associate Division"
-  trial_court.address.county = trial_court.county
+  trial_court_index = all_courts.matching_courts_in_county(county_name=user_selected_county,search_columns=['division_abbr'],search_string="Family")[0][0]
 ---
-id: trial_court.address
-code: |
-  if len(county_dictionary[trial_court.county]["courts"]) == 1:
-    trial_court.address.address = county_dictionary[trial_court.county]["courts"][0]["address"]
-    trial_court.building_name = county_dictionary[trial_court.county]["courts"][0]["name"]
-    if "unit" in county_dictionary[trial_court.county]["courts"][0]:
-      trial_court.address.unit = county_dictionary[trial_court.county]["courts"][0]["unit"]
-    else:
-      trial_court.address.unit = None
-    trial_court.address.city = county_dictionary[trial_court.county]["courts"][0]["city"]
-    trial_court.address.state = county_dictionary[trial_court.county]["courts"][0]["state"]
-    trial_court.address.zip = county_dictionary[trial_court.county]["courts"][0]["zip"]
-    if "schedule" in county_dictionary[trial_court.county]["courts"][0].keys():
-      trial_court.schedule = county_dictionary[trial_court.county]["courts"][0]["schedule"]
-    else:
-      trial_court.schedule = None
-  else:
-    trial_court.building_name = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["name"]
-    trial_court.address.address = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["address"]
-    if "unit" in county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]:
-      trial_court.address.unit = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["unit"]
-    else:
-      trial_court.address.unit = None
-    trial_court.address.city = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["city"]
-    trial_court.address.state = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["state"]
-    trial_court.address.zip = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["zip"]
-    if "schedule" in county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]:
-      trial_court.schedule = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["schedule"]
-    else:
-      trial_court.schedule = None
-    trial_court.address.location_name= county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["location_name"]
----
-id: caption - docket number and file date
+id: choose a court
 question: |
-  % if person_answering == "tenant":
-  What court is your case in?
-  % else: 
-  What court is the tenant's case in?
-  % endif
+  What county is your case in?
 subquestion: |
-  % if tenant_got_summons and petition_available:
   % if person_answering == "tenant":
-  You can find the:
+    You can find the county on the upper-right of the Summons and Complaint. It is next to the word "Unit."
+
+    [FILE VTsummons_courtstamp.png, 100%]
+
   % else:
-  The tenant can find the:
-  % endif
-  
-  - Name of the court and
-  - Case number
-  
-  at the top of the {Summons}.
-  
-  [FILE MOSummonsCourtNameCaseNumber.png, 100%]
-      
+    You can find the county on the upper-right of the Summons and Complaint. It is next to the word "Unit."
+
+    [FILE VTsummons_courtstamp.png, 100%]
   % endif
 fields:
-  - Court: trial_court.name
-    default: |
-      % if trial_court.circuit:
-      ${ ordinal_number(trial_court.circuit, use_word=False).capitalize() + " Judicial Circuit - " + trial_court.county }
-      % endif
-  - show if: 
-      code: |
-        len(county_dictionary[trial_court.county]["courts"]) > 1
-    note: |
-      There are two courts for eviction cases in your county.  You can find the location name on the summons or on Case.net.
-  - Location Name: trial_court.location_number
-    datatype: radio
-    code: |
-      potential_courts
-    show if: 
-      code: |
-        len(county_dictionary[trial_court.county]["courts"]) > 1
-  - Case Number: docket_number
-    required: False
-    help: |
-      The case number helps the court clerk put your answer in the right file.
-under: |
-  ${ collapse_template(find_case_number_docket_template) }
+  - County: user_selected_county
+    code: sorted(all_courts.unique_column_values('branch') - {"Environmental", "Judicial Bureau"} )
+    #required: False
+---
+
+
+
+
+#---
+#id: county information
+#depends on: users[0].address.address
+#code: |
+#  users[0].address.address
+#  trial_court = ALCourt("trial_court")
+#  if not hasattr(users[0].normalized_address(), "county") and users[0].normalized_address().city.lower() in ["st. louis", "saint louis"]:
+#    trial_court.county = "St. Louis, City of"
+#    trial_court.circuit = 22
+#  else:
+#    if hasattr(users[0].normalized_address(), "county") and users[0].normalized_address().county in county_dictionary:
+#      trial_court.county = users[0].normalized_address().county
+#      trial_court.circuit = county_dictionary[trial_court.county]['circuit']
+#    else:
+#      trial_court.county = trial_court_county_selected
+#      trial_court.circuit = county_dictionary[trial_court.county]['circuit']
+#  if len(county_dictionary[trial_court.county]["courts"]) == 1:
+#    trial_court.location_name = None
+#    potential_courts = list()
+#  else:
+#    potential_courts = list()
+#    for index in range(len(county_dictionary[trial_court.county]["courts"])):
+#      potential_courts.append({index:county_dictionary[trial_court.county]["courts"][index]["location_name"]})
+#  trial_court.division = "Associate Division"
+#  trial_court.address.county = trial_court.county
+#---
+#id: trial_court.address
+#code: |
+#  if len(county_dictionary[trial_court.county]["courts"]) == 1:
+#    trial_court.address.address = county_dictionary[trial_court.county]["courts"][0]["address"]
+#    trial_court.building_name = county_dictionary[trial_court.county]["courts"][0]["name"]
+#    if "unit" in county_dictionary[trial_court.county]["courts"][0]:
+#      trial_court.address.unit = county_dictionary[trial_court.county]["courts"][0]["unit"]
+#    else:
+#      trial_court.address.unit = None
+#    trial_court.address.city = county_dictionary[trial_court.county]["courts"][0]["city"]
+#    trial_court.address.state = county_dictionary[trial_court.county]["courts"][0]["state"]
+#    trial_court.address.zip = county_dictionary[trial_court.county]["courts"][0]["zip"]
+#    if "schedule" in county_dictionary[trial_court.county]["courts"][0].keys():
+#      trial_court.schedule = county_dictionary[trial_court.county]["courts"][0]["schedule"]
+#    else:
+#      trial_court.schedule = None
+#  else:
+#    trial_court.building_name = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["name"]
+#    trial_court.address.address = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["address"]
+#    if "unit" in county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]:
+#      trial_court.address.unit = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["unit"]
+#    else:
+#      trial_court.address.unit = None
+#    trial_court.address.city = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["city"]
+#    trial_court.address.state = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["state"]
+#    trial_court.address.zip = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["zip"]
+#    if "schedule" in county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]:
+#      trial_court.schedule = county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["schedule"]
+#    else:
+#      trial_court.schedule = None
+#    trial_court.address.location_name= county_dictionary[trial_court.county]["courts"][int(trial_court.location_number)]["location_name"]
+---
+#id: caption - docket number and file date
+#question: |
+#  % if person_answering == "tenant":
+#  What court is your case in?
+#  % else: 
+#  What court is the tenant's case in?
+#  % endif
+#subquestion: |
+#  % if tenant_got_summons and petition_available:
+#  % if person_answering == "tenant":
+#  You can find the:
+#  % else:
+#  The tenant can find the:
+#  % endif
+#  
+#  - Name of the court and
+#  - Case number
+#  
+#  at the top-right of the Summons and Complaint next to the word "Unit."
+#  
+#  [FILE VTsummons_courtstamp.png, 100%]
+#      
+#  % endif
+#fields:
+#  - Court: trial_court.name
+#    default: |
+#      % if trial_court.circuit:
+#      ${ ordinal_number(trial_court.circuit, use_word=False).capitalize() + " Judicial Circuit - " + trial_court.county }
+#      % endif
+#  - show if: 
+#      code: |
+#        len(county_dictionary[trial_court.county]["courts"]) > 1
+#    note: |
+#      There are two courts for eviction cases in your county.  You can find the location name on the summons or on Case.net.
+#  - Location Name: trial_court.location_number
+#    datatype: radio
+#    code: |
+#      potential_courts
+#    show if: 
+#      code: |
+#        len(county_dictionary[trial_court.county]["courts"]) > 1
+#  - Case Number: docket_number
+#    required: False
+#    help: |
+#      The case number helps the court clerk put your answer in the right file.
+#under: |
+#  ${ collapse_template(find_case_number_docket_template) }
 ---
 id: reason for eviction
 question: |
@@ -338,13 +370,9 @@ fields:
 id: find_case_type_example_template
 template: find_case_type_example_template
 subject: |
-  Where do I find the case type on Case.net?
+  Where do I find the case type on the courts' public portal?
 content: |
-  Your results may look like this:
-
-  [FILE CaseHeaderType.png, 100%]
-
-  ${ warn_picture_is_example_template }
+  xxxxxxxx
 ---
 id: what_if_i_disagree_template
 template: what_if_i_disagree_template
@@ -362,78 +390,69 @@ content: |
   You will be able to explain why the reason is not true
   later.
 ---
-id: what court are you in
-question: |
-  What county is the court in?
-subquestion: |
-  % if person_answering == "tenant":
-  Most counties have just one court, the same as the county you live in.
-  We couldn't tell what your county is from the address you gave us. Please
-  pick your county from the list.
+#id: what court are you in
+#question: |
+#  What county is the court in?
+#subquestion: |
+#  % if person_answering == "tenant":
+#    You can find the county on the upper-right of the Summons and Complaint.
+#
+#    [FILE VTsummons_courtstamp.png, 100%]
+#
+#  % else:
+#    You can find the county on the upper-right of the Summons and Complaint.
+#
+#    [FILE VTsummons_courtstamp.png, 100%]
+#  % endif
+#  
+#  ${ collapse_template(in_which_county) }
+#fields:
+#  - County: user_selected_county
+#    datatype: dropdown
+#    code: |
+#      county_list
 
-  We will use your county to find the court you need to {file} your answer in.
-
-  If you live in the City of St Louis, pick "City of St Louis" as your
-  county.
-  % else:
-  Most counties have just one court, the same as the county the tenant lives in.
-  We couldn't tell what the tenant's county is from the address you gave us. Please
-  pick the tenant's county from the list.
-
-  We will use the county to find the court the tenant needs to {file} their answer in.
-
-  If the tenant lives in the City of St Louis, pick "City of St Louis" as the
-  county.
-  % endif
-  
-  ${ collapse_template(find_county_name_template) }
-fields:
-  - Trial Court County: trial_court_county_selected
-    datatype: dropdown
-    code: |
-      county_list
 ---
-id: find_county_name_template
-template: find_county_name_template
-subject: |
-  What if I don't know the name of my county?
-content: |
-  You can use xxxx
-  to look up your county based on zip code and/or city.
+#id: find_county_name_template
+#template: find_county_name_template
+#subject: |
+#  What if I don't know the name of my county?
+#content: |
+#  You can use xxxx to look up your county based on zip code and/or city.
 ---
-id: trial_court.county
-depends on: trial_court.county
-code: |
-  trial_court.classification = county_dictionary[trial_court.county]['class']
----
-id: county_list
-code:
-  county_list = sorted(county_dictionary.keys())
----
-id: casenet code
-depends on:
-  - users[0].address.county
-  - users[0].name.first
-code: |
-  import urllib
-  url = 'https://www.courts.mo.gov/cnet/nameSearchResult.do?'
-  params = {
-    "courtType": "SW",
-    "newSearch": "Y",
-    "essn": "",
-    "courtCode": "SW",
-    "lastName": users[0].name.last,
-    "_inclAlias": "on",
-    "firstName": users[0].name.first,
-    "middleName": "",
-    "caseType": "All",
-    "yearFiled": "",
-  }
-  if users[0].normalized_address().city == "St. Louis":
-    params["countyCode"] = "STL"
-  else:
-    params["countyCode"] = county_dictionary[trial_court.county]['casenet_code']
-  formatted_casenet_url = f"{url}{urllib.parse.urlencode(params)}" 
+#id: trial_court.county
+#depends on: trial_court.county
+#code: |
+#  trial_court.classification = county_dictionary[trial_court.county]['class']
+#---
+#id: county_list
+#code:
+#  county_list = sorted(county_dictionary.keys())
+#---
+#id: casenet code
+#depends on:
+#  - users[0].address.county
+#  - users[0].name.first
+#code: |
+#  import urllib
+#  url = 'https://www.courts.mo.gov/cnet/nameSearchResult.do?'
+#  params = {
+#    "courtType": "SW",
+#    "newSearch": "Y",
+#    "essn": "",
+#    "courtCode": "SW",
+#    "lastName": users[0].name.last,
+#    "_inclAlias": "on",
+#    "firstName": users[0].name.first,
+#    "middleName": "",
+#    "caseType": "All",
+#    "yearFiled": "",
+#  }
+#  if users[0].normalized_address().city == "St. Louis":
+#    params["countyCode"] = "STL"
+#  else:
+#    params["countyCode"] = county_dictionary[trial_court.county]['casenet_code']
+#  formatted_casenet_url = f"{url}{urllib.parse.urlencode(params)}" 
 ---
 id: explain other public portal uses
 question: |
