@@ -159,22 +159,22 @@ fields:
 
 id: how respond to each allegation
 question: |
-  How do you reply to the ${ ordinal(i) } allegation?
+  How do you reply to the **${ ordinal(i) }** allegation?
 subquestion: |
-  On the Complaint from the landlord, look at the ${ ordinal(i) } allegation.
+  On the Complaint from the landlord, look at the **${ ordinal(i) }** allegation.
   
   You must reply to each allegation with one of the following.
 fields:
   - How do you answer this allegation?: allegation_answers[i].choice
     datatype: radio
     choices:
-      - "I agree.": agree
-      - "I disagree.": disagree
-      - "I don't know if this is true.": dont_know
+      - I agree.
+      - I disagree.
+      - I don't know if this is true.
   - Do you want to explain your answer?: allegation_answers[i].explanation
     maxlength: 200
     required: False
-  - Is there another?: allegation_answers.there_is_another
+  - Is there another allegation on the list?: allegation_answers.there_is_another
     datatype: yesnoradio
 ---
 
@@ -1288,13 +1288,13 @@ attachment:
     skip undefined: True
     docx template file: eviction_helper_next_steps.docx
 ---
-id: attach eviction motion to continue
-attachment:
-  - name: eviction motion to continue attachment
-    filename: eviction_motion_to_continue.docx     
-    variable name: eviction_motion_to_continue_attachment[i]       
-    skip undefined: True
-    docx template file: motion_to_continue.docx
+#id: attach eviction motion to continue
+#attachment:
+#  - name: eviction motion to continue attachment
+#    filename: eviction_motion_to_continue.docx     
+#    variable name: eviction_motion_to_continue_attachment[i]       
+#    skip undefined: True
+#    docx template file: motion_to_continue.docx
 ---
 id: attach eviction answer
 attachment:
@@ -1492,7 +1492,7 @@ objects:
 ---
 id: eviction_answer_attachment
 objects:
-  - eviction_answer_attachment: ALDocument.using(title="Answer and Affirmative Defenses", filename="answer_defenses.docx", has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
+  - eviction_answer_attachment: ALDocument.using(title="Answer and Affirmative Defenses", filename="answer_defenses.docx", enabled=True, has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
 ---
 id: eviction_motion_for_leave_attachment
 objects:
@@ -1519,7 +1519,7 @@ objects:
   - motion_to_set_aside_attachment: ALDocument.using(title="File a Motion to Set Aside Judgment", filename="motion_to_set_aside.docx", has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
 ---
 objects:
-  - al_user_bundle: ALDocumentBundle.using(elements=[eviction_defender_post_interview_instructions,eviction_motion_to_continue_attachment,eviction_answer_attachment,eviction_motion_for_leave_attachment,motion_to_shorten_time_attachment,eviction_discovery_attachment,motion_to_dismiss_attachment,motion_to_set_aside_attachment,notice_of_hearing_attachment], filename="eviction_helper.docx_package.pdf", title="All forms to download for your records", enabled=True)
+  - al_user_bundle: ALDocumentBundle.using(elements=[eviction_defender_post_interview_instructions,eviction_answer_attachment,eviction_motion_for_leave_attachment,motion_to_shorten_time_attachment,eviction_discovery_attachment,motion_to_dismiss_attachment,motion_to_set_aside_attachment,notice_of_hearing_attachment], filename="eviction_helper.docx_package.pdf", title="All forms to download for your records", enabled=True)
   - al_court_bundle: ALDocumentBundle.using(elements=attachment_list_court, filename="eviction_helper.docx_package.pdf", title="All forms to download for your records", enabled=True)
 ---
 id: about_page_contents

@@ -137,6 +137,8 @@ code: |
           "reached_interview_end": True
       },
     )
+
+
   eviction_defender_download
 ---
 id: snapshot_user_information_time
@@ -790,6 +792,12 @@ comment: |
   petition_requirements
   petition_review = True
 ---
+
+
+########### ENABLING AND DISABLING THE VARIOUS ATTACHMENTS #############
+
+
+---
 id: add motion to continue if hearing not in the past
 depends on: original_hearing_date_past
 code: |
@@ -882,11 +890,11 @@ code: |
   if motion_to_set_aside_attachment.enabled and "Motion to Set Aside Judgment" not in assembled_documents_temp:
     assembled_documents_temp.append("Motion to Set Aside Judgment")
   assembled_documents = assembled_documents_temp
----
-id: eviction answer determination code
-code: |
-  # We now handle unlawful detainer cases
-  eviction_answer_attachment.enabled = not motion_to_set_aside_attachment.enabled
+#---
+#id: eviction answer determination code
+#code: |
+#  # We now handle unlawful detainer cases
+#  eviction_answer_attachment.enabled = not motion_to_set_aside_attachment.enabled
 ---
 id: signpost claims and defenses section
 #decoration: user-shield
