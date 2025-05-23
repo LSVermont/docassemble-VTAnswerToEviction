@@ -251,12 +251,12 @@ code: |
 ---
 id: case type from summons
 question: |
-  What kind of {eviction} did the landlord file?
+  What kind of eviction did the landlord file?
 subquestion: |
   There are different types of eviction cases.  Knowing the type of eviction case is very important because different defenses may apply depending on the type of eviction.
   
-  Look at **your {summons} and {petition}** to answer this question. Find
-  the information labeled "Nature of Suit."
+  Look at your Summons and Complaint to answer this question. Find
+  the information labeled "Nature of Suit."  ???????????????
   
   If you need to, look at the xxxx tab on the courts' public portal to answer this question.
 
@@ -293,16 +293,16 @@ fields:
     choices:
       - label: |
           % if person_answering == "tenant":
-          My landlord says I owe rent.
+          My landlord says I owe rent. ("Nonpayment")
           % else:
-          Landlord says the tenant owes rent
+          Landlord says the tenant owes rent. ("Nonpayment")
           % endif
         value: nonpayment of rent
       - label: |
           % if person_answering == "tenant":
-          My landlord says I broke my lease for a reason other than owing rent.
+          My landlord says I broke my lease for a reason other than owing rent. ("For cause")
           % else:
-          Tenant broke another term of the lease
+          Tenant broke another term of the lease ("For cause")
           % endif
         value: lease violation
         help: |
@@ -310,10 +310,10 @@ fields:
       - label: |
           % if person_answering == "tenant":
           My landlord says I did something illegal and they are asking
-          to move me out right away.
+          to move me out right away. ("For cause")
           % else:
           The landlord says the tenant did something illegal and they are asking
-          to move the tenant out right away. 
+          to move the tenant out right away. ("For cause")
           % endif
         value: criminal activity
         help: |
@@ -321,21 +321,28 @@ fields:
       - label: |
           % if person_answering == "tenant":
           My landlord says the lease ended or that they do not want to
-          renew my month to month rental agreement.
+          renew my month to month rental agreement. ("No cause")
           % else:
           The landlord says the lease ended or that they do not want to
-          renew my month to month rental agreement.
+          renew my month to month rental agreement. ("No cause")
           % endif
         value: holdover tenancy
       - label: |
           % if person_answering == "tenant":
-          My landlord says that they have "other good cause"
-          to end my tenancy in a Section 8 or project-based tenancy.
+          My landlord says that they have another good reason
+          to end my tenancy. ("No cause")
           % else:
-          The landlord says that they have "other good cause"
-          to end the tenant's tenancy in a Section 8 or project-based tenancy.
+          The landlord says that they have another good reason
+          to end my tenancy. ("No cause")
           % endif
         value: other good cause
+      - label: |
+          % if person_answering == "tenant":
+          My landlord's property is being sold.
+          % else:
+          The landlord's property is being sold.
+          % endif
+        value: property sold
       - Something else: other
     none of the above: | 
       I don't know
