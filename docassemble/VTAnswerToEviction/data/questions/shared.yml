@@ -45,6 +45,7 @@ objects:
   - users[i].attorney: ALPeopleList.using(ask_number=True)
   - users: ALPeopleList.using(there_are_any=True)
   - offer_attempts: DAList.using(object_type=DAObject, complete_attribute="attempt_date")
+  - allegation_answers: DAList.using(object_type=DAObject, complete_attribute="choice")
 ---
 id: github_repo_name
 code: |
@@ -138,6 +139,48 @@ content: |
   
   "${all_variables(special='metadata').get('title','').rstrip()}" includes code 
   from the [Document Assembly Line project](https://suffolklitlab.org/docassemble-AssemblyLine-documentation/docs/). 
+---
+
+
+---
+id: allegations on complaint
+question: |
+  Are there numbered allegations on the Complaint?
+subquestion: |
+  Looking at the Complaint from the landlord, do you see numbered statements (or "allegations")?
+fields:
+  - "Any allegations?": allegation_answers.there_are_any
+    datatype: yesnoradio
+    default: True
+#  - "How many allegations?": allegation_answers.target_number
+#    datatype: integer
+#    default: 0
+---
+
+id: how respond to each allegation
+question: |
+  How do you reply to the ${ ordinal(i) } allegation?
+subquestion: |
+  On the Complaint from the landlord, look at the ${ ordinal(i) } allegation.
+  
+  You must reply to each allegation with one of the following.
+fields:
+  - How do you answer this allegation?: allegation_answers[i].choice
+    datatype: radio
+    choices:
+      - "I agree.": agree
+      - "I disagree.": disagree
+      - "I don't know if this is true.": dont_know
+  - Do you want to explain your answer?: allegation_answers[i].explanation
+    maxlength: 200
+    required: False
+  - Is there another?: allegation_answers.there_is_another
+    datatype: yesnoradio
+---
+
+
+
+
 ---
 id: who is using this interview
 question: |
@@ -1043,28 +1086,30 @@ question: |
 subquestion: |
   % if tenant_got_summons and petition_available:
     % if person_answering == "tenant":
-    The {Summons} will say the time and date of your original court hearing?????????
+    Not everyone gets a notice of a "rent-into-court" hearing (DEFINE THIS) right away. If you got a notice for a hearing for rent-into-court, it will will say the time and date of that hearing.
     % else:
-    The {Summons} will say the time and date of the tenant's original court hearing??????????
+    Not everyone gets a notice of a "rent-into-court" hearing (DEFINE THIS) right away. If the tenant got a notice for a hearing for rent-into-court, it will will say the time and date of that hearing.
     % endif
   
   % else:
     % if person_answering == "tenant":
-    Using the courts' public portal, you can find the time and date of your original court hearing.
+    If you got a notice of a "rent-into-court" hearing (DEFINE THIS), you can use the courts' public portal to find the time and date of your court hearing.
     % else:
-    Using the courts' public portal, you can find the time and date of the tenant's original court hearing.
+    If the tenant got a notice of a "rent-into-court" hearing (DEFINE THIS), you can use the courts' public portal to find the time and date of the court hearing.
     % endif
     
   % endif
 fields:
-  - "Date of original hearing": original_hearing_date
+  - "Date of hearing": original_hearing_date
     datatype: date
-  - "Original hearing time": original_hearing_time
+    required: False
+  - "Hearing time": original_hearing_time
     datatype: radio
     choices: 
       - 9:00 AM
       - Other
     default: 9:00 AM
+    required: False
   - Time: other_time
     js show if: |
       val("original_hearing_time") == "Other"
