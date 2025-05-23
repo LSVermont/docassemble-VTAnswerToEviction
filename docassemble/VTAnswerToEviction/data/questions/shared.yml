@@ -45,6 +45,7 @@ objects:
   - users[i].attorney: ALPeopleList.using(ask_number=True)
   - users: ALPeopleList.using(there_are_any=True)
   - offer_attempts: DAList.using(object_type=DAObject, complete_attribute="attempt_date")
+  - allegation_answers: DAList.using(object_type=DAObject, complete_attribute="choice")
 ---
 id: github_repo_name
 code: |
@@ -138,6 +139,48 @@ content: |
   
   "${all_variables(special='metadata').get('title','').rstrip()}" includes code 
   from the [Document Assembly Line project](https://suffolklitlab.org/docassemble-AssemblyLine-documentation/docs/). 
+---
+
+
+---
+id: allegations on complaint
+question: |
+  Are there numbered allegations on the Complaint?
+subquestion: |
+  Looking at the Complaint from the landlord, do you see numbered statements (or "allegations")?
+fields:
+  - "Any allegations?": allegation_answers.there_are_any
+    datatype: yesnoradio
+    default: True
+#  - "How many allegations?": allegation_answers.target_number
+#    datatype: integer
+#    default: 0
+---
+
+id: how respond to each allegation
+question: |
+  How do you reply to the ${ ordinal(i) } allegation?
+subquestion: |
+  On the Complaint from the landlord, look at the ${ ordinal(i) } allegation.
+  
+  You must reply to each allegation with one of the following.
+fields:
+  - How do you answer this allegation?: allegation_answers[i].choice
+    datatype: radio
+    choices:
+      - "I agree.": agree
+      - "I disagree.": disagree
+      - "I don't know if this is true.": dont_know
+  - Do you want to explain your answer?: allegation_answers[i].explanation
+    maxlength: 200
+    required: False
+  - Is there another?: allegation_answers.there_is_another
+    datatype: yesnoradio
+---
+
+
+
+
 ---
 id: who is using this interview
 question: |
