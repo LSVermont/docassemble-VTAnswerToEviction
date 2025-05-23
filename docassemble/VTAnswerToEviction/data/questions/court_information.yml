@@ -1,4 +1,10 @@
 ############# Need to use VT court info and then remove other court info
+
+#Added first lines because it needed to be defined for interview
+---
+code: |
+  trial_court.classification == "Class 1"
+  trial_court.classification.strip() == "Class 1"
 ---
 id: all_courts object
 objects:
@@ -6,7 +12,7 @@ objects:
 ---
 id: trial_court_index
 code: |
-  trial_court_index = all_courts.matching_courts_in_county(county_name=user_selected_county,search_columns=['division_abbr'],search_string="Family")[0][0]
+  trial_court_index = all_courts.matching_courts_in_county(county_name=user_selected_county,search_columns=['division_abbr'],search_string="Civil")[0][0]
 ---
 id: choose a court
 question: |
@@ -470,7 +476,7 @@ question: |
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  Keep a link to the courts' public portal so you can check it regularly.
+  Keep the [link to the courts' public portal](https://www.vermontjudiciary.org/about-vermont-judiciary/public-portal) so you can check it regularly.
 
   The court will mail you notices about important dates. But you may want to use the courts' public portal to make sure you do not miss anything. You can use it to find:
 

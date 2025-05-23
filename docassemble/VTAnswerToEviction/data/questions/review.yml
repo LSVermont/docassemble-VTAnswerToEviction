@@ -172,10 +172,10 @@ subject: |
   Landlord failed to state a claim for rent and possession
 content: |
   % if person_answering == "tenant":
-  A landlord must include specific things in the landlord's petition in order to be able to evict.  Your landlord failed to include the following things: 
+  A landlord must include specific things in the landlord's complaint in order to be able to evict.  Your landlord failed to include the following things: 
   % if petition_alleges_nonrent == True:
   
-   - a claim that you owe rent (the petition says that you owe for other charges)
+   - a claim that you owe rent (the complaint says that you owe for other charges)
   % endif
   % if petition_states_rent_amount == False:
   
@@ -198,10 +198,10 @@ content: |
    - either the attached lease or the terms of the lease
   % endif
   % else:
-  A landlord must include specific things in the landlord's petition in order to be able to evict.  The tenant's landlord failed to include the following things: 
+  A landlord must include specific things in the landlord's complaint in order to be able to evict.  The tenant's landlord failed to include the following things: 
   % if petition_alleges_nonrent == True:
   
-   - a claim that the tenant owes rent (the petition says that the tenant owes for other charges)
+   - a claim that the tenant owes rent (the complaint says that the tenant owes for other charges)
   % endif
   % if petition_states_rent_amount == False:
   
@@ -215,7 +215,7 @@ content: |
   
    - a claim that the landlord demanded rent from the tenant
   % endif
-  % if trial_court.circuit == 21 and not petition_separates_nonrent:
+  % if not petition_separates_nonrent:
   
    - rent charges that are separated from other charges
   % endif
@@ -228,7 +228,7 @@ content: |
 id: defense_liquidated_damages_late_fees_template
 template: defense_liquidated_damages_late_fees_template
 subject: |
-  The late fees attached to the Landlord’s Petition are
+  The late fees attached to the landlord’s Complaint are
   % if late_fees_penalty:
   an unfair penalty
   % if not late_fees_lease_provision or late_fee_doesnt_comply_with_lease:
@@ -257,14 +257,14 @@ content: |
 id: defense_foreclosure_template
 template: defense_foreclosure_template
 subject: |
-  The premises have been foreclosed upon but the Landlord has not followed proper procedures
+  The premises have been foreclosed upon but the landlord has not followed proper procedures
 content: |
   There are special protections for tenants when their landlord loses the home through foreclosure.  The new owner of the home is required to provide notice of the foreclosure
 ---
 id: defense_unrepresented_corporation_template
 template: defense_unrepresented_corporation_template
 subject: |
-  The Landlord is required to have an attorney in this case and it must be dismissed
+  The landlord is required to have an attorney in this case and it must be dismissed
 content: |
   A business entity, like a corporation, must have an attorney to evict a tenant in court.
 ---
@@ -272,15 +272,15 @@ id: defense_lease_not_attached_template
 template: defense_lease_not_attached_template
 subject: | 
   Plaintiff did not provide a copy or description of the lease
-  in the Petition and therefore failed to comply with
+  in the Complaint and therefore failed to comply with
   M.R.C.P. § 55.22
 content: |
-  A landlord must attach the written {lease} to the landlord's petition to be able to evict.  
+  A landlord must attach the written {lease} to the landlord's complaint to be able to evict.  
 ---
 id: defense_tender_refused_template
 template: defense_tender_refused_template
 subject: | 
-  Landlord refused Tenant’s tender of rent
+  Landlord refused tenant’s tender of rent
 content: |
   Landlord refused payment before the lawsuit was filed: 
   
@@ -304,7 +304,7 @@ content: |
 id: defense_settlement_template
 template: defense_settlement_template
 subject: | 
-  Landlord and Tenant entered into a settlement agreement and Tenant has complied with the settlement’s terms
+  Landlord and tenant entered into a settlement agreement and tenant has complied with the settlement’s terms
 content: |
   % if person_answering == "tenant":
   You can enforce a {settlement|settlement agreement} you made with the landlord to avoid an eviction. You will need to prove that you made an agreement and that you did what you were required to do under the agreement.
@@ -315,7 +315,7 @@ content: |
 id: defense_lease_signed_under_duress_template
 template: defense_lease_signed_under_duress_template
 subject: | 
-  The lease is invalid because unfair duress by Landlord caused Tenant to enter the lease
+  The lease is invalid because unfair duress by landlord caused tenant to enter the lease
 content: |
   % if person_answering == "tenant":
   A landlord who forced you or coerced you into signing a lease should not be able to hold you responsible to charges under that lease.
@@ -355,7 +355,7 @@ content: |
 id: defense_new_owner_failed_to_provide_notice_of_sale_template
 template: defense_new_owner_failed_to_provide_notice_of_sale_template
 subject: | 
-  The premises have been sold but the prior Landlord has not provided Tenant the required notices and therefore no rent is owed
+  The premises have been sold but the prior landlord has not provided tenant the required notices and therefore no rent is owed
 content: |
   There are special protections for tenants when their landlord sells the tenant's home.  The new owner of the home is required to provide proof of the sale.
 ---
@@ -424,7 +424,7 @@ review:
       **None**
       % endif
   - note: |
-      ##About the Landlord's attorney##
+      **About the landlord's attorney**
     show if: other_parties[0].attorney.there_are_any and other_parties[0].attorney[0].name
   - Edit: 
       - other_parties[0].attorney[0].name.first
@@ -656,7 +656,7 @@ review:
       - recompute:
         - defense_logic
     button: |
-      When did the Plaintiff file their petition in this case?:
+      When did the Plaintiff file their complaint in this case?:
       **${ petition_date }**
   - Edit:
       - tenant_got_summons
@@ -668,24 +668,24 @@ review:
     button: |
       <strong>
       % if person_answering == "tenant":
-      Did you get a Summons and Petition?
+      Did you get a Summons and Complaint?
       % else:
-      Did the tenant get a Summons and Petition?
+      Did the tenant get a Summons and Complaint?
       % endif
       </strong>
 
       % if person_answering == "tenant":
-      I got a copy of the {Summons} and {Petition}.
+      I got a copy of the Summons and Complaint.
       % else:
-      Did the tenant get a copy of the {Summons} and {Petition}?
+      Did the tenant get a copy of the Summons and Complaint?
       % endif
        <strong>${ yesno('tenant_got_summons') }</strong>
 
       % if showifdef('tenant_got_summons'):
       % if person_answering == "tenant":
-      How did you get the Summons and Petition?
+      How did you get the Summons and Complaint?
       % else:
-      How did the tenant get the Summons and Petition?
+      How did the tenant get the Summons and Complaint?
       % endif
       
       % for item in method_of_summons_service.true_values():
@@ -871,7 +871,7 @@ review:
       ${ start_accordion('Landlord has failed to comply with M.R.C.P. § 55.22') }
     show if: defense_lease_not_attached
   - note: |
-      A landlord must attach the written lease to the landlord's petition to be able to evict.        
+      A landlord must attach the written lease to the landlord's complaint to be able to evict.        
       
       Does a lease exist?
       **${ "Maybe" if has_written_lease is None else yesno(has_written_lease) }** [edit above]
@@ -883,14 +883,14 @@ review:
         - defense_rent_pleading_requirement
         - defense_logic
     button: |
-      Does the summons and petition packet have the lease attached as an exhibit?
+      Does the Summons and Complaint packet have the lease attached as an exhibit?
       **${ "Maybe" if lease_attached is None else yesno(lease_attached) }**
     show if: defense_lease_not_attached
   - raw html: |
       ${ end_accordion() }
     show if: defense_lease_not_attached
   - raw html: |
-      ${ start_accordion('Landlord and Tenant entered into a settlement agreement and Tenant has complied with the settlement’s terms') }
+      ${ start_accordion('Landlord and tenant entered into a settlement agreement and Tenant has complied with the settlement’s terms') }
     show if: defense_settlement
   - note: |
       % if person_answering == "tenant":
@@ -917,7 +917,7 @@ review:
       ${ end_accordion() }
     show if: defense_settlement
   - raw html: |
-      ${ start_accordion('The lease is invalid because unfair duress by Landlord caused Tenant to enter the lease') }
+      ${ start_accordion('The lease is invalid because unfair duress by landlord caused tenant to enter the lease') }
     show if: defense_lease_signed_under_duress
   - note: |
       % if person_answering == "tenant":
@@ -943,7 +943,7 @@ review:
       ${ end_accordion() }
     show if: defense_lease_signed_under_duress
   - raw html: |
-      ${ start_accordion('Landlord’s fraudulent promises induced Tenant to enter the lease') }
+      ${ start_accordion('Landlord’s fraudulent promises induced tenant to enter the lease') }
     show if: defense_fraud_lease
   - note: |
       % if person_answering == "tenant":
@@ -969,7 +969,7 @@ review:
       ${ end_accordion() }
     show if: defense_fraud_lease
   - raw html: |
-      ${ start_accordion('The late fees attached to the Landlord’s Petition are an unfair penalty') }
+      ${ start_accordion('The late fees attached to the landlord’s Complaint are an unfair penalty') }
     show if: defense_liquidated_damages_late_fees
   - note: |
       A landlord cannot charge late fees if the late fees are more than the actual costs the landlord must pay due to late payment.  A landlord cannot charge late fees that are not in the lease.
@@ -1026,7 +1026,7 @@ review:
       ${ end_accordion() }
     show if: defense_liquidated_damages_late_fees
   - raw html: |
-      ${ start_accordion('The premises have been foreclosed upon but the Landlord has not followed proper procedures') }
+      ${ start_accordion('The premises have been foreclosed upon but the landlord has not followed proper procedures') }
     show if: defense_foreclosure
   - note: |
       There are special protections for tenants when their landlord loses the home through foreclosure.  The new owner of the home is required to provide notice of the foreclosure
@@ -1048,7 +1048,7 @@ review:
       ${ end_accordion() }
     show if: defense_foreclosure
   - raw html: |
-      ${ start_accordion('The premises have been sold but the prior Landlord has not provided Tenant the required notices and therefore no rent is owed') }
+      ${ start_accordion('The premises have been sold but the prior landlord has not provided tenant the required notices and therefore no rent is owed') }
     show if: defense_new_owner_failed_to_provide_notice_of_sale
   - note: |
       % if trial_court.classification.strip() == "Class 1":
@@ -1093,7 +1093,7 @@ review:
       ${ end_accordion() }
     show if: defense_new_owner_failed_to_provide_notice_of_sale
   - raw html: |
-      ${ start_accordion('The Landlord is required to have an attorney in this case and it must be dismissed') }
+      ${ start_accordion('The landlord is required to have an attorney in this case and it must be dismissed') }
     show if: defense_unrepresented_corporation
   - note: |
       A corporation cannot file a court case like an eviction without an attorney.
@@ -1104,7 +1104,7 @@ review:
       ${ end_accordion() }
     show if: defense_unrepresented_corporation
   - raw html: |
-      ${ start_accordion('Landlord has charged Tenant excessive rent in violation of the housing subsidy') }
+      ${ start_accordion('Landlord has charged tenant excessive rent in violation of the housing subsidy') }
     show if: defense_excessive_rent_for_subsidized_housing
   - note: |
       A tenant in subsidized housing should not be evicted if they paid their portion of the rent.
@@ -1145,14 +1145,14 @@ review:
         - defense_rent_pleading_requirement
         - defense_logic
     button: |
-      Is the lease attached to the Landlord's Petition? <strong>${ word(yesno(lease_attached)) }</strong>
+      Is the lease attached to the landlord's Complaint? <strong>${ word(yesno(lease_attached)) }</strong>
     show if: defense_rent_pleading_requirement
   - Edit:
       - petition_states_terms_of_lease
       - recompute:
         - defense_rent_pleading_requirement
     button: |
-      Does the petition have a summary of the terms of the rental agreement?
+      Does the Complaint have a summary of the terms of the rental agreement?
       **${ "Maybe" if petition_states_terms_of_lease is None else yesno(petition_states_terms_of_lease) }**
     show if: defense_rent_pleading_requirement
   - Edit: 
@@ -1161,14 +1161,14 @@ review:
         - defense_rent_pleading_requirement
     button: "<strong>\n% if person_answering == \"tenant\":\nHow much rent does your landlord say that\
       \ you owe?\n% else: \nHow much rent does the tenant's landlord say that they owe?\n% endif\n</strong>\n\
-      \n% if person_answering == \"tenant\":\nDoes the {petition} say what amount of rent you owe?\n%\
-      \ else:\nDoes the {petition} say what amount of rent the tenant owes?\n% endif \n <strong>${ word(yesno(petition_states_rent_amount))\
+      \n% if person_answering == \"tenant\":\nDoes the Complaint say what amount of rent you owe?\n%\
+      \ else:\nDoes the Complaint say what amount of rent the tenant owes?\n% endif \n <strong>${ word(yesno(petition_states_rent_amount))\
       \ }</strong>\n\n% if showifdef('petition_states_rent_amount'):\n% if person_answering == \"tenant\":\nHow\
-      \ much does the Landlord's Petition say that you owe in rent?\n% else:\nHow much does the Landlord's\
-      \ Petition say that the tenant owes in rent?\n% endif \n <strong>${ currency(showifdef('rent_amount_owed'))\
-      \ }</strong>\n% endif\n\n% if person_answering == \"tenant\":\nDoes the petition say you owe an amount other\
+      \ much does the landlord's Complaint say that you owe in rent?\n% else:\nHow much does the landlord's\
+      \ Complaint say that the tenant owes in rent?\n% endif \n <strong>${ currency(showifdef('rent_amount_owed'))\
+      \ }</strong>\n% endif\n\n% if person_answering == \"tenant\":\nDoes the Complaint say you owe an amount other\
       \ than rent?  (Not including attorney fees and {court costs|costs from the eviction case}.)\n% else:\n\
-      Does the petition say the tenant owes an amount other than rent? (Not including attorney fees\
+      Does the Complaint say the tenant owes an amount other than rent? (Not including attorney fees\
       \ and {court costs|costs from the eviction case}.)\n% endif \n <strong>${ yesno(other_charges_alleged)\
       \ }</strong>\n"
     show if: defense_rent_pleading_requirement
@@ -1178,9 +1178,9 @@ review:
         - defense_rent_pleading_requirement
     button: |
       % if person_answering == "tenant":
-      Does the {petition} separate the amount you owe in rent from other charges?
+      Does the Complaint separate the amount you owe in rent from other charges?
       % else:
-      Does the {petition} separate the amount the tenant owes in rent from other charges?
+      Does the Complaint separate the amount the tenant owes in rent from other charges?
       % endif
       **${ "Maybe" if petition_separates_nonrent is None else yesno(petition_separates_nonrent) }**
     show if: defense_rent_pleading_requirement
@@ -1188,10 +1188,10 @@ review:
       - petition_states_rent_periods
       - recompute:
         - defense_rent_pleading_requirement
-    button: "<strong>\n% if person_answering == \"tenant\":\nDoes the petition say the amount you owe\
-      \ for each month?\n% else: \nDoes the petition say the amount the tenant owes for each month?\n\
-      % endif\n</strong>\n\n% if person_answering == \"tenant\":\nDoes the {petition} say a specific amount\
-      \ for each month your landlord says you owe rent?\n% else:\nDoes the {petition} say a specific amount\
+    button: "<strong>\n% if person_answering == \"tenant\":\nDoes the Complaint say the amount you owe\
+      \ for each month?\n% else: \nDoes the Complaint say the amount the tenant owes for each month?\n\
+      % endif\n</strong>\n\n% if person_answering == \"tenant\":\nDoes the Complaint say a specific amount\
+      \ for each month your landlord says you owe rent?\n% else:\nDoes the Complaint say a specific amount\
       \ for each month the landlord says the tenant owes rent?\n% endif \n <strong>${ yesno(petition_states_rent_periods)\
       \ }</strong>\n"
     show if: defense_rent_pleading_requirement
@@ -1200,9 +1200,9 @@ review:
       - recompute:
         - defense_rent_pleading_requirement
     button: |
-      **Does the Petition say that the landlord demanded rent?**
+      **Does the Complaint say that the landlord demanded rent?**
 
-      Does the {petition|Landlord's Petition} say the landlord demanded rent? <strong>${ yesno(petition_states_demand_made) }</strong>
+      Does the Complaint say the landlord demanded rent? <strong>${ yesno(petition_states_demand_made) }</strong>
     show if: defense_rent_pleading_requirement
   - raw html: |
       ${ end_accordion() }
@@ -1606,7 +1606,7 @@ review:
       ${ end_accordion() }
     show if: not defense_discrimination
   - raw html: |
-      ${ start_accordion("Landlord failed to reasonably accommodate Tenant's disability") }
+      ${ start_accordion("Landlord failed to reasonably accommodate tenant's disability") }
     show if: not defense_reasonable_accommodation
   - Edit:
       - tenant_has_disability
@@ -1717,10 +1717,10 @@ review:
       ${ end_accordion() }
     show if: not defense_vawa
   - raw html: |
-      ${ start_accordion('Landlord has failed to comply with M.R.C.P. § 55.22') }
+      ${ start_accordion('Landlord has failed to comply with xxxxxxxxxxxxxxx') }
     show if: not defense_lease_not_attached
   - note: |
-      A landlord must attach the written lease to the landlord's petition to be able to evict.        
+      A landlord must attach the written lease to the landlord's Complaint to be able to evict.        
       
       Does a lease exist?
       **${ "Maybe" if has_written_lease is None else yesno(has_written_lease) }** [edit above]
@@ -1732,14 +1732,14 @@ review:
         - defense_rent_pleading_requirement
         - defense_logic
     button: |
-      Does the summons and petition packet have the lease attached as an exhibit?
+      Does the Summons and Complaint packet have the lease attached as an exhibit?
       **${ "Maybe" if lease_attached is None else yesno(lease_attached) }**
     show if: not defense_lease_not_attached
   - raw html: |
       ${ end_accordion() }
     show if: not defense_lease_not_attached
   - raw html: |
-      ${ start_accordion('Landlord and Tenant entered into a settlement agreement and Tenant has complied with the settlement’s terms') }
+      ${ start_accordion('Landlord and tenant entered into a settlement agreement and Tenant has complied with the settlement’s terms') }
     show if: not defense_settlement
   - note: |
       % if person_answering == "tenant":
@@ -1766,7 +1766,7 @@ review:
       ${ end_accordion() }
     show if: not defense_settlement
   - raw html: |
-      ${ start_accordion('The lease is invalid because unfair duress by Landlord caused Tenant to enter the lease') }
+      ${ start_accordion('The lease is invalid because unfair duress by landlord caused tenant to enter the lease') }
     show if: not defense_lease_signed_under_duress
   - note: |
       % if person_answering == "tenant":
@@ -1818,7 +1818,7 @@ review:
       ${ end_accordion() }
     show if: not defense_fraud_lease
   - raw html: |
-      ${ start_accordion('The late fees attached to the Landlord’s Petition are an unfair penalty') }
+      ${ start_accordion('The late fees attached to the landlord’s Complaint are an unfair penalty') }
     show if: not defense_liquidated_damages_late_fees
   - note: |
       A landlord cannot charge late fees if the late fees are more than the actual costs the landlord must pay due to late payment.  A landlord cannot charge late fees that are not in the lease.
@@ -1875,7 +1875,7 @@ review:
       ${ end_accordion() }
     show if: not defense_liquidated_damages_late_fees
   - raw html: |
-      ${ start_accordion('The premises have been foreclosed upon but the Landlord has not followed proper procedures') }
+      ${ start_accordion('The premises have been foreclosed upon but the landlord has not followed proper procedures') }
     show if: not defense_foreclosure
   - note: |
       There are special protections for tenants when their landlord loses the home through foreclosure.  The new owner of the home is required to provide notice of the foreclosure
@@ -1897,7 +1897,7 @@ review:
       ${ end_accordion() }
     show if: not defense_foreclosure
   - raw html: |
-      ${ start_accordion('The premises have been sold but the prior Landlord has not provided Tenant the required notices and therefore no rent is owed') }
+      ${ start_accordion('The premises have been sold but the prior landlord has not provided tenant the required notices and therefore no rent is owed') }
     show if: not defense_new_owner_failed_to_provide_notice_of_sale
   - note: |
       % if trial_court.classification.strip() == "Class 1":
@@ -1942,7 +1942,7 @@ review:
       ${ end_accordion() }
     show if: not defense_new_owner_failed_to_provide_notice_of_sale
   - raw html: |
-      ${ start_accordion('The Landlord is required to have an attorney in this case and it must be dismissed') }
+      ${ start_accordion('The landlord is required to have an attorney in this case and it must be dismissed') }
     show if: not defense_unrepresented_corporation
   - note: |
       A corporation cannot file a court case like an eviction without an attorney.
@@ -1961,7 +1961,7 @@ review:
       ${ end_accordion() }
     show if: not defense_unrepresented_corporation
   - raw html: |
-      ${ start_accordion('Landlord has charged Tenant excessive rent in violation of the housing subsidy') }
+      ${ start_accordion('Landlord has charged tenant excessive rent in violation of the housing subsidy') }
     show if: not defense_excessive_rent_for_subsidized_housing
   - note: |
       A tenant in subsidized housing should not be evicted if they paid their portion of the rent.
@@ -2002,14 +2002,14 @@ review:
         - defense_rent_pleading_requirement
         - defense_logic
     button: |
-      Is the lease attached to the Landlord's Petition? <strong>${ word(yesno(lease_attached)) }</strong>
+      Is the lease attached to the landlord's Complaint? <strong>${ word(yesno(lease_attached)) }</strong>
     show if: not defense_rent_pleading_requirement
   - Edit:
       - petition_states_terms_of_lease
       - recompute:
         - defense_rent_pleading_requirement
     button: |
-      Does the petition have a summary of the terms of the rental agreement?
+      Does the Complaint have a summary of the terms of the rental agreement?
       **${ "Maybe" if petition_states_terms_of_lease is None else yesno(petition_states_terms_of_lease) }**
     show if: not defense_rent_pleading_requirement
   - Edit: 
@@ -2018,14 +2018,14 @@ review:
         - defense_rent_pleading_requirement
     button: "<strong>\n% if person_answering == \"tenant\":\nHow much rent does your landlord say that\
       \ you owe?\n% else: \nHow much rent does the tenant's landlord say that they owe?\n% endif\n</strong>\n\
-      \n% if person_answering == \"tenant\":\nDoes the {petition} say what amount of rent you owe?\n%\
-      \ else:\nDoes the {petition} say what amount of rent the tenant owes?\n% endif \n <strong>${ word(yesno(petition_states_rent_amount))\
+      \n% if person_answering == \"tenant\":\nDoes the Complaint say what amount of rent you owe?\n%\
+      \ else:\nDoes the Complaint say what amount of rent the tenant owes?\n% endif \n <strong>${ word(yesno(petition_states_rent_amount))\
       \ }</strong>\n\n% if showifdef('petition_states_rent_amount'):\n% if person_answering == \"tenant\":\nHow\
-      \ much does the Landlord's Petition say that you owe in rent?\n% else:\nHow much does the Landlord's\
-      \ Petition say that the tenant owes in rent?\n% endif \n <strong>${ currency(showifdef('rent_amount_owed'))\
-      \ }</strong>\n% endif\n\n% if person_answering == \"tenant\":\nDoes the petition say you owe an amount other\
+      \ much does the landlord's Complaint say that you owe in rent?\n% else:\nHow much does the landlord's\
+      \ Complaint say that the tenant owes in rent?\n% endif \n <strong>${ currency(showifdef('rent_amount_owed'))\
+      \ }</strong>\n% endif\n\n% if person_answering == \"tenant\":\nDoes the Complaint say you owe an amount other\
       \ than rent?  (Not including attorney fees and {court costs|costs from the eviction case}.)\n% else:\n\
-      Does the petition say the tenant owes an amount other than rent? (Not including attorney fees\
+      Does the Complaint say the tenant owes an amount other than rent? (Not including attorney fees\
       \ and {court costs|costs from the eviction case}.)\n% endif \n <strong>${ yesno(other_charges_alleged)\
       \ }</strong>\n"
     show if: not defense_rent_pleading_requirement
@@ -2035,9 +2035,9 @@ review:
         - defense_rent_pleading_requirement
     button: |
       % if person_answering == "tenant":
-      Does the {petition} separate the amount you owe in rent from other charges?
+      Does the Complaint separate the amount you owe in rent from other charges?
       % else:
-      Does the {petition} separate the amount the tenant owes in rent from other charges?
+      Does the Complaint separate the amount the tenant owes in rent from other charges?
       % endif
       **${ "Maybe" if petition_separates_nonrent is None else yesno(petition_separates_nonrent) }**
     show if: not defense_rent_pleading_requirement
@@ -2045,10 +2045,10 @@ review:
       - petition_states_rent_periods
       - recompute:
         - defense_rent_pleading_requirement
-    button: "<strong>\n% if person_answering == \"tenant\":\nDoes the petition say the amount you owe\
-      \ for each month?\n% else: \nDoes the petition say the amount the tenant owes for each month?\n\
-      % endif\n</strong>\n\n% if person_answering == \"tenant\":\nDoes the {petition} say a specific amount\
-      \ for each month your landlord says you owe rent?\n% else:\nDoes the {petition} say a specific amount\
+    button: "<strong>\n% if person_answering == \"tenant\":\nDoes the Complaint say the amount you owe\
+      \ for each month?\n% else: \nDoes the Complaint say the amount the tenant owes for each month?\n\
+      % endif\n</strong>\n\n% if person_answering == \"tenant\":\nDoes the Complaint say a specific amount\
+      \ for each month your landlord says you owe rent?\n% else:\nDoes the Complaint say a specific amount\
       \ for each month the landlord says the tenant owes rent?\n% endif \n <strong>${ yesno(petition_states_rent_periods)\
       \ }</strong>\n"
     show if: not defense_rent_pleading_requirement
@@ -2057,15 +2057,15 @@ review:
       - recompute:
         - defense_rent_pleading_requirement
     button: |
-      **Does the Petition say that the landlord demanded rent?**
+      **Does the Complaint say that the landlord demanded rent?**
 
-      Does the {petition|Landlord's Petition} say the landlord demanded rent? <strong>${ yesno(petition_states_demand_made) }</strong>
+      Does the Complaint say the landlord demanded rent? <strong>${ yesno(petition_states_demand_made) }</strong>
     show if: not defense_rent_pleading_requirement
   - raw html: |
       ${ end_accordion() }
     show if: not defense_rent_pleading_requirement
   - raw html: |
-      ${ start_accordion('Landlord refused Tenant’s tender of rent') }
+      ${ start_accordion('Landlord refused tenant’s tender of rent') }
     show if: not defense_tender_refused
   - note: |
       A landlord can't evict if the landlord refused payment before the lawsuit was filed. For example, you presented the landlord the full amount of money you owed prior to the lawsuit but the landlord refused to accept the money. You should ask the judge to dismiss the case because you offered to pay the landlord the money you owed and the landlord refused to accept the money. You will need proof such as a letter from the landlord refusing to accept the money, a written check or money order or a witness to the landlord’s refusal. If you have no proof, you can offer to pay the amount claimed plus court costs in front of the judge. Make sure you have a certified check, money order or cash for the full amount with you. Full payment of rent owed plus court costs is your best defense.

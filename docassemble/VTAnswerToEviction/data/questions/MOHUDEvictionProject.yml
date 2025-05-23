@@ -400,6 +400,7 @@ code: |
   user_selected_county
   if defined("user_selected_county"):
     trial_court.address.county
+  docket_number
 
   original_hearing_date
   if original_hearing_date_past:
@@ -425,7 +426,8 @@ code: |
   # put kind of lease question here
 
   ######### Claims and defenses
-  set_progress(50)
+
+  set_progress(50)  
   track_case_information
 
   nav.set_section("section_eviction_answer_defenses")
@@ -455,7 +457,7 @@ code: |
     will_offer_payment
     if is_rent_subsidized:
       excessive_rent
-    if late_fees_assessed and trial_court.circuit == 21:
+    if late_fees_assessed:
       petition_separates_nonrent
   late_fees_assessed
   if eviction_reason["nonpayment of rent"]:

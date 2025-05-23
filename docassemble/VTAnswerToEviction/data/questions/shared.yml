@@ -6,7 +6,7 @@ include:
   - docassemble.ALToolbox:phone-number-validation.yml
   - defense_logic.yml
   - information_collected.yml
-#  - al_reminders.yml ## left out in favor of Case.net reminders
+#  - al_reminders.yml ## were left out in favor of other reminders
   - docassemble.ALToolbox:display_template.yml
   - court_information.yml
   - autoterms.yml
@@ -238,20 +238,14 @@ id: find_other_plaintiffs_template
 Template: find_other_plaintiffs_template
 Subject: |
   % if tenant_got_summons and petition_available:
-  How do I find out if there are other Plaintiffs on Case.net?
+  How do I find out if there are other Plaintiffs?
   % else:
   How do I find out if there are other Plaintiffs?
   % endif
 Content: |
-  Using [Case.net](https://www.courts.mo.gov/cnet), you can find the name of each {Plaintiff} in the "Parties and Attorneys" tab.
+  Using the courts' public portal.
 
   If there is more than one plaintiff, they will be listed directly below the first plaintiff.
-  
-  If Case.net lists "Doing business as" but not another plaintiff like in the example below, you can answer "no" to this question.
-
-  [FILE DocketDBAExample.png, 100%]
-
-  ${ warn_picture_is_example_template }
 ---
 id: Landlord representation
 question: |
@@ -268,22 +262,13 @@ id: find_plaintiff_attorney_representation_template
 Template: find_plaintiff_attorney_representation_template
 Subject: |
   % if tenant_got_summons and petition_available:
-  How do I find out if ${ other_parties[i] } is represented by an attorney using Case.net?
+  How do I find out if ${ other_parties[i] } is represented by an attorney?
   % else:
   How do I find out if ${ other_parties[i] } is represented by an attorney?
   % endif
 Content: |
-  % if person_answering == "tenant":
-  With your case open on [Case.net](https://www.courts.mo.gov/cnet), click on the "Parties and Attorneys" tab.
-  % else:
-  With the tenant's case open on [Case.net](https://www.courts.mo.gov/cnet), click on the "Parties and Attorneys" tab.
-  % endif
-  
   If the landlord is represented by an attorney, then it will say "Attorney for Plaintiff" and the attorney's name and address will be listed.
   
-  [FILE Parties.png, 100%]
-
-  ${ warn_picture_is_example_template }
 ---
 id: opposing attorney name
 sets:
@@ -301,23 +286,12 @@ id: find_plaintiff_attorney_name_template
 Template: find_plaintiff_attorney_name_template
 Subject: |
   % if tenant_got_summons and petition_available:
-  How do I find the name of ${ other_parties[i] }'s attorney on Case.net?
+  How do I find the name of ${ other_parties[i] }'s attorney?
   % else:
   How do I find the name of ${ other_parties[i] }'s attorney?
   % endif
 Content: |
-  % if person_answering == "tenant":
-  With your case open on [Case.net](https://www.courts.mo.gov/cnet), click on the "Parties and Attorneys" tab.
-  % else:
-  With the tenant's case open on [Case.net](https://www.courts.mo.gov/cnet), click on the "Parties and Attorneys" tab.
-  % endif
-  
   If the landlord is represented by an attorney, then it will say "Attorney for Plaintiff" and the attorney's name and address will be listed.
-  
-  [FILE Parties.png, 100%]
-
-  ${ warn_picture_is_example_template }
-
 ---
 id: your address
 sets:
@@ -348,9 +322,8 @@ validation code: |
 ---
 question: Final Judgment or Hearing Date?
 subquestion: |
-  If there has been a judgment, then the judgment and the date will be listed under the "Docket Entries" tab on [Case.net](https://www.courts.mo.gov/cnet).
+  If there has been a judgment, then the judgment and the date will be listed ....
   
-  ${ collapse_template(find_judgment_date_on_casenet) }
 fields: 
   - Has the court made a final judgment in this case?: final_judgment
     datatype: yesnomaybe
@@ -370,19 +343,9 @@ fields:
 id: find_judgment_date_on_casenet
 template: find_judgment_date_on_casenet
 subject: |
-  How do I find the judgment and date on Case.net?
+  How do I find the judgment and date?
 content: |
-  % if person_answering == "tenant":
-  With your case open on Case.net, click on the "Docket Entries" tab and look for an entry that says "Judgement Entered." The date to the left will be the judgment date.
-  % else:
-  With the tenant's case open on Case.net, click on the "Docket Entries" tab and look for an entry that says "Judgement Entered." The date to the left will be the judgment date.
-  % endif
-  
-  Your results may look like this:
-  
-  [FILE OutcomeAnon.png, 100%]
-
-  ${ warn_picture_is_example_template }
+  xxxxxxxxxxxxxxxxxxxxxxxxxx
 ---
 id: find_original_hearing_on_casenet_template
 template: find_original_hearing_on_casenet_template
@@ -390,9 +353,9 @@ subject: |
   % if tenant_got_summons and petition_available:
   
     % if person_answering == "tenant":
-    How do I find the date and time of my original hearing on Case.net?
+    How do I find the date and time of my original hearing?
     % else:
-    How do I find the date and time of the tenant's original hearing on Case.net?
+    How do I find the date and time of the tenant's original hearing?
     % endif
   
   % else:
@@ -405,19 +368,7 @@ subject: |
     
   % endif
 content: | 
-  % if person_answering == "tenant":
-    With your case open on [Case.net](https://www.courts.mo.gov/cnet), click the tab labeled "Scheduled Hearings and Trials." Your original hearing date can be found above the "Judge/Commissioner" information, and the time can be found just above the "Location" information.
-    
-    Your results may look like this:
-  % else:
-    With the tenant's case open on [Case.net](https://www.courts.mo.gov/cnet), click the tab labeled "Scheduled Hearings and Trials." The tenant's original hearing date can be found above the "Judge/Commissioner" information, and the time can be found just above the "Location" information.
-    
-    The tenant's results may look like this:
-  % endif
-    
-  [FILE ScheduledEvents.png, 100%]
-
-  ${ warn_picture_is_example_template }
+  xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ---
 id: any hearings
 question: |
@@ -523,28 +474,12 @@ id: find_landlord_name_on_casenet_template
 template: find_landlord_name_on_casenet_template
 subject: |
   % if person_answering == "tenant":
-    How do I find my landlord's name on Case.net?
+    How do I find my landlord's name?
   % else:
-    How do I find the landlord's name on Case.net?
+    How do I find the landlord's name?
   % endif
-content: | 
-  % if i == 0:
-    With your case open on [Case.net](https://www.courts.mo.gov/cnet), click the tab labeled "Parties & Attorneys." 
-    It may look like this:
-  
-    [FILE Parties.png, 100%]
-
-    ${ warn_picture_is_example_template }
-    
+content: |     
     Your name should be listed next to the word "Defendant." The landlord's name should be listed next to the word "Plaintiff." The name may look different than it does on your lease.
-    
-    Who is listed as the first {Plaintiff}? If there is more than one Plaintiff, you can name them later.
-    
-  % else:
-    Who is the ${ ordinal(i) } {Plaintiff} listed on this case?
-  
-    [FILE ComplaintCaptionPlaintiff.png, 100%]
-  % endif
 ---
 id: warn_picture_is_example_template
 template: warn_picture_is_example_template
@@ -577,8 +512,6 @@ subquestion: |
   ...
 ---
 id: docket number
-comment: |
-  This block is not used because of another block that sets docket number underneath.
 sets: docket_number
 question: |
   % if person_answering == "tenant":
@@ -587,9 +520,7 @@ question: |
   What is the case number for the tenant's case?
   % endif
 subquestion: |
-  ${ collapse_template(find_case_number_docket_template) }
-  
-  ${ collapse_template(find_case_number_summons_template) }
+  On the Summons and Complaint, the case number / docket number is in the upper-right corner.
 fields:
   - label: |
       % if person_answering == "tenant":
@@ -616,13 +547,9 @@ validation code: |
 id: find_case_number_docket_template
 template: find_case_number_docket_template
 subject: |
-  Where is the case number on Case.net?
+  Where is the case number?
 content: |
-  The case number is at of the top of the webpage, next to the names of the {Plaintiff} and {Defendant}.
-  
-  [FILE CaseHeaderNumber.png, 100%]
-
-  ${ warn_picture_is_example_template }
+  The case number is ...
 ---
 id: find_case_number_summons_template
 template: find_case_number_summons_template
@@ -807,19 +734,9 @@ fields:
 id: find_petition_date_on_casenet_template
 template: find_petition_date_on_casenet_template
 subject: |
-  How do I find the petition filing date on Case.net?
+  How do I find the Complaint filing date?
 content: |
-  % if person_answering == "tenant":
-  With your case open on [Case.net](https://www.courts.mo.gov/cnet), click the tab labeled "Case Header." The filing date can be found next to "Date Filed." 
-  % else:
-  With the tenant's case open on [Case.net](https://www.courts.mo.gov/cnet), click the tab labeled "Case Header." The filing date can be found next to "Date Filed." 
-  % endif
-  
-  Your results may look like this:
-
-  [FILE CaseHeaderFilingDate.png, 100%]
-
-  ${ warn_picture_is_example_template }
+  xxxxxxxxxxxxxxxxxxx
 ---
 id: service method
 generic object: ALIndividual
@@ -1027,7 +944,7 @@ fields:
       is: null
 ---
 ## in future add resource for how they can find this information
-## add screenshot and Case.net insructions
+## add screenshot and instructions
 id: outcome
 question: |
   What was the outcome of this eviction case?
@@ -1152,7 +1069,7 @@ fields:
     js show if: |
       val("original_hearing_time") == "Other"
 ---
-## add screenshot and Case.net example?
+## add screenshot and example?
 id: trial date 
 question: |
   Has the court set a date for trial?
@@ -1420,6 +1337,30 @@ continue button field: eviction_defender_preview_question
 id: signature fields set to list
 code: |
   signature_fields = []
+
+---
+id: signing your forms
+question: |
+  Attestation and signature
+subquestion: |
+  You must agree to this statement before you can sign your documents. Check the box to agree.
+fields:
+  - "I declare that my statements are true and accurate to the best of my knowledge and belief. I understand that if my statements are false, I will be subject to the penalty of perjury or to other sanctions in the discretion of the court.": attestation
+    datatype: yesno
+  - "This is how your name will appear under your signature.": printed_signature
+    default: |
+      ${ users[0].name }
+    maxlength: 34
+    show if: attestation
+  - "Date of your signature for these forms": signature_date
+    show if: attestation
+    datatype: date
+    required: False
+    default: |
+      ${ today() }
+  -  note: |
+       You can change this date later if you want.
+     show if: attestation
 ---
 id: Placeholder for addressses
 code: |
@@ -1468,13 +1409,10 @@ subquestion: |
     % endif
     * Go to the court and file the forms at the clerk's office.
 
-      ${ trial_court.building_name }
+      ${ trial_court.division }, ${ trial_court }
       
       ${ trial_court.address.on_one_line() }
-      
-      % if trial_court.schedule is not None:
-      ${ trial_court.schedule }
-      % endif
+
   
   ###Deadline to deliver and file the forms###
   
