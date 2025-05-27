@@ -435,8 +435,14 @@ code: |
 
   nav.set_section("section_eviction_answer_defenses")
   signpost_claims_and_defenses
+
+  
   
   allegation_answers.gather()
+  requests_for_relief_damages
+  has_counterclaim
+
+  
   
   if got_notice_to_terminate:
     if not is_rent_subsidized and kind_of_lease_agreement == "fixed_period":

@@ -2426,7 +2426,7 @@ review:
 
       
   - raw html: |
-      ${ next_accordion("About your Answer", showing=False) }
+      ${ start_accordion("About your Answer", showing=False) }
   - Edit:
       - wants_to_stay_in_rental_unit
     button: |
@@ -2442,6 +2442,11 @@ review:
     button: |
       You want landlord to repair defects in your rental unit:
       **${ word(yesno(requests_for_relief_repair ))}**
+  - Edit:
+      - requests_for_relief_other
+    button: |
+      You want some other kind of relief:
+      **${ word(yesno(requests_for_relief_other ))}**. ${ requests_for_relief_other_why }
   - Edit:
       - has_counterclaim
     button: |
