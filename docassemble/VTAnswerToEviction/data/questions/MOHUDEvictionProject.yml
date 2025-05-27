@@ -385,6 +385,7 @@ code: |
   users[0].address.geocode()
   use_case_net_for_online_docket
   users.gather()
+  wants_to_stay_in_rental_unit
 
   track_user_information
 

@@ -144,11 +144,13 @@ content: |
 
 
 
-
-
-
-
-
+---
+id: wants to stay in rental unit
+question: |
+  Do you want to stay in your rental unit?
+fields:
+  - "I want to stay": wants_to_stay_in_rental_unit
+    datatype: yesnoradio
 ---
 id: allegations on complaint
 question: |
