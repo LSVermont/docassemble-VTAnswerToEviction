@@ -737,8 +737,6 @@ review:
     button: |
       You want to ask for a jury trial:
       **${ word(yesno(wants_jury_trial))}**
-  - raw html: |
-      ${ end_accordion() }
 
 
 
@@ -2460,6 +2458,16 @@ review:
   - raw html: |
       ${ end_accordion() }
     show if: not defense_ud_did_not_violate_lease
+
+  - raw html: |
+      ${ start_accordion('Landlord brought this eviction as retaliation after I complained') }
+      ${ end_accordion() }
+  - raw html: |
+      ${ start_accordion('Waiver - a new tenancy was created or my landlord said I could stay') }
+      ${ end_accordion() }
+  - raw html: |
+      ${ start_accordion('Other') }
+      ${ end_accordion() }
   - raw html: |
       ${ end_accordion() }
 
