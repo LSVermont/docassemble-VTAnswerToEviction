@@ -273,7 +273,7 @@ template: defense_lease_not_attached_template
 subject: | 
   Plaintiff did not provide a copy or description of the lease
   in the Complaint and therefore failed to comply with
-  M.R.C.P. § 55.22
+  V.S.A. § xxxx
 content: |
   A landlord must attach the written {lease} to the landlord's complaint to be able to evict.  
 ---
@@ -703,6 +703,46 @@ review:
       % endif
        <strong>${ word(yesno(petition_available)) }</strong>
       % endif
+
+
+  - raw html: |
+      ${ next_accordion("About your Answer", showing=False) }
+  - Edit:
+      - wants_to_stay_in_rental_unit
+    button: |
+      You want to stay in your rental unit:
+      **${ word(yesno(wants_to_stay_in_rental_unit))}**
+  - Edit:
+      - requests_for_relief_damages
+    button: |
+      You want to compensatory damages:
+      **${ word(yesno(requests_for_relief_damages))}**
+  - Edit:
+      - requests_for_relief_repair
+    button: |
+      You want landlord to repair defects in your rental unit:
+      **${ word(yesno(requests_for_relief_repair ))}**
+  - Edit:
+      - requests_for_relief_other
+    button: |
+      You want some other kind of relief:
+      **${ word(yesno(requests_for_relief_other ))}**. ${ requests_for_relief_other_why }
+  - Edit:
+      - has_counterclaim
+    button: |
+      You have a counterclaim:
+      **${ word(yesno(has_counterclaim))}**
+  - Edit:
+      - wants_jury_trial
+    button: |
+      You want to ask for a jury trial:
+      **${ word(yesno(wants_jury_trial))}**
+  - raw html: |
+      ${ end_accordion() }
+
+
+
+      
   - raw html: |
       ${ next_accordion('Potential Eviction Defenses', showing=False) }
   - note: | 
@@ -870,7 +910,7 @@ review:
       ${ end_accordion() }
     show if: defense_vawa
   - raw html: |
-      ${ start_accordion('Landlord has failed to comply with M.R.C.P. § 55.22') }
+      ${ start_accordion('Landlord did not attach the written lease to their Complaint and failed to comply with V.S.A. § xxxx') }
     show if: defense_lease_not_attached
   - note: |
       A landlord must attach the written lease to the landlord's complaint to be able to evict.        
@@ -2254,7 +2294,7 @@ review:
       ${ end_accordion() }
     show if: not defense_estoppel_illegality
   - raw html: |
-      ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with RSMo § 441.060') }
+      ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with V.S.A. § xxxx') }
     show if: not defense_failure_to_terminate
   - note: |
       A landlord must give proper notice to evict in an Unlawful Detainer case.  
@@ -2286,7 +2326,7 @@ review:
       
       % endif
       
-      Edit above
+      Edit this info above.
     show if: not defense_failure_to_terminate
   - note: |
       **The Plaintiff gave a written notice to terminate Defendant‘s tenancy.**
@@ -2425,40 +2465,7 @@ review:
 
 
       
-  - raw html: |
-      ${ start_accordion("About your Answer", showing=False) }
-  - Edit:
-      - wants_to_stay_in_rental_unit
-    button: |
-      You want to stay in your rental unit:
-      **${ word(yesno(wants_to_stay_in_rental_unit))}**
-  - Edit:
-      - requests_for_relief_damages
-    button: |
-      You want to compensatory damages:
-      **${ word(yesno(requests_for_relief_damages))}**
-  - Edit:
-      - requests_for_relief_repair
-    button: |
-      You want landlord to repair defects in your rental unit:
-      **${ word(yesno(requests_for_relief_repair ))}**
-  - Edit:
-      - requests_for_relief_other
-    button: |
-      You want some other kind of relief:
-      **${ word(yesno(requests_for_relief_other ))}**. ${ requests_for_relief_other_why }
-  - Edit:
-      - has_counterclaim
-    button: |
-      You have a counterclaim:
-      **${ word(yesno(has_counterclaim))}**
-  - Edit:
-      - wants_jury_trial
-    button: |
-      You want to ask for a jury trial:
-      **${ word(yesno(wants_jury_trial))}**
-  - raw html: |
-      ${ end_accordion() }
+
 
 
 
