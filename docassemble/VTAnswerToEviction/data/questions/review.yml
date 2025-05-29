@@ -717,7 +717,10 @@ review:
       **Your response to each allegation in landlord's Complaint**
       
       % for response in allegation_answers:
-        **Paragraph ${ loop.index + 1 }:** ${ response.choice} ${ response.explanation }     
+        **Paragraph ${ loop.index + 1 }:** ${ response.choice}
+        % if defined("response.explanation"):
+          ${ response.explanation }
+        % endif
       
       % endfor
   - Edit:
