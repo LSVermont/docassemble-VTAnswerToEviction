@@ -707,11 +707,21 @@ review:
 
   - raw html: |
       ${ next_accordion("About your Answer", showing=False) }
+
+  - Edit:
+      - allegation_answers.revisit
+    button: |
+      **Your response to each allegation in landlord's Complaint**
+      
+      % for response in allegation_answers:
+        **Paragraph ${ loop.index + 1 }:** ${ response.choice} ${ response.explanation }     
+      
+      % endfor
   - Edit:
       - wants_to_stay_in_rental_unit
     button: |
       You want to stay in your rental unit:
-      **${ word(yesno(wants_to_stay_in_rental_unit))}**
+      **${ word(yesno(wants_to_stay_in_rental_unit))}**  
   - Edit:
       - requests_for_relief_damages
     button: |
@@ -742,7 +752,7 @@ review:
 
       
   - raw html: |
-      ${ next_accordion('Potential Eviction Defenses', showing=False) }
+      ${ next_accordion('Potential eviction defenses for your Answer', showing=False) }
   - note: | 
       Based on your answers, the following eviction defenses may apply in your case.  These defenses are included in your Answer with the following titles.
       
@@ -1592,7 +1602,7 @@ review:
       ${ end_accordion() }
     show if: defense_ud_did_not_violate_lease
   - raw html: |
-      ${ next_accordion('Eviction Defenses Not Included', showing=False) }
+      ${ next_accordion('Eviction defenses not included in your Answer', showing=False) }
   - note: | 
       Based on your answers, the following eviction defenses do not apply in your case.  These defenses are not included in your Answer.
   - raw html: |
@@ -2466,7 +2476,7 @@ review:
       ${ start_accordion('Waiver - a new tenancy was created or my landlord said I could stay') }
       ${ end_accordion() }
   - raw html: |
-      ${ start_accordion('Other') }
+      ${ start_accordion('Other affirmative defense') }
       ${ end_accordion() }
   - raw html: |
       ${ end_accordion() }
@@ -2603,4 +2613,26 @@ edit:
   - attempt_method
   - was_attempt_full
   - has_refused_payment
+---
+---
+id: allegation_answers.revisit
+continue button field: allegation_answers.revisit
+question: |
+  Edit your responses to each allegation in the Complaint
+subquestion: |
+  ${ allegation_answers.table }
+  
+  ${ allegation_answers.add_action() }
+---
+id: allegation_answers.table
+table: allegation_answers.table
+rows: allegation_answers
+columns:
+  - How you respond: |
+      row_item.choice
+  - Explanation: |
+      row_item.explanation if defined('row_item.explanation') else ""
+edit:
+  - choice
+  - explanation
 ---

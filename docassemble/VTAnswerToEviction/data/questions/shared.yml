@@ -833,6 +833,13 @@ subject: |
 content: |
   xxxxxxxxxxxxxxxxxxx
 ---
+
+
+
+
+
+#################### SERVICE ####################
+---
 id: service method
 generic object: ALIndividual
 question: |
@@ -1403,6 +1410,10 @@ attachment:
     skip undefined: True
     docx template file: motion_to_set_aside.docx
 ---
+
+
+#################### PREVIEW ####################
+---
 id: preview eviction_defender
 question: |
   % if person_answering == "tenant":
@@ -1429,7 +1440,12 @@ subquestion: |
   % else:
   Remember to come back to this window to continue and sign the form.
   % endif
-continue button field: eviction_defender_preview_question    
+continue button field: eviction_defender_preview_question   
+---
+
+
+
+#################### SIGNATURE ####################
 ---
 id: signature fields set to list
 code: |
@@ -1469,6 +1485,9 @@ code: |
 id: include review
 include:
   - review.yml
+---
+
+#################### DOWNLOAD ####################
 ---
 id: download eviction_defender
 event: eviction_defender_download
