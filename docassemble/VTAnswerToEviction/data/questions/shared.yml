@@ -1,3 +1,7 @@
+### This file has a lot of the questions that are asked in the interview ###
+
+
+---
 id: shared include block
 include:
   - docassemble.AssemblyLine:assembly_line.yml
@@ -165,24 +169,49 @@ fields:
 #    datatype: integer
 #    default: 0
 ---
-
+code: |
+  response_options = [
+                {'agree': "I agree."},
+                {'disagree': "I disagree."},
+                {'dont_know': "I don't know if this is true."},
+                {'agree_disagree': "I agree with one part, but disagree with another."},
+                {'response_not_required': "No response is needed for this paragraph."},
+                {'needs_legal_conclusion': "I cannot reply to this because it calls for a legal conclusion. To the extent a response is required, I disagree."},
+              ]
+---
 id: how respond to each allegation
 question: |
   How do you reply to the **${ ordinal(i) }** allegation?
 subquestion: |
-  On the Complaint from the landlord, look at the **${ ordinal(i) }** allegation.
+  In your Answer, you must reply to each allegation.
   
-  You must reply to each allegation with one of the following.
+  On the Complaint from the landlord, look at the **${ ordinal(i) }** allegation.
 fields:
-  - How do you answer this allegation?: allegation_answers[i].choice
+  - How do you reply to this allegation?: allegation_answers[i].choice
     datatype: radio
-    choices:
-      - I agree.
-      - I disagree.
-      - I don't know if this is true.
-  - Do you want to explain your answer?: allegation_answers[i].explanation
-    maxlength: 200
-    required: False
+    code: |
+      response_options
+
+  - note: |
+      If you don't know, it's OK to select "I don't know if this is true."
+  - note: |
+      Explain what you disagree with. 
+      
+      Important: Start the sentence with, "I disagree that ..."
+    js show if: |
+      val("allegation_answers[i].choice") == "disagree"
+  - note: |
+      Explain what you agree with and disagree with.
+      
+      Important: Start those sentences with, "I agree that ..." "I disagree that ..."
+    js show if: |
+      val("allegation_answers[i].choice") == "agree_disagree"
+  - Explanation (400 characters max.): allegation_answers[i].explanation
+    input type: area
+    rows: 2
+    maxlength: 400
+    js show if: |
+      val("allegation_answers[i].choice") == "disagree" || val("allegation_answers[i].choice") == "agree_disagree"
   - Is there another allegation on the list?: allegation_answers.there_is_another
     datatype: yesnoradio
 ---

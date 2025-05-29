@@ -1,3 +1,6 @@
+### This file has the code for the review screen ###
+
+
 ---
 id: defenses explanation
 continue button field: explanation_answer
@@ -2628,6 +2631,8 @@ id: allegation_answers.table
 table: allegation_answers.table
 rows: allegation_answers
 columns:
+  - Paragraph: |
+      "${ ordinal(loop.index).capitalize() }"
   - How you respond: |
       row_item.choice
   - Explanation: |
