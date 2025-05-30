@@ -262,14 +262,14 @@ subquestion: |
   There are different types of eviction cases.  Knowing the type of eviction case is very important because different defenses may apply depending on the type of eviction.
   
   Look at your Summons and Complaint to answer this question. Find
-  the information labeled "Nature of Suit."  ???????????????
+  the information labeled "Nature of Suit." DO WE NEED SOMETHING LIKE THIS FOR VT?????????
   
   If you need to, look at the xxxx tab on the courts' public portal to answer this question.
 
 fields:
   - label: |
       % if tenant_got_summons and petition_available:
-      Nature of Suit
+      Nature of Suit --- DO WE NEED SOMETHING LIKE THIS FOR VT?????????
       % else:
       Case type
       % endif

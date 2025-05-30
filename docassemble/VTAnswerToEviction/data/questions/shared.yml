@@ -153,7 +153,7 @@ id: wants to stay in rental unit
 question: |
   Do you want to stay in your rental unit?
 fields:
-  - "I want to stay": wants_to_stay_in_rental_unit
+  - "I want to stay:": wants_to_stay_in_rental_unit
     datatype: yesnoradio
 ---
 id: allegations on complaint
@@ -809,28 +809,29 @@ data:
 id: other tenants
 question: |
   Is any other {tenant} listed on this eviction case?
-subquestion: |
-  In an eviction case, tenants are called Defendants. Defendants are listed underneath the {Plaintiff|Plaintiffs}.
-  % if person_answering == "tenant":
-  Your name should be included as a Defendant.
-  % else:
-  The tenant's name should be included as a Defendant.
-  % endif
-  % if tenant_got_summons and petition_available:
-  
-  [FILE VTsummons_defendants.png, 100%]
-  
-  % endif
-
-  Sometimes a landlord will add "John Doe" or "Jane Doe" as a party.  You do not need to include these additional parties.
-  
-  ${ collapse_template(find_other_defendants_template) }
 fields:
+  - note: |
+      In an eviction case, tenants are called Defendants. Defendants are listed underneath the {Plaintiff|Plaintiffs}.
+      % if person_answering == "tenant":
+      Your name should be included as a Defendant.
+      % else:
+      The tenant's name should be included as a Defendant.
+      % endif
+      % if tenant_got_summons and petition_available:
+      
+      [FILE VTsummons_defendants.png, 100%]
+      
+      % endif
+    
+      Sometimes a landlord will add "John Doe" or "Jane Doe" as a party.  You do not need to include these additional parties.
+  
+      ${ collapse_template(find_other_defendants_template) }
+    hide if: len(users) >= 2
   - label: |
       % if person_answering == "tenant":
-      Are there any other {Defendant|Defendants} listed besides you?
+      Are there any other {Defendant|Defendants} listed?
       % else:
-      Are there any other {Defendant|Defendants} listed besides the tenant?
+      Are there any other {Defendant|Defendants} listed?
       % endif
     field: users.there_is_another
     datatype: yesnoradio
@@ -845,6 +846,8 @@ content: |
   % else:
     Look at the court papers where it says Defendant(s). Or, use the courts' public portal to look up this information.
   % endif
+---
+
 ---
 id: petition_date 
 question: |
@@ -1167,7 +1170,7 @@ fields:
     field: tenant_would_be_prejudiced
     datatype: yesnoradio
 ---
-id: original hearing
+id: hearing
 question: |
   % if person_answering == "tenant":
   Did you get a notice about a court {hearing}?
@@ -1177,20 +1180,28 @@ question: |
 subquestion: |
   % if tenant_got_summons and petition_available:
     % if person_answering == "tenant":
-    Not everyone gets a notice of a "rent-into-court" hearing (DEFINE THIS) right away. If you got a notice for a hearing for rent-into-court, it will will say the time and date of that hearing.
+    Not everyone gets a notice of a "rent escrow hearing" right away. At these hearings, the landlord asks the court to have you pay any rent into the court.
+  
+  If you got a notice for a rent escrow hearing, it will will say the time and date of that hearing.
     % else:
-    Not everyone gets a notice of a "rent-into-court" hearing (DEFINE THIS) right away. If the tenant got a notice for a hearing for rent-into-court, it will will say the time and date of that hearing.
+    Not everyone gets a notice of a "rent escrow hearing" right away. At these hearings, the landlord asks the court to have the tenant pay any rent into the court.
+  
+  If the tenant got a notice for a rent escrow hearing, it will will say the time and date of that hearing.
     % endif
   
   % else:
     % if person_answering == "tenant":
-    If you got a notice of a "rent-into-court" hearing (DEFINE THIS), you can use the courts' public portal to find the time and date of your court hearing.
+     If you got a notice for a rent escrow hearing, you can use the courts' public portal to find the time and date of your hearing.
     % else:
-    If the tenant got a notice of a "rent-into-court" hearing (DEFINE THIS), you can use the courts' public portal to find the time and date of the court hearing.
+     If the tenant got a notice for a rent escrow hearing, you can use the courts' public portal to find the time and date of the court hearing.
     % endif
     
   % endif
+
 fields:
+  - note: |
+      **Did you know?** If your rental unit is in one of these five counties, Legal Services Vermont can help you with your rent escrow hearing: Addison, Chittenden, Franklin, Rutland and Washington Counties. [Contact Legal Services Vermont when you are done with this tool.](https://vtlawhelp.org/contact-us)
+    show if: users[0].address.county == "Addison" or "Chittenden" or "Franklin" or "Rutland" or "Washington" 
   - "Date of hearing": original_hearing_date
     datatype: date
     required: False
