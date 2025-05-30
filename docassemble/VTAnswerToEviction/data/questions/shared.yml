@@ -267,13 +267,16 @@ id: who is using this interview
 question: |
   Who is using this tool?
 fields:
-  - I am: person_answering
+  - "I am:": person_answering
     datatype: radio
     choices:
-      - The tenant: tenant
-      - An attorney: attorney
-      - Someone **else** helping a tenant: tenant_helper
-  - This is a right to counsel case for an VT legal aid program: is_right_to_counsel
+      - the tenant: tenant
+      - an attorney: attorney
+      - someone **else** helping the tenant: tenant_helper
+
+  - note: |
+      The "tenant" is the person who rents the home and is being evicted.
+  - This is a right-to-counsel case for a Vermont legal aid program: is_right_to_counsel
     datatype: yesno
     show if:
       variable: person_answering
@@ -658,9 +661,9 @@ fields:
     hide if: dont_know_docket_number
   - note: |
       % if person_answering == "tenant":
-      You will need to add the case number before you file the document.  You can finish this interview, but it is recommended that you find the {summons} or the online docket to add the case number.
+      You will need to add the case number before you file the document.  You can finish this interview, but it is recommended that you find the {Summons} or the online docket to add the case number.
       % else:
-      The tenant will need to add the case number before the tenant files the document.  You can finish this interview, but it is recommended that you find the {summons} or the online docket to enter the case number now.
+      The tenant will need to add the case number before the tenant files the document.  You can finish this interview, but it is recommended that you find the {Summons} or the online docket to enter the case number now.
       % endif     
     show if: dont_know_docket_number
 validation code: |
@@ -678,7 +681,7 @@ content: |
 id: find_case_number_summons_template
 template: find_case_number_summons_template
 subject: |
-  Where is the case number in the {summons}?
+  Where is the case number in the {Summons}?
 content: |
   The case number is at of the top of the webpage, next to the names of the {Plaintiff} and {Defendant}.
   
@@ -687,7 +690,7 @@ content: |
   ${ warn_picture_is_example_template }
 ---
 ###################### COMPLAINT REVIEW ######################
-id: Petition_introduction
+id: complaint introduction
 question: |
   % if person_answering == "tenant":
   Did you get a Summons and Complaint?
@@ -695,12 +698,12 @@ question: |
   Did the tenant get a Summons and Complaint?
   % endif
 subquestion: |
-  The Summons may look like this redacted example:
+  The Summons, which should be stamped by the court, may look like this redacted example:
  
   [CENTER]
   [FILE VTsummons.png, 60%]
  
-  The Complaint may look like this redacted example:  NEED TO DO THE VT VERSION
+  The Complaint, which should be stamped by the court, may look like this redacted example:  NEED TO DO THE VT VERSION
  
   [CENTER]
   [FILE ComplaintForm.png, 60%]
@@ -708,7 +711,7 @@ subquestion: |
 fields:
   - label: |
       % if person_answering == "tenant":
-      I got a copy of the Summons and Complaint
+      I got a copy of the Summons and Complaint.
       % else:
       Did the tenant get a copy of the Summons and Complaint?
       % endif
