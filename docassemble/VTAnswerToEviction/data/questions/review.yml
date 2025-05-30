@@ -716,10 +716,25 @@ review:
     button: |
       **Your response to each allegation in landlord's Complaint**
       
-      % for response in allegation_answers:
-        **Paragraph ${ loop.index + 1 }:** ${ response.choice}
-        % if defined("response.explanation"):
-          ${ response.explanation }
+      % for response in allegation_answers.complete_elements():
+        **Paragraph ${ loop.index + 1 }:**
+        % if response.choice == 'agree':
+        I agree.
+        % endif
+        % if response.choice == 'disagree':
+        ${ response.explanation }
+        % endif 
+        % if response.choice == 'agree_disagree':
+        ${ response.explanation }
+        % endif 
+        % if response.choice == 'dont_know':
+        I don't know if this is true.
+        % endif
+        % if response.choice == 'response_not_required':
+        No response required.
+        % endif
+        % if response.choice == 'needs_legal_conclusion':
+        Calls for a legal conclusion. To the extent a response is required, I disagree.
         % endif
       
       % endfor
