@@ -73,17 +73,16 @@ code: |
 
   eviction_defender_intro
   document_order
-  nav.set_section("review_eviction_answer")
   
 
   signpost_service_of_process
-  nav.set_section("section_eviction_answer_download")  
 
   if other_parties[0].service_method == "email":
     other_parties[0].service_email
   elif other_parties[0].service_method in ["mail", "hand"]:
     other_parties[0].service_address.address
   signature_date  
+  nav.set_section("review_eviction_answer")
   review_eviction_answer
   track_review
 
