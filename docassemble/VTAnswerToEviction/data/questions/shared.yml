@@ -212,7 +212,7 @@ fields:
     maxlength: 400
     js show if: |
       val("allegation_answers[i].choice") == "disagree" || val("allegation_answers[i].choice") == "agree_disagree"
-  - Is there another allegation on the list?: allegation_answers.there_is_another
+  - Is there another numbered allegation?: allegation_answers.there_is_another
     datatype: yesnoradio
 ---
 id: requests for relief
@@ -221,7 +221,7 @@ question: |
 subquestion: |
   If you've suffered damages due to actions by the landlord, you can ask the court for "relief."
 fields:
-  - Do you want to ask for compensatory ($$) damages?: requests_for_relief_damages
+  - Do you want to ask for compensatory (money) damages?: requests_for_relief_damages
     datatype: yesnoradio
   - Do you want to explain what you want and why?: requests_for_relief_damages_why
     maxlength: 200
@@ -244,7 +244,9 @@ id: trial and counterclaim
 question: |
   Asking for a trial or filing a counterclaim
 subquestion: |
-  Are there reasons why you want to file a counterclaim against the landlord? If you do, there will be a filing fee of xxx. You should speak with a lawyer before filing a counterclaim.
+  Are there reasons why you want to file a counterclaim against the landlord? If you do, there will be a filing fee of $90. If you have a low income, you can [apply to waive the counterclaim filing fee.](https://vtlawhelp.org/vtcourtforms/fee-waiver)
+  
+  You should speak with a lawyer before filing a counterclaim.
 fields:
   - Do you want to file a counterclaim?: has_counterclaim
     datatype: yesnoradio
@@ -1198,10 +1200,11 @@ subquestion: |
     
   % endif
 
+  If there is no notice about a hearing, tap Next.
 fields:
   - note: |
       **Did you know?** If your rental unit is in one of these five counties, Legal Services Vermont can help you with your rent escrow hearing: Addison, Chittenden, Franklin, Rutland and Washington Counties. [Contact Legal Services Vermont when you are done with this tool.](https://vtlawhelp.org/contact-us)
-    show if: users[0].address.county == "Addison" or "Chittenden" or "Franklin" or "Rutland" or "Washington" 
+    show if: user_selected_county == "Addison" or "Chittenden" or "Franklin" or "Rutland" or "Washington" 
   - "Date of hearing": original_hearing_date
     datatype: date
     required: False

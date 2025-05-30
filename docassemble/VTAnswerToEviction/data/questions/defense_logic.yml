@@ -319,6 +319,9 @@ fields:
       % endif
     field: false_promises_exists
     datatype: yesnoradio
+  - note: |
+      Important: Start your sentence with "The landlord ..."
+    show if: false_promises_exists
   - label: |
       % if person_answering == "tenant":
       What false promises did your landlord make to you?
@@ -838,6 +841,30 @@ content: |
   * whether your landlord must follow discrimination laws
 
   Depending on your answer, there may be a {defense} to the eviction.
+
+
+---
+id: discrimination_classes_defense_template
+template: discrimination_classes_defense_template
+subject: |
+  What are protected classes?
+content: |
+  It’s illegal to discriminate against or harass anyone about housing because of:
+
+  - Race, Color
+  - National Origin / Ethnicity
+  - Religion
+  - Disability
+  - Minor Children
+  - Sex, Gender and Sexual Orientation
+  - Abuse, Sexual Assault or Stalking
+  - Age
+  - Public Assistance
+  - Marital Status
+  
+  If your situation falls into one of those categories, you are in a protected class.
+  
+  [Learn more on the VTLawHelp.org website.](https://www.vtlawhelp.org/discriminationfair-housing)
 ---
 id: disability
 question: |
@@ -952,13 +979,13 @@ template: disability_defense_example_template
 subject: |
   Can you give me an example?
 content: |
-  <h2 class="h4">Example 1: child making noise</h2>
+  <h2 class="h4">Example 1: Child making noise</h2>
   A tenant's child with autism made a lot of noise.
 
   The tenant asked the landlord to give them time to see if the child's new therapy
   would help reduce the noise. They also offered to use rugs on more floors.
 
-  <h2 class="h4">Example 2: late payment of rent</h2>
+  <h2 class="h4">Example 2: Late payment of rent</h2>
   A tenant's disability check often came late, making the tenant late when paying
   their rent.
 
@@ -1047,6 +1074,8 @@ subquestion: |
   % else:
   The tenant has the right to be free from discrimination in housing.
 
+  ${ collapse_template(disability_defense_example_template) }
+  
   If:
 
   1. the tenant is a member of a protected class, and
@@ -1231,7 +1260,7 @@ fields:
     field: excessive_rent
     datatype: yesnoradio
 ---
-id: Complaint requirements - rent amount
+id: complaint requirements - rent amount
 question: |
   % if person_answering == "tenant":
   How much rent does your landlord say that you owe?
@@ -1275,7 +1304,7 @@ fields:
     field: other_charges_alleged
     datatype: yesnomaybe
   - note: |
-      Other charges may include a pet fee, cleaning fee, fee for repairs, etc.
+      Other charges may include a pet fee, late fee, cleaning fee, fee for repairs, etc.
 ---
 id: rent separated from other charges
 question: |
@@ -1301,12 +1330,12 @@ question: |
   Notice to Vacate
 subquestion: |
   % if person_answering == "tenant":
-  Your landlord must give you a notice to end your tenancy
+  Your landlord must give you a written notice to end your tenancy
   before filing an eviction case. 
   The amount of time that the landlord must give you depends on the kind 
   of tenancy you have.
   % else:
-  The tenant's landlord must give the tenant a notice to end their tenancy
+  The tenant's landlord must give the tenant a written notice to end their tenancy
   before filing an eviction case.
   The amount of time that the landlord must give the tenant depends on the kind
   of tenancy the tenant has.
@@ -1321,8 +1350,7 @@ subquestion: |
 
   There is no standard form for the notice.
   % if person_answering == "tenant":
-  If you do not have the notice in front of you, do your best to answer
-  from memory.
+  If you do not have the notice in front of you, do your best to answer from memory.
   % endif
 fields:
   - label: |
