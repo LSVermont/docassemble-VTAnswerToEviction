@@ -144,11 +144,13 @@ content: |
 
 
 
-
-
-
-
-
+---
+id: wants to stay in rental unit
+question: |
+  Do you want to stay in your rental unit?
+fields:
+  - "I want to stay": wants_to_stay_in_rental_unit
+    datatype: yesnoradio
 ---
 id: allegations on complaint
 question: |
@@ -192,7 +194,7 @@ subquestion: |
 fields:
   - Do you want to ask for compensatory ($$) damages?: requests_for_relief_damages
     datatype: yesnoradio
-  - Do you want to explain why you want this?: requests_for_relief_damages_why
+  - Do you want to explain what you want and why?: requests_for_relief_damages_why
     maxlength: 200
     required: False
     show if: requests_for_relief_damages
@@ -202,11 +204,12 @@ fields:
     maxlength: 200
     required: False
     show if: requests_for_relief_repair
-  - Do you want to ask for some other kind of relief?: requests_for_relief_damages
+  - Do you want to ask for some other kind of relief?: requests_for_relief_other
     datatype: yesnoradio
-  - What would you like to ask for?: requests_for_relief_damages_why
+  - What would you like to ask for?: requests_for_relief_other_why
     maxlength: 200
     required: False
+    show if: requests_for_relief_other
 ---
 id: trial and counterclaim
 question: |

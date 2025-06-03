@@ -395,6 +395,8 @@ review:
       % else:
       **None**
       % endif
+
+
   - Edit:
       - will_offer_payment
       - recompute:
@@ -2420,6 +2422,48 @@ review:
     show if: not defense_ud_did_not_violate_lease
   - raw html: |
       ${ end_accordion() }
+
+
+      
+  - raw html: |
+      ${ start_accordion("About your Answer", showing=False) }
+  - Edit:
+      - wants_to_stay_in_rental_unit
+    button: |
+      You want to stay in your rental unit:
+      **${ word(yesno(wants_to_stay_in_rental_unit))}**
+  - Edit:
+      - requests_for_relief_damages
+    button: |
+      You want to compensatory damages:
+      **${ word(yesno(requests_for_relief_damages))}**
+  - Edit:
+      - requests_for_relief_repair
+    button: |
+      You want landlord to repair defects in your rental unit:
+      **${ word(yesno(requests_for_relief_repair ))}**
+  - Edit:
+      - requests_for_relief_other
+    button: |
+      You want some other kind of relief:
+      **${ word(yesno(requests_for_relief_other ))}**. ${ requests_for_relief_other_why }
+  - Edit:
+      - has_counterclaim
+    button: |
+      You have a counterclaim:
+      **${ word(yesno(has_counterclaim))}**
+  - Edit:
+      - wants_jury_trial
+    button: |
+      You want to ask for a jury trial:
+      **${ word(yesno(wants_jury_trial))}**
+  - raw html: |
+      ${ end_accordion() }
+
+
+
+
+
 ---
 id: users.revisit
 continue button field: users.revisit
