@@ -1,3 +1,6 @@
+### This file has the code for the review screen ###
+
+
 ---
 id: defenses explanation
 continue button field: explanation_answer
@@ -273,7 +276,7 @@ template: defense_lease_not_attached_template
 subject: | 
   Plaintiff did not provide a copy or description of the lease
   in the Complaint and therefore failed to comply with
-  M.R.C.P. § 55.22
+  V.S.A. § xxxx
 content: |
   A landlord must attach the written {lease} to the landlord's complaint to be able to evict.  
 ---
@@ -703,8 +706,74 @@ review:
       % endif
        <strong>${ word(yesno(petition_available)) }</strong>
       % endif
+
+
   - raw html: |
-      ${ next_accordion('Potential Eviction Defenses', showing=False) }
+      ${ next_accordion("About your Answer", showing=False) }
+
+  - Edit:
+      - allegation_answers.revisit
+    button: |
+      **Your response to each allegation in landlord's Complaint**
+      
+      % for response in allegation_answers.complete_elements():
+        **Paragraph ${ loop.index + 1 }:**
+        % if response.choice == 'agree':
+        I agree.
+        % endif
+        % if response.choice == 'disagree':
+        ${ response.explanation }
+        % endif 
+        % if response.choice == 'agree_disagree':
+        ${ response.explanation }
+        % endif 
+        % if response.choice == 'dont_know':
+        I don't know if this is true.
+        % endif
+        % if response.choice == 'response_not_required':
+        No response required.
+        % endif
+        % if response.choice == 'needs_legal_conclusion':
+        Calls for a legal conclusion. To the extent a response is required, I disagree.
+        % endif
+      
+      % endfor
+  - Edit:
+      - wants_to_stay_in_rental_unit
+    button: |
+      You want to stay in your rental unit:
+      **${ word(yesno(wants_to_stay_in_rental_unit))}**  
+  - Edit:
+      - requests_for_relief_damages
+    button: |
+      You want to compensatory damages:
+      **${ word(yesno(requests_for_relief_damages))}**
+  - Edit:
+      - requests_for_relief_repair
+    button: |
+      You want landlord to repair defects in your rental unit:
+      **${ word(yesno(requests_for_relief_repair ))}**
+  - Edit:
+      - requests_for_relief_other
+    button: |
+      You want some other kind of relief:
+      **${ word(yesno(requests_for_relief_other ))}**. ${ requests_for_relief_other_why }
+  - Edit:
+      - has_counterclaim
+    button: |
+      You have a counterclaim:
+      **${ word(yesno(has_counterclaim))}**
+  - Edit:
+      - wants_jury_trial
+    button: |
+      You want to ask for a jury trial:
+      **${ word(yesno(wants_jury_trial))}**
+
+
+
+      
+  - raw html: |
+      ${ next_accordion('Potential eviction defenses for your Answer', showing=False) }
   - note: | 
       Based on your answers, the following eviction defenses may apply in your case.  These defenses are included in your Answer with the following titles.
       
@@ -870,7 +939,7 @@ review:
       ${ end_accordion() }
     show if: defense_vawa
   - raw html: |
-      ${ start_accordion('Landlord has failed to comply with M.R.C.P. § 55.22') }
+      ${ start_accordion('Landlord did not attach the written lease to their Complaint and failed to comply with V.S.A. § xxxx') }
     show if: defense_lease_not_attached
   - note: |
       A landlord must attach the written lease to the landlord's complaint to be able to evict.        
@@ -1554,7 +1623,7 @@ review:
       ${ end_accordion() }
     show if: defense_ud_did_not_violate_lease
   - raw html: |
-      ${ next_accordion('Eviction Defenses Not Included', showing=False) }
+      ${ next_accordion('Eviction defenses not included in your Answer', showing=False) }
   - note: | 
       Based on your answers, the following eviction defenses do not apply in your case.  These defenses are not included in your Answer.
   - raw html: |
@@ -2254,7 +2323,7 @@ review:
       ${ end_accordion() }
     show if: not defense_estoppel_illegality
   - raw html: |
-      ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with RSMo § 441.060') }
+      ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with V.S.A. § xxxx') }
     show if: not defense_failure_to_terminate
   - note: |
       A landlord must give proper notice to evict in an Unlawful Detainer case.  
@@ -2286,7 +2355,7 @@ review:
       
       % endif
       
-      Edit above
+      Edit this info above.
     show if: not defense_failure_to_terminate
   - note: |
       **The Plaintiff gave a written notice to terminate Defendant‘s tenancy.**
@@ -2420,45 +2489,22 @@ review:
   - raw html: |
       ${ end_accordion() }
     show if: not defense_ud_did_not_violate_lease
+
+  - raw html: |
+      ${ start_accordion('Landlord brought this eviction as retaliation after I complained') }
+      ${ end_accordion() }
+  - raw html: |
+      ${ start_accordion('Waiver - a new tenancy was created or my landlord said I could stay') }
+      ${ end_accordion() }
+  - raw html: |
+      ${ start_accordion('Other affirmative defense') }
+      ${ end_accordion() }
   - raw html: |
       ${ end_accordion() }
 
 
       
-  - raw html: |
-      ${ start_accordion("About your Answer", showing=False) }
-  - Edit:
-      - wants_to_stay_in_rental_unit
-    button: |
-      You want to stay in your rental unit:
-      **${ word(yesno(wants_to_stay_in_rental_unit))}**
-  - Edit:
-      - requests_for_relief_damages
-    button: |
-      You want to compensatory damages:
-      **${ word(yesno(requests_for_relief_damages))}**
-  - Edit:
-      - requests_for_relief_repair
-    button: |
-      You want landlord to repair defects in your rental unit:
-      **${ word(yesno(requests_for_relief_repair ))}**
-  - Edit:
-      - requests_for_relief_other
-    button: |
-      You want some other kind of relief:
-      **${ word(yesno(requests_for_relief_other ))}**. ${ requests_for_relief_other_why }
-  - Edit:
-      - has_counterclaim
-    button: |
-      You have a counterclaim:
-      **${ word(yesno(has_counterclaim))}**
-  - Edit:
-      - wants_jury_trial
-    button: |
-      You want to ask for a jury trial:
-      **${ word(yesno(wants_jury_trial))}**
-  - raw html: |
-      ${ end_accordion() }
+
 
 
 
@@ -2588,4 +2634,28 @@ edit:
   - attempt_method
   - was_attempt_full
   - has_refused_payment
+---
+---
+id: allegation_answers.revisit
+continue button field: allegation_answers.revisit
+question: |
+  Edit your responses to each allegation in the Complaint
+subquestion: |
+  ${ allegation_answers.table }
+  
+  ${ allegation_answers.add_action() }
+---
+id: allegation_answers.table
+table: allegation_answers.table
+rows: allegation_answers
+columns:
+  - Paragraph: |
+      "${ ordinal(loop.index).capitalize() }"
+  - How you respond: |
+      row_item.choice
+  - Explanation: |
+      row_item.explanation if defined('row_item.explanation') else ""
+edit:
+  - choice
+  - explanation
 ---

@@ -1,3 +1,6 @@
+### This file is the main yml file for the interview. It has the interview order code blocks. ###
+
+
 ---
 include:
   - shared.yml
@@ -520,9 +523,9 @@ id: soft exit old judgment
 decoration: hand
 question: |
   % if person_answering == "tenant":
-  You may not want to {file} an {answer}
+  You may not want to {file} an {Answer}
   % else: 
-  The tenant may not want to {file} an {answer}
+  The tenant may not want to {file} an {Answer}
   % endif
 subquestion: |
   % if person_answering == "tenant":
@@ -543,19 +546,19 @@ sets: posting_warning
 decoration: hand
 question: |
   % if person_answering == "tenant":
-  You may not want to {file} an {answer}
+  You may not want to {file} an {Answer}
   % else: 
-  The tenant may not want to {file} an {answer}
+  The tenant may not want to {file} an {Answer}
   % endif
 subquestion: |
   % if person_answering == "tenant":
   You said that
   % if tenant_got_summons is None:
-  you do not know if you received the {Summons} and {Petition}.
+  you do not know if you received the {Summons} and {Complaint}.
   % elif not tenant_got_summons:
-  you did not receive the {Summons} and {Petition} at all.
+  you did not receive the {Summons} and {Complaint} at all.
   % else:
-  you got the {Summons} and {Petition} in the following ways:
+  you got the {Summons} and {Complaint} in the following ways:
   % for method in method_of_summons_service.true_values():
   
    - ${ method_of_summons_service_text[method] }  
@@ -564,10 +567,10 @@ subquestion: |
   
   In order to serve a tenant personally a landlord must:
   
-   - Have the sheriff or a process server hand the tenant the summons and petition; OR
-   - Send the summons and petition to the tenant through regular or certified mail and post the summons and petition at the tenant's door.
+   - Have the sheriff or a "process server" hand the tenant the Summons and Complaint; OR
+   - Send the Summons and Complaint to the tenant through regular or certified mail and post the Summons and Complaint at the tenant's door.
   
-  If your landlord did not serve you personally, the landlord cannot sue you for money damages.  If you file an answer, the court may order 
+  If your landlord did not serve you personally, the landlord cannot sue you for money damages.  If you file an Answer, the court may order 
   you to pay money that you would not need to pay otherwise.
 
   You may still want to keep going if you:
@@ -579,11 +582,11 @@ subquestion: |
   You may want to talk to a lawyer to decide for sure.
   % else: 
   % if tenant_got_summons is None:
-  The tenant does not know if the tenant received the Summons and Petition at all.
+  The tenant does not know if the tenant received the Summons and Complaint at all.
   % elif not tenant_got_summons:
-  The tenant did not receive the Summons and Petition at all.
+  The tenant did not receive the Summons and Complaint at all.
   % else:
-  The tenant got the Summons and Petition in the following ways:
+  The tenant got the Summons and Complaint in the following ways:
   % for method in method_of_summons_service.true_values():
   
    - ${ method_of_summons_service_text[method] }
@@ -593,10 +596,10 @@ subquestion: |
 
   In order to serve a tenant personally a landlord must:
   
-   - Have the sheriff or a process server hand the tenant the summons and petition; OR
-   - Send the summons and petition to the tenant through regular or certified mail and post the summons and petition at the tenant's door.
+   - Have the sheriff or a process server hand the tenant the Summons and Complaint; OR
+   - Send the Summons and Complaint to the tenant through regular or certified mail and post the Summons and Complaint at the tenant's door.
   
-  If the landlord did not serve the tenant personally, the landlord cannot sue the tenant for money damages.  If the tenant files an answer, the court may order 
+  If the landlord did not serve the tenant personally, the landlord cannot sue the tenant for money damages.  If the tenant files an Answer, the court may order 
   the tenant to pay money that the tenant would not need to pay otherwise.
 
   The tenant may still want to keep going if they:
@@ -617,9 +620,9 @@ buttons:
 id: yes file an answer
 question: |
   % if person_answering == "tenant":
-  Tenants in your situation usually {file} an {answer}
+  Tenants in your situation usually {file} an {Answer}
   % else: 
-  Tenants in this situation usually {file} an {answer}
+  Tenants in this situation usually {file} an {Answer}
   % endif
 subquestion: |
   % if person_answering == "tenant":
@@ -633,12 +636,12 @@ subquestion: |
   mail and posting.
   % endif
   
-  In your situation, most tenants file an answer. An answer is a document that you file with the court to respond to the landlord's petition. You can explain why you shouldn't be evicted in an answer.
+  In your situation, most tenants file an Answer. An Answer is a document that you file with the court to respond to the landlord's Complaint. You can explain why you shouldn't be evicted in an Answer.
   % else:
   You said you do not know if you got the Summons and Complaint. You should try to find out if you received the Summons and Complaint to determine whether you should file an Answer. An Answer makes it easier to defend against an eviction, but if you file an Answer in a case where you were not served the Summons and Complaint, you could end up owing the landlord money.
   % endif
 
-  Filing an answer may:
+  Filing an Answer may:
 
   * stop your {eviction}
   * give you more time
@@ -646,7 +649,7 @@ subquestion: |
   * all of the above.
 
   The rest of the questions in this tool will complete your
-  answer.
+  Answer.
   
   % else:
   % if tenant_got_summons:
@@ -660,19 +663,19 @@ subquestion: |
   % endif
   
   % else:
-  You said the tenant does not know if they got the {Summons} and {Petition}.
+  You said the tenant does not know if they got the {Summons} and {Complaint}.
   % endif
   In this situation,
-  most tenants file an answer.  An answer is a document that the tenant files with the court to respond to the landlord's petition.  The tenant can explain why the tenant shouldn't be evicted in an answer.
+  most tenants file an Answer.  An Answer is a document that the tenant files with the court to respond to the landlord's Complaint.  The tenant can explain why the tenant shouldn't be evicted in an Answer.
 
-  Filing an answer may:
+  Filing an Answer may:
 
   * Stop the tenant's {eviction}, or
   * Lower the amount that the tenant needs to pay their landlord, or
   * both.
 
   The rest of the questions in this tool will complete the tenant's
-  answer.
+  Answer.
   % endif
 continue button field: recommend_filing_answer
 ---
@@ -692,32 +695,26 @@ question: |
 subquestion: |   
   <p>${ intro_vtcourtforms_3_steps }</p>
   
-  <i class="fas fa-file-text fa-2x"></i> This tool will produce a completed xxxx for Vermont courts. It is used when yyyyyy
+  <i class="fas fa-file-text fa-2x"></i> This tool is used by residents who got a Summons and Complaint for eviction from a Vermont court.
+  
+  Depending on your responses, this tool will produce a completed eviction Answer, or in some cases a Motion to Dismiss the case. It will also print out other court forms you need such as a Certificate of Service and xxxxx.
+
+  After you use this tool, you will need to get the prepared documents to the court and to the landlord (or their lawyer). We will give you instructions at the end in the Next Steps document. 
   
   <i class="fas fa-clock fa-2x"></i> It may take you 45 minutes to complete this.
 
   <i class="fas fa-circle-info fa-2x"></i> It is free to use this program. This site is not a lawyer. Visit our [VTLawHelp.org website](https://vtlawhelp.org/) for legal information.
 
-  Learn about the eviction process on the [VTLawHelp.org website](https://vtlawhelp.org/evictions).
+  Learn about the full eviction process on the [VTLawHelp.org website](https://vtlawhelp.org/evictions).
 
   <p>${ intro_vtcourtforms_created_by }</p>
-fields:
-  - To continue, you must accept the terms of use: acknowledged_information_use
-    datatype: checkboxes
-    none of the above: False    
-    minlength: 1
-    choices:
-      - I accept the terms of use.
-    validation messages:
-      minlength: |
-        You cannot continue unless you agree to the terms of use.
 continue button field: al_intro_screen
 ---
-id: you can do it affirmation
+id: to keep in mind
 question: |
   To keep in mind...
 subquestion: |
-  ${ users[0].name.first }, it may take you about **xx minutes** to use this tool. 
+  ${ users[0].name.first }, it may take you about **45 minutes** to use this tool. 
   
   - You can make an account to save your work and come back at any time.
 
@@ -726,19 +723,18 @@ subquestion: |
   - At the end you will have customized documents, ready to {file} in court.
 continue button field: greet_user
 ---
-id: how to answer
+id: about this tool
 #decoration: info-circle
 question: |
-  About this interview
+  About this tool
 subquestion: |
   NEED TO EDIT THIS INTO OUR OWN WORDS
   
-  This is a place to tell your side of the story about you, 
-  your landlord, and why they want to evict you.
+  This is a place to tell your side of the story about you, your landlord, and why they want to evict you.
 
-  Your answers complete your **{answer|Eviction Answer}** form and any other forms that you need.
-  You will need to **print** and **deliver**
-  the forms to the court on your own.
+  Your answers complete your **{Answer|Eviction Answer}** and/or any other forms that you need.
+  
+  You will need to **print** and **deliver** the documents to the court on your own.
 
   <h2 class="h4">What to do</h2>
 
@@ -748,24 +744,34 @@ subquestion: |
     better than none.
   1. Sometimes, you might want to look up an answer. That's okay! But looking up some 
     things can take time and might be tricky. If you can't find the answer, or it's taking 
-    too long, it's okay to leave the question blank.
-  4. Filling this out doesn't stop talks with your landlord. It might help you both
-     agree about what is fair.
+    too long, it's sometimes okay to leave the question blank.
+  4. Using this tool doesn't stop talks with your landlord. It might help you both agree about what is fair.
 
   <h2 class="h4">What documents to find now</h2>
 
   Before you start, try to find these documents from the court and your landlord:
 
-  1. The {Summons} from the court
-  1. The Landlord's {petition}
-  1. The eviction {notice}
-  1. Your {lease}/rental agreement
+  1. the {Summons} from the court
+  1. the {Complaint} from the landlord or their lawyer
+  1. the eviction {notice} from the landlord or their lawyer
+  1. the {lease}/rental agreement
 
   If you can't find a document, it is okay to keep going. Just do your best to answer
   the questions from what you remember.
+
+  <h2 class="h4">Terms of use</h2>
+
+fields:
+  - To continue, you must accept our [terms of use.](https://vtlawhelp.org/vtcourtforms/terms-of-use): acknowledged_information_use
+    datatype: checkboxes
+    none of the above: False    
+    minlength: 1
+    choices:
+      - I accept the terms of use.
+    validation messages:
+      minlength: |
+        You cannot continue unless you agree to the terms of use.
 continue button field: eviction_defender_intro
-#buttons:
-#  - I agree: continue
 ---
 id: case type kickout for answer
 only sets: case_type_kickout
@@ -775,7 +781,7 @@ code: |
       motion_to_continue_order
   case_type_kickout = True
 ---
-id: petition review order
+id: complaint review order
 
 code: |
   docket_number

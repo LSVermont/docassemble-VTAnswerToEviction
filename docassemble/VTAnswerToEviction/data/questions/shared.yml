@@ -1,3 +1,7 @@
+### This file has a lot of the questions that are asked in the interview ###
+
+
+---
 id: shared include block
 include:
   - docassemble.AssemblyLine:assembly_line.yml
@@ -165,24 +169,49 @@ fields:
 #    datatype: integer
 #    default: 0
 ---
-
+code: |
+  response_options = [
+                {'agree': "I agree."},
+                {'disagree': "I disagree."},
+                {'dont_know': "I don't know if this is true."},
+                {'agree_disagree': "I agree with one part, but disagree with another."},
+                {'response_not_required': "No response is needed for this paragraph."},
+                {'needs_legal_conclusion': "I cannot reply to this because it calls for a legal conclusion. To the extent a response is required, I disagree."},
+              ]
+---
 id: how respond to each allegation
 question: |
   How do you reply to the **${ ordinal(i) }** allegation?
 subquestion: |
-  On the Complaint from the landlord, look at the **${ ordinal(i) }** allegation.
+  In your Answer, you must reply to each allegation.
   
-  You must reply to each allegation with one of the following.
+  On the Complaint from the landlord, look at the **${ ordinal(i) }** allegation.
 fields:
-  - How do you answer this allegation?: allegation_answers[i].choice
+  - How do you reply to this allegation?: allegation_answers[i].choice
     datatype: radio
-    choices:
-      - I agree.
-      - I disagree.
-      - I don't know if this is true.
-  - Do you want to explain your answer?: allegation_answers[i].explanation
-    maxlength: 200
-    required: False
+    code: |
+      response_options
+
+  - note: |
+      If you don't know, it's OK to select "I don't know if this is true."
+  - note: |
+      Explain what you disagree with. 
+      
+      Important: Start the sentence with, "I disagree that ..."
+    js show if: |
+      val("allegation_answers[i].choice") == "disagree"
+  - note: |
+      Explain what you agree with and disagree with.
+      
+      Important: Start those sentences with, "I agree that ..." "I disagree that ..."
+    js show if: |
+      val("allegation_answers[i].choice") == "agree_disagree"
+  - Explanation (400 characters max.): allegation_answers[i].explanation
+    input type: area
+    rows: 2
+    maxlength: 400
+    js show if: |
+      val("allegation_answers[i].choice") == "disagree" || val("allegation_answers[i].choice") == "agree_disagree"
   - Is there another allegation on the list?: allegation_answers.there_is_another
     datatype: yesnoradio
 ---
@@ -238,13 +267,16 @@ id: who is using this interview
 question: |
   Who is using this tool?
 fields:
-  - I am: person_answering
+  - "I am:": person_answering
     datatype: radio
     choices:
-      - The tenant: tenant
-      - An attorney: attorney
-      - Someone **else** helping a tenant: tenant_helper
-  - This is a right to counsel case for an VT legal aid program: is_right_to_counsel
+      - the tenant: tenant
+      - an attorney: attorney
+      - someone **else** helping the tenant: tenant_helper
+
+  - note: |
+      The "tenant" is the person who rents the home and is being evicted.
+  - This is a right-to-counsel case for a Vermont legal aid program: is_right_to_counsel
     datatype: yesno
     show if:
       variable: person_answering
@@ -629,9 +661,9 @@ fields:
     hide if: dont_know_docket_number
   - note: |
       % if person_answering == "tenant":
-      You will need to add the case number before you file the document.  You can finish this interview, but it is recommended that you find the {summons} or the online docket to add the case number.
+      You will need to add the case number before you file the document.  You can finish this interview, but it is recommended that you find the {Summons} or the online docket to add the case number.
       % else:
-      The tenant will need to add the case number before the tenant files the document.  You can finish this interview, but it is recommended that you find the {summons} or the online docket to enter the case number now.
+      The tenant will need to add the case number before the tenant files the document.  You can finish this interview, but it is recommended that you find the {Summons} or the online docket to enter the case number now.
       % endif     
     show if: dont_know_docket_number
 validation code: |
@@ -649,7 +681,7 @@ content: |
 id: find_case_number_summons_template
 template: find_case_number_summons_template
 subject: |
-  Where is the case number in the {summons}?
+  Where is the case number in the {Summons}?
 content: |
   The case number is at of the top of the webpage, next to the names of the {Plaintiff} and {Defendant}.
   
@@ -658,7 +690,7 @@ content: |
   ${ warn_picture_is_example_template }
 ---
 ###################### COMPLAINT REVIEW ######################
-id: Petition_introduction
+id: complaint introduction
 question: |
   % if person_answering == "tenant":
   Did you get a Summons and Complaint?
@@ -666,12 +698,12 @@ question: |
   Did the tenant get a Summons and Complaint?
   % endif
 subquestion: |
-  The Summons may look like this redacted example:
+  The Summons, which should be stamped by the court, may look like this redacted example:
  
   [CENTER]
   [FILE VTsummons.png, 60%]
  
-  The Complaint may look like this redacted example:  NEED TO DO THE VT VERSION
+  The Complaint, which should be stamped by the court, may look like this redacted example:  NEED TO DO THE VT VERSION
  
   [CENTER]
   [FILE ComplaintForm.png, 60%]
@@ -679,7 +711,7 @@ subquestion: |
 fields:
   - label: |
       % if person_answering == "tenant":
-      I got a copy of the Summons and Complaint
+      I got a copy of the Summons and Complaint.
       % else:
       Did the tenant get a copy of the Summons and Complaint?
       % endif
@@ -832,6 +864,13 @@ subject: |
   How do I find the Complaint filing date?
 content: |
   xxxxxxxxxxxxxxxxxxx
+---
+
+
+
+
+
+#################### SERVICE ####################
 ---
 id: service method
 generic object: ALIndividual
@@ -1403,6 +1442,10 @@ attachment:
     skip undefined: True
     docx template file: motion_to_set_aside.docx
 ---
+
+
+#################### PREVIEW ####################
+---
 id: preview eviction_defender
 question: |
   % if person_answering == "tenant":
@@ -1429,7 +1472,12 @@ subquestion: |
   % else:
   Remember to come back to this window to continue and sign the form.
   % endif
-continue button field: eviction_defender_preview_question    
+continue button field: eviction_defender_preview_question   
+---
+
+
+
+#################### SIGNATURE ####################
 ---
 id: signature fields set to list
 code: |
@@ -1469,6 +1517,9 @@ code: |
 id: include review
 include:
   - review.yml
+---
+
+#################### DOWNLOAD ####################
 ---
 id: download eviction_defender
 event: eviction_defender_download
