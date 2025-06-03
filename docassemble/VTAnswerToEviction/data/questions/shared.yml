@@ -46,6 +46,7 @@ objects:
   - users: ALPeopleList.using(there_are_any=True)
   - offer_attempts: DAList.using(object_type=DAObject, complete_attribute="attempt_date")
   - allegation_answers: DAList.using(object_type=DAObject, complete_attribute="choice")
+  - requests_for_relief: DAList.using(object_type=DAObject, complete_attribute="choice")
 ---
 id: github_repo_name
 code: |
@@ -142,6 +143,12 @@ content: |
 ---
 
 
+
+
+
+
+
+
 ---
 id: allegations on complaint
 question: |
@@ -177,6 +184,48 @@ fields:
   - Is there another allegation on the list?: allegation_answers.there_is_another
     datatype: yesnoradio
 ---
+id: requests for relief
+question: |
+  Your requests for relief
+subquestion: |
+  If you've suffered damages due to actions by the landlord, you can ask the court for "relief."
+fields:
+  - Do you want to ask for compensatory ($$) damages?: requests_for_relief_damages
+    datatype: yesnoradio
+  - Do you want to explain why you want this?: requests_for_relief_damages_why
+    maxlength: 200
+    required: False
+    show if: requests_for_relief_damages
+  - "Do you want to ask for an order requiring the landlord to repair defects in your rental unit?": requests_for_relief_repair
+    datatype: yesnoradio
+  - Do you want to explain why you want this?: requests_for_relief_repair_why
+    maxlength: 200
+    required: False
+    show if: requests_for_relief_repair
+  - Do you want to ask for some other kind of relief?: requests_for_relief_damages
+    datatype: yesnoradio
+  - What would you like to ask for?: requests_for_relief_damages_why
+    maxlength: 200
+    required: False
+---
+id: trial and counterclaim
+question: |
+  Asking for a trial or filing a counterclaim
+subquestion: |
+  Are there reasons why you want to file a counterclaim against the landlord? If you do, there will be a filing fee of xxx. You should speak with a lawyer before filing a counterclaim.
+fields:
+  - Do you want to file a counterclaim?: has_counterclaim
+    datatype: yesnoradio
+  - Do you want to explain why you want this?: has_counterclaim_why
+    maxlength: 200
+    required: False
+    show if: requests_for_relief_damages
+  - note: |
+      You may also ask for a jury trial. You might do this if xxxxxxxxxxxx. You should speak with a lawyer before asking for a jury trial.
+  - "Do you want to ask for a jury trial?": wants_jury_trial
+    datatype: yesnoradio
+---
+
 
 
 
