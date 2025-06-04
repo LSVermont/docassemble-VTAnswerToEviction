@@ -541,7 +541,11 @@ fields:
 id: Calculating if hearing date is past
 depends on: original_hearing_date
 code: |
-  original_hearing_date_past = original_hearing_date < today()
+  if original_hearing_date == '':
+    original_hearing_date_past == False
+  else:
+    original_hearing_date_past = original_hearing_date < today()
+    
 ---
 sets:
   - other_parties[i].name.first
