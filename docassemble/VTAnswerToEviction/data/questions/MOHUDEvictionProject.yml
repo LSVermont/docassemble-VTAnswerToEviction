@@ -92,7 +92,7 @@ code: |
 
   
   motions_for_hearing
-  notice_of_hearing_attachment.enabled
+#  notice_of_hearing_attachment.enabled
   
 
   set_progress(90)
@@ -811,24 +811,24 @@ comment: |
 ########### ENABLING AND DISABLING THE VARIOUS ATTACHMENTS #############
 
 
----
-id: add motion to continue if hearing not in the past
-depends on: original_hearing_date_past
-code: |
-  eviction_motion_to_continue_attachment.enabled = not original_hearing_date_past and not motion_to_set_aside_attachment.enabled
----
-id: add motion for leave to file if hearing is in the past
-depends on: original_hearing_date_past
-code: |
-  eviction_motion_for_leave_attachment.enabled = original_hearing_date_past and not motion_to_set_aside_attachment.enabled
----
-id: add eviction discovery if wants discovery
-code: |
-  eviction_discovery_attachment.enabled = False
----
-id: add motion to shorten time if wants discovery and hearing date in past 
-code: |
-  motion_to_shorten_time_attachment.enabled = False
+#---
+#id: add motion to continue if hearing not in the past
+#depends on: original_hearing_date_past
+#code: |
+#  eviction_motion_to_continue_attachment.enabled = not original_hearing_date_past and not motion_to_set_aside_attachment.enabled
+#---
+#id: add motion for leave to file if hearing is in the past
+#depends on: original_hearing_date_past
+#code: |
+#  eviction_motion_for_leave_attachment.enabled = original_hearing_date_past and not motion_to_set_aside_attachment.enabled
+##---
+#id: add eviction discovery if wants discovery
+#code: |
+#  eviction_discovery_attachment.enabled = False
+#---
+#id: add motion to shorten time if wants discovery and hearing date in past 
+#code: |
+#  motion_to_shorten_time_attachment.enabled = False
 ---
 depends on:
   - final_judgment
@@ -866,9 +866,9 @@ id: add motion to dismiss if no lease
 code: |
   motion_to_dismiss_attachment.enabled = not motion_to_set_aside_attachment.enabled and defense_lease_not_attached
 ---
-id: add notice of hearing if any motions enabled
-code: |
-  notice_of_hearing_attachment.enabled = motion_to_shorten_time_attachment.enabled or eviction_motion_for_leave_attachment.enabled or eviction_motion_to_continue_attachment.enabled or motion_to_set_aside_attachment.enabled
+#id: add notice of hearing if any motions enabled
+#code: |
+#  notice_of_hearing_attachment.enabled = motion_to_shorten_time_attachment.enabled or eviction_motion_for_leave_attachment.enabled or eviction_motion_to_continue_attachment.enabled or motion_to_set_aside_attachment.enabled
 ---
 id: motions for hearing
 code: |
