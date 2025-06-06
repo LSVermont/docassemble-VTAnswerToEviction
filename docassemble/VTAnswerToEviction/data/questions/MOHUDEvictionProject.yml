@@ -124,7 +124,6 @@ code: |
           "beginning_to_user_information_duration": showifdef("beginning_to_user_information_duration.minutes"),
           "case_information_time": showifdef("snapshot_case_information_time"),
           "user_to_case_information_duration": showifdef("user_to_case_information_duration.minutes"),
-          "case_type": case_type.true_values().elements,
           "eviction_reason": eviction_reason.true_values().elements,
           "docket_number": showifdef("docket_number"),
           "review_time": snapshot_review_time,
@@ -288,7 +287,6 @@ code: |
         "beginning_to_user_information_duration": beginning_to_user_information_duration.minutes,
         "case_information_time": snapshot_case_information_time,
         "user_to_case_information_duration": user_to_case_information_duration.minutes,
-        "case_type": case_type.true_values().elements,
         "eviction_reason": eviction_reason.true_values().elements,
         "docket_number": showifdef("docket_number"),
         "reached_interview_end": False,
@@ -312,7 +310,6 @@ code: |
         "beginning_to_user_information_duration": beginning_to_user_information_duration.minutes,
         "case_information_time": showifdef("snapshot_case_information_time"),
         "user_to_case_information_duration": showifdef("user_to_case_information_duration.minutes"),
-        "case_type": case_type.true_values().elements,
         "eviction_reason": eviction_reason.true_values().elements,
         "docket_number": showifdef("docket_number"),
         "review_time": snapshot_review_time,
@@ -340,7 +337,6 @@ code: |
           "beginning_to_user_information_duration": showifdef("beginning_to_user_information_duration.minutes"),
           "case_information_time": showifdef("snapshot_case_information_time"),
           "user_to_case_information_duration": showifdef("user_to_case_information_duration.minutes"),
-          "case_type": case_type.true_values().elements,
           "eviction_reason": eviction_reason.true_values().elements,
           "docket_number": showifdef("docket_number"),
           "review_time": snapshot_review_time,
@@ -421,7 +417,7 @@ code: |
     
   # Eviction reasons
   eviction_reason
-  check_case_type
+
   if eviction_reason.any_true("lease violation", "criminal activity"):
     defense_no_breach
 
@@ -690,7 +686,7 @@ code: |
 id: basic questions intro screen
 decoration: form-lineal
 question: | 
-  **ROUGH DRAFT TO CUSTOMIZE FOR VT --- ${interview_short_title} in Vermont**
+  **ROUGH DRAFT WE'RE CUSTOMIZING FOR VT --- ${interview_short_title} in Vermont**
 subquestion: |   
   <p>${ intro_vtcourtforms_3_steps }</p>
   
@@ -774,13 +770,13 @@ fields:
         You cannot continue unless you agree to the terms of use.
 continue button field: eviction_defender_intro
 ---
-id: case type kickout for answer
-only sets: case_type_kickout
-code: |
-  if not case_type["AC Rent and Possession"] and not case_type["AC Landlord Action (Bulk)"]:
-    if unlawful_detainer_kick_out_option:
-      motion_to_continue_order
-  case_type_kickout = True
+#id: case type kickout for answer
+#only sets: case_type_kickout
+#code: |
+#  if not case_type["AC Rent and Possession"] and not case_type["AC Landlord Action (Bulk)"]:
+#    if unlawful_detainer_kick_out_option:
+#      motion_to_continue_order
+#  case_type_kickout = True
 ---
 id: complaint review order
 

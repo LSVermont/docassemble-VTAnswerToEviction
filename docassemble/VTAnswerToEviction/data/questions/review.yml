@@ -1457,18 +1457,7 @@ review:
       ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with RSMo § 441.060') }
     show if: defense_failure_to_terminate
   - note: |
-      A landlord must give proper notice to evict in an Unlawful Detainer case or in a Rent and Possession case in subsidized housing.  
-      
-            Case Type:
-      % if case_type.any_true():
-      % for item in case_type.true_values():
-      
-        - **${ item }**
-        
-      % endfor
-      % else:
-      **None**
-      % endif
+      A landlord must give proper notice to evict.
 
       Eviction Reason:
       % if eviction_reason.any_true():
@@ -2315,22 +2304,7 @@ review:
       ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with V.S.A. § xxxx') }
     show if: not defense_failure_to_terminate
   - note: |
-      A landlord must give proper notice to evict in an Unlawful Detainer case.  
-      
-      % if not case_type["AC Unlawful Detainer"] and not eviction_reason["holdover tenancy"] and not eviction_reason["lease violation"] and not eviction_reason["other good cause"] and not is_rent_subsidized:
-      
-      A notice is not required in a Rent and Possession case that is not in subsidized housing.
-      
-      Case Type:
-      % if case_type.any_true():
-      % for item in case_type.true_values():
-      
-        - **${ item }**
-        
-      % endfor
-      % else:
-      **None**
-      % endif
+      A landlord must give proper notice to evict.
 
       Eviction Reason:
       % if eviction_reason.any_true():
@@ -2341,8 +2315,7 @@ review:
       % else:
       **None**
       % endif
-      
-      % endif
+
       
       Edit this info above.
     show if: not defense_failure_to_terminate
@@ -2359,7 +2332,7 @@ review:
       A tenant must get at least a rental period's notice before the filing of the eviction
       
       % endif
-    show if: not defense_failure_to_terminate and (case_type["AC Unlawful Detainer"] or eviction_reason["holdover tenancy"] or eviction_reason["lease violation"] or eviction_reason["other good cause"] or is_rent_subsidized)
+    show if: not defense_failure_to_terminate and (eviction_reason["holdover tenancy"] or eviction_reason["lease violation"] or eviction_reason["other good cause"] or is_rent_subsidized)
   - note: |
       **The landlord gave Defendant the notice required by the lease**
       
