@@ -568,9 +568,9 @@ review:
       % endif
       </strong>
 
-      Date of original hearing: <strong>${ showifdef('original_hearing_date') }</strong>
+      Date of hearing: <strong>${ showifdef('original_hearing_date') }</strong>
 
-      Original hearing time: <strong>${ showifdef('original_hearing_time') } ${ showifdef('other_time') }</strong>
+      Hearing time: <strong>${ showifdef('original_hearing_time') } ${ showifdef('other_time') }</strong>
   - Edit:
       - final_judgment
       - recompute:

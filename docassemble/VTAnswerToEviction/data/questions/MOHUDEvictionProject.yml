@@ -690,13 +690,15 @@ code: |
 id: basic questions intro screen
 decoration: form-lineal
 question: | 
-  **VERY ROUGH DRAFT TO CUSTOMIZE FOR VT --- ${interview_short_title} in Vermont**
+  **ROUGH DRAFT TO CUSTOMIZE FOR VT --- ${interview_short_title} in Vermont**
 subquestion: |   
   <p>${ intro_vtcourtforms_3_steps }</p>
   
   <i class="fas fa-file-text fa-2x"></i> This tool is used by residents who got a Summons and Complaint for eviction from a Vermont court.
   
-  Depending on your responses, this tool will produce a completed eviction Answer, or in some cases a Motion to Dismiss the case. It will also print out other court forms you need such as a Certificate of Service and xxxxx.
+  Depending on your responses, this tool will produce a completed eviction Answer, or in some cases a Motion to Dismiss the case.
+  
+  It will also print out other court forms you may need such as a Notice of Appearance, Certificate of Service, Counterclaim, and/or a fee waiver form.
 
   After you use this tool, you will need to get the prepared documents to the court and to the landlord (or their lawyer). We will give you instructions at the end in the Next Steps document. 
   
