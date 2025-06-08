@@ -855,8 +855,30 @@ fields:
       variable: kind_of_lease_agreement
       is: periodic
 ---
+id: add 3 days if notice sent by mail
+question: |
+  % if person_answering == "tenant":
+  Did your landlord mail the notice?
+  % else: 
+  Did the landlord mail the notice?
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  If the landlord or their lawyer mailed the termination notice to you, you automatically get three extra days added to the notice period. That's to allow for the mail to get to you.
+  % else:
+  If the landlord or their lawyer mailed the termination notice to the tenant, they automatically get three extra days added to the notice period. That's to allow for the mail to get to the tenant.
+  % endif
+
+fields:
+  - "Did the landlord mail the termination notice?": notice_served_by_mail
+    datatype: yesnoradio
+---
 
 
+
+
+
+---
 id: subsidized housing notice requirements
 question: |
   % if person_answering == "tenant":

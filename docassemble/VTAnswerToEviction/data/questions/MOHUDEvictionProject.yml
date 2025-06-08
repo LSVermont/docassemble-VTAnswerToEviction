@@ -364,8 +364,7 @@ code: |
 
   notice_intro
   got_notice_to_terminate
-  #method_of_notice_service
-  #if by mail, add 3 days to notice period
+  notice_served_by_mail
   received_notice_date
   termination_of_tenancy_date
   lease_says_how_much_notice
