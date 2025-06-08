@@ -1784,24 +1784,24 @@ subquestion: |
   If you:
   % if petition_states_rent_amount:
   
-  * Pay the full ${ currency(rent_amount_owed) }, and 
+  * pay the full ${ currency(rent_amount_owed) }, and 
   % else:
   
-  * Pay the full amount you owe, and 
+  * pay the full amount you owe, and 
   % endif
-  * Pay the full court costs
+  * pay the full court costs
 
   You can stop the eviction and stay in your home.
   % else: 
   If the tenant:
   % if petition_states_rent_amount:
   
-  * Pays the full ${ currency(rent_amount_owed) }, and 
+  * pays the full ${ currency(rent_amount_owed) }, and 
   % else:
   
-  * Pays the full amount they owe, and 
+  * pays the full amount they owe, and 
   % endif
-  * Pays the full court costs
+  * pays the full court costs
 
   The tenant can stop the eviction and stay in their home.
   % endif
@@ -1818,9 +1818,9 @@ fields:
 id: warranty of habitability
 question: |
   % if person_answering == "tenant":
-  Does your rental agreement have any of the problems listed below?
+  Does your rental unit have any of the problems listed below?
   % else: 
-  Does the tenant's rental agreement have any of the problems listed below?
+  Does the tenant's rental unit have any of the problems listed below?
   % endif
 subquestion: |
   ${ collapse_template(bad_conditions_explanation_template) }

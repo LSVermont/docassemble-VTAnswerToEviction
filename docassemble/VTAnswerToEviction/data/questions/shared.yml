@@ -161,6 +161,11 @@ question: |
   Are there numbered allegations on the Complaint?
 subquestion: |
   Looking at the Complaint from the landlord, do you see numbered statements (or "allegations")?
+
+  They may look like this example:
+
+  xxxxxxxximagexxxxxxxxx
+  
 fields:
   - "Any allegations?": allegation_answers.there_are_any
     datatype: yesnoradio
@@ -197,13 +202,13 @@ fields:
   - note: |
       Explain what you disagree with. 
       
-      Important: Start the sentence with, "I disagree that ..."
+      Important: Start the sentence with, "**I disagree that** ..."
     js show if: |
       val("allegation_answers[i].choice") == "disagree"
   - note: |
       Explain what you agree with and disagree with.
       
-      Important: Start those sentences with, "I agree that ..." "I disagree that ..."
+      Important: Start those sentences with, "**I agree that** ..." "**I disagree that** ..."
     js show if: |
       val("allegation_answers[i].choice") == "agree_disagree"
   - Explanation (400 characters max.): allegation_answers[i].explanation
@@ -541,7 +546,11 @@ fields:
 id: Calculating if hearing date is past
 depends on: original_hearing_date
 code: |
-  original_hearing_date_past = original_hearing_date < today()
+  if original_hearing_date == '':
+    original_hearing_date_past == False
+  else:
+    original_hearing_date_past = original_hearing_date < today()
+    
 ---
 sets:
   - other_parties[i].name.first
@@ -736,6 +745,9 @@ fields:
       - ${ method_of_summons_service_text["other_delivery"] }: other_delivery
       - "Some other method of getting the Complaint": other
     none of the above: False
+    show if: tenant_got_summons
+  - note: |
+      Be sure to select more than one box if they apply to you.
     show if: tenant_got_summons
   - label: |
       % if person_answering == "tenant":
