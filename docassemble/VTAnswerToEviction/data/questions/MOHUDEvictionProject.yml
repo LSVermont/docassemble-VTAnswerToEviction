@@ -356,7 +356,6 @@ comment: |
   Controls order and branching logic for questions specific to this form
 code: |
 
-  # Eviction reasons
   eviction_reason
   is_rent_subsidized
 
@@ -365,20 +364,25 @@ code: |
 
   notice_intro
   got_notice_to_terminate
+  #method_of_notice_service
+  #if by mail, add 3 days to notice period
   received_notice_date
   termination_of_tenancy_date
   lease_says_how_much_notice
   landlord_gave_notice_required_by_lease
-
+  notice_stated_more_charges_than_rent
+  notice_stated_tenant_can_cure_by_paying
   subsidized_notice_sent_to_housing_authority
   subsidized_notice_includes_vawa_notice
 
   complaint_intro
+  petition_date
+  notice_attached_to_complaint
   subsidized_complaint_includes_hap_tenancy_addendum
   subsidized_complaint_sent_to_housing_authority
 
-  lease_attached
-  petition_states_terms_of_lease
+  if not lease_attached:
+    petition_states_terms_of_lease
 
 
 

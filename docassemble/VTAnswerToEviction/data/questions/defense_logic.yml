@@ -220,19 +220,19 @@ depends on:
 id: now we will ask you about the notice you got
 question: |
   % if person_answering == "tenant":
-  Questions about the eviction notice you got
+  Questions about the termination notice you got
   % else: 
-  Questions about the eviction notice they got
+  Questions about the termination notice they got
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  To start the eviction process, a landlord must first send an eviction notice to you. That has to happen before they file an eviction case in court.
+  To start the eviction process, a landlord must first send a termination notice to you. That has to happen before they file an eviction case in court.
 
   The next questions are about the notice that you got.
 
   It may help to look at the notice. If you do not have it, do your best to answer from your memory.
   % else: 
-  To start the eviction process, a landlord must first send an eviction notice to you. That has to happen before they file an eviction case in court.
+  To start the eviction process, a landlord must first send a termination notice to you. That has to happen before they file an eviction case in court.
 
   The next questions are about the notice that the tenant got.
 
@@ -1448,7 +1448,7 @@ code: |
 ---
 id: notice to terminate
 question: |
-  Notice to Vacate
+  The Notice to Vacate
 subquestion: |
   % if person_answering == "tenant":
   Your landlord must give you a written notice to end your tenancy
@@ -1462,12 +1462,12 @@ subquestion: |
   of tenancy the tenant has.
   % endif
 
-  The notice might be called:
+  The termination notice might be called:
 
-  * Lease Termination,
+  * Notice to Vacate,
   * Notice to Quit,
-  * Notice to Terminate Tenancy,
-  * Notice to Vacate, or
+  * Notice to Terminate Tenancy, 
+  * Lease Termination, or
   * something similar.
 
   There is no standard form for the notice.
@@ -1592,6 +1592,49 @@ fields:
     datatype: yesnomaybe
     show if: lease_says_how_much_notice
 ---
+id: notice must say tenant can cure by paying all
+question: |
+  % if person_answering == "tenant":
+  Full payment mentioned in notice?
+  % else:
+  Full payment mentioned in notice?
+  % endif
+subquestion: |
+  % if person_answering == "tenant": 
+  Did the termination notice for non-payment say you can pay all the rent owed and the tenancy will not be terminated?
+  % else:
+  Did the termination notice for non-payment say that the tenant can pay all the rent owed and the tenancy will not be terminated?
+  % endif
+fields:
+  - "Did the notice say that?": notice_stated_tenant_can_cure_by_paying
+    datatype: yesnomaybe
+---
+id: notice included
+question: |
+  % if person_answering == "tenant":
+  What charges were in the notice?
+  % else:
+  What charges were in the notice?
+  % endif
+subquestion: |
+  % if person_answering == "tenant": 
+  Did the termination notice state an amount of money that includes charges for things other than rent?
+
+  Other charges may include a pet fee, late fee, cleaning fee, fee for repairs, etc.
+  % else:
+  Did the termination notice state an amount of money that includes charges for things other than rent?
+
+  Other charges may include a pet fee, late fee, cleaning fee, fee for repairs, etc.
+  % endif
+fields:
+  - "Did the notice have other charges?": notice_stated_more_charges_than_rent
+    datatype: yesnomaybe
+---
+
+
+
+
+---
 id: ud notice logic
 depends on:
   - got_notice_to_terminate
@@ -1632,11 +1675,18 @@ code: |
   else:
     has_written_lease = True
 ---
-id: lease attached to petition
+id: notice attached to complaint
 question: |
-  Is a copy of the rental agreement attached to the Complaint?
+  Is termination notice attached to the landlord's Complaint?
 fields:
-  - "Is the rental agreement attached to the landlord's Complaint?": lease_attached
+  - "Is a copy of the termination notice attached to the Complaint?": notice_attached_to_complaint
+    datatype: yesnoradio
+---
+id: lease attached to complaint
+question: |
+  Is rental agreement attached to the landlord's Complaint?
+fields:
+  - "Is a copy of the rental agreement attached to the Complaint?": lease_attached
     datatype: yesnoradio
 ---
 id: Complaint requirements - terms of lease
