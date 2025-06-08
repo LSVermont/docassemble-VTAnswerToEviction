@@ -355,6 +355,37 @@ id: interview_order_eviction
 comment: |
   Controls order and branching logic for questions specific to this form
 code: |
+
+  # Eviction reasons
+  eviction_reason
+  is_rent_subsidized
+
+  tenant_got_summons
+  method_of_summons_service
+
+  notice_intro
+  got_notice_to_terminate
+  received_notice_date
+  termination_of_tenancy_date
+  lease_says_how_much_notice
+  landlord_gave_notice_required_by_lease
+
+  subsidized_notice_sent_to_housing_authority
+  subsidized_notice_includes_vawa_notice
+
+  complaint_intro
+  subsidized_complaint_includes_hap_tenancy_addendum
+  subsidized_complaint_sent_to_housing_authority
+
+  lease_attached
+  petition_states_terms_of_lease
+
+
+
+
+
+
+
   ############## Intro
   nav.set_section('section_eviction_answer_intro')
   landlord_doc_name
@@ -395,37 +426,30 @@ code: |
     
   other_parties.gather()
 
-  set_progress(25)
-  ######### About your court case
-  nav.set_section("section_eviction_answer_case")
-  user_selected_county
-  if defined("user_selected_county"):
-    trial_court.address.county
-  docket_number
-
-  original_hearing_date
-  if original_hearing_date_past:
-    if final_judgment:
-      if motion_to_set_aside_attachment.enabled:
-        if motion_to_set_aside_judgment_order_exit:
-          motion_to_set_aside_exit
-      elif judgment_date_more_than_one_year:
-        old_judgment_warning
-  eviction_motion_to_continue_attachment.enabled
-  eviction_motion_for_leave_attachment.enabled
-  petition_date
-    
-  # Eviction reasons
-  eviction_reason
-
-  if eviction_reason.any_true("lease violation", "criminal activity"):
-    defense_no_breach
-
   ######## About your tenancy
   nav.set_section("section_eviction_answer_tenancy")  
   is_rent_subsidized
-  # put kind of lease question here
+  
+  set_progress(25)
 
+
+
+
+
+  
+  ######### Questions to see if Motion to Dismiss applies  -- will go here
+
+  
+
+
+
+
+
+
+  
+  if eviction_reason.any_true("lease violation", "criminal activity"):
+    defense_no_breach
+  
   ######### Claims and defenses
 
   set_progress(50)  
@@ -479,6 +503,27 @@ code: |
   defense_logic
   any_defense_true
   information_collected
+
+
+  ######### About your court case and hearing
+  nav.set_section("section_eviction_answer_case")
+  user_selected_county
+  if defined("user_selected_county"):
+    trial_court.address.county
+  docket_number
+
+  original_hearing_date
+  if original_hearing_date_past:
+    if final_judgment:
+      if motion_to_set_aside_attachment.enabled:
+        if motion_to_set_aside_judgment_order_exit:
+          motion_to_set_aside_exit
+      elif judgment_date_more_than_one_year:
+        old_judgment_warning
+  eviction_motion_to_continue_attachment.enabled
+  eviction_motion_for_leave_attachment.enabled
+  petition_date
+
   
   nav.set_section("review_eviction_answer")
     
@@ -686,13 +731,13 @@ code: |
 id: basic questions intro screen
 decoration: form-lineal
 question: | 
-  **ROUGH DRAFT WE'RE CUSTOMIZING FOR VT --- ${interview_short_title} in Vermont**
+  **DRAFT WE'RE CUSTOMIZING FOR VT --- ${interview_short_title} in Vermont**
 subquestion: |   
   <p>${ intro_vtcourtforms_3_steps }</p>
   
-  <i class="fas fa-file-text fa-2x"></i> This tool is used by residents who got a Summons and Complaint for eviction from a Vermont court.
+  <i class="fas fa-file-text fa-2x"></i> This tool is used by residents who got a Summons and Complaint for eviction in Vermont.
   
-  Depending on your responses, this tool will produce a completed eviction Answer, or in some cases a Motion to Dismiss the case.
+  Depending on your responses, this tool will produce a completed eviction Answer, or -- in some cases -- a Motion to Dismiss the case.
   
   It will also print out other court forms you may need such as a Notice of Appearance, Certificate of Service, Counterclaim, and/or a fee waiver form.
 
@@ -700,7 +745,7 @@ subquestion: |
   
   <i class="fas fa-clock fa-2x"></i> It may take you 45 minutes to complete this.
 
-  <i class="fas fa-circle-info fa-2x"></i> It is free to use this program. This site is not a lawyer. Visit our [VTLawHelp.org website](https://vtlawhelp.org/) for legal information.
+  <i class="fas fa-circle-info fa-2x"></i> It is free to use this program. This site is not a lawyer. Visit our [VTLawHelp.org website](https://vtlawhelp.org) for legal information.
 
   Learn about the full eviction process on the [VTLawHelp.org website](https://vtlawhelp.org/evictions).
 

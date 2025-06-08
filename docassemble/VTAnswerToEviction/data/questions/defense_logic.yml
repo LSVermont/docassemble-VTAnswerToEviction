@@ -212,6 +212,62 @@ depends on:
   - landlord_agreement
   - tenant_compliance_with_agreement
 ---
+
+
+
+
+---
+id: now we will ask you about the notice you got
+question: |
+  % if person_answering == "tenant":
+  Questions about the eviction notice you got
+  % else: 
+  Questions about the eviction notice they got
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  To start the eviction process, a landlord must first send an eviction notice to you. That has to happen before they file an eviction case in court.
+
+  The next questions are about the notice that you got.
+
+  It may help to look at the notice. If you do not have it, do your best to answer from your memory.
+  % else: 
+  To start the eviction process, a landlord must first send an eviction notice to you. That has to happen before they file an eviction case in court.
+
+  The next questions are about the notice that the tenant got.
+
+  It may help to look at the notice.
+  % endif
+continue button field: notice_intro
+---
+id: now we will ask you about the complaint you got
+question: |
+  % if person_answering == "tenant":
+  Questions about the eviction Complaint you got
+  % else: 
+  Questions about the eviction Complaint they got
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  To actually start an eviction case in court, a landlord must send the court a Complaint for eviction.
+
+  The next questions are about the Complaint.
+
+  It may help to look at the Complaint. If you do not have it, do your best to answer from your memory.
+  % else: 
+  To actually start an eviction case in court, a landlord must send the court a Complaint for eviction.
+
+  The next questions are about the Complaint.
+
+  It may help to look at the Complaint.
+  % endif
+continue button field: complaint_intro
+---
+
+
+
+
+---
 id: made settlement
 question: |
   % if person_answering == "tenant":
@@ -799,6 +855,71 @@ fields:
       variable: kind_of_lease_agreement
       is: periodic
 ---
+
+
+id: subsidized housing notice requirements
+question: |
+  % if person_answering == "tenant":
+  What was included in your notice?
+  % else: 
+  What was included in the notice?
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  Since you have subsidized housing, the landlord should have included a Violence Against Women notice along with your notice to vacate / notice to quit.
+  % else:
+  Since they have subsidized housing, the landlord should have included a Violence Against Women notice along with the notice to vacate / notice to quit.
+  % endif
+
+fields:
+  - "Did they include the VAWA notice?": subsidized_notice_includes_vawa_notice
+    datatype: yesnoradio
+  - note: |
+
+      Since you have subsidized housing, the landlord should have sent a copy of your notice to vacate / notice to quit to the housing authority. They may have put a "cc:" line at the bottom of the notice.
+
+      Since they have subsidized housing, the landlord should have sent a copy of your notice to vacate / notice to quit to the housing authority. They may have put a "cc:" line at the bottom of the notice.
+
+  - "Did they copy the housing authority?": subsidized_notice_sent_to_housing_authority
+    datatype: yesnoradio
+
+---
+id: subsidized housing complaint requirements
+question: |
+  % if person_answering == "tenant":
+  About the Complaint from the landlord
+  % else: 
+  About the Complaint from the landlord
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  Since you have subsidized housing, the landlord should have attach to the Complaint the tenancy addendum of the Housing Assistance Payments (HAP) contract.
+  % else:
+  Since the tenant has subsidized housing, the landlord should have attach to the Complaint the tenancy addendum of the Housing Assistance Payments (HAP) contract.
+  % endif
+
+fields:
+  - "Did they attach it?": subsidized_complaint_includes_hap_tenancy_addendum
+    datatype: yesnoradio
+  - note: |
+
+      Since you have subsidized housing, the landlord should have sent a copy of their Complaint to the housing authority. They may have put a "cc:" line at the bottom of the notice.
+
+      Since they have subsidized housing, the landlord should have sent a copy of their Complaint to the housing authority. They may have put a "cc:" line at the bottom of the notice.
+
+  - "Did they copy the housing authority?": subsidized_complaint_sent_to_housing_authority
+    datatype: yesnoradio
+
+---
+
+
+
+
+
+
+
+  
+---
 id: lease_type_text
 variable name: lease_type_text
 use objects: True
@@ -1343,10 +1464,11 @@ subquestion: |
 
   The notice might be called:
 
-  * Lease termination,
+  * Lease Termination,
   * Notice to Quit,
-  * Notice to Terminate Tenancy, or
-  * Notice to Vacate.
+  * Notice to Terminate Tenancy,
+  * Notice to Vacate, or
+  * something similar.
 
   There is no standard form for the notice.
   % if person_answering == "tenant":
