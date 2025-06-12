@@ -855,25 +855,6 @@ fields:
       variable: kind_of_lease_agreement
       is: periodic
 ---
-id: add 3 days if notice sent by mail
-question: |
-  % if person_answering == "tenant":
-  Did your landlord mail the notice?
-  % else: 
-  Did the landlord mail the notice?
-  % endif
-subquestion: |
-  % if person_answering == "tenant":
-  If the landlord or their lawyer mailed the termination notice to you, you automatically get three extra days added to the notice period. That's to allow for the mail to get to you.
-  % else:
-  If the landlord or their lawyer mailed the termination notice to the tenant, they automatically get three extra days added to the notice period. That's to allow for the mail to get to the tenant.
-  % endif
-
-fields:
-  - "Did the landlord mail the termination notice?": notice_served_by_mail
-    datatype: yesnoradio
----
-
 
 
 
@@ -1574,7 +1555,7 @@ subquestion: |
   Most rental agreements will include a specific amount of notice that the landlord
   must give the tenant before filing an eviction case. For example:
   it may say that you must act to fix any problem they notify you about
-  within 7, 10, or 30 days. In the rental agreement, look for a section labeled
+  within 7, 10 or 30 days. In the rental agreement, look for a section labeled
   "Termination," "Notice" or "Default."
 fields:
   - Does the rental agreement say how much {notice} the landlord must give to the tenant?: lease_says_how_much_notice
@@ -1584,13 +1565,15 @@ fields:
       
       For example:
 
-      you can write "30 days" or "the end of next rental period,"
-      depending on what the rental agreement says.
+      you can write "30 days" or "the end of next rental period," depending on what the rental agreement says.
+
+      **Important**: If the landlord or their lawyer **mailed the termination notice** you automatically get **three extra days** added to the notice period. That's to allow for the mail to get to you. Include the three extra days in your answer below.
     label above field: True
     field: notice_required_by_lease
     datatype: area
     rows: 2
     show if: lease_says_how_much_notice
+
   - label: |
       % if person_answering == "tenant":
       **Did the landlord give you the amount of notice required by the rental agreement?**

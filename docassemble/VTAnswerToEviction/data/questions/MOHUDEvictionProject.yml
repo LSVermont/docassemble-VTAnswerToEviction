@@ -364,11 +364,10 @@ code: |
 
   notice_intro
   got_notice_to_terminate
-  notice_served_by_mail
   received_notice_date
   termination_of_tenancy_date
-  lease_says_how_much_notice
-  landlord_gave_notice_required_by_lease
+  if lease_says_how_much_notice:
+    landlord_gave_notice_required_by_lease
   notice_stated_more_charges_than_rent
   notice_stated_tenant_can_cure_by_paying
   subsidized_notice_sent_to_housing_authority
