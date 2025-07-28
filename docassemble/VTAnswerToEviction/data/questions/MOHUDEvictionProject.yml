@@ -362,6 +362,8 @@ code: |
   tenant_got_summons
   method_of_summons_service
 
+
+  ########### motion to dismiss stuff here ##############
   notice_intro
   got_notice_to_terminate
   received_notice_date
@@ -370,19 +372,20 @@ code: |
     landlord_gave_notice_required_by_lease
   notice_stated_more_charges_than_rent
   notice_stated_tenant_can_cure_by_paying
-  subsidized_notice_sent_to_housing_authority
-  subsidized_notice_includes_vawa_notice
+  if is_rent_subsidized:
+    subsidized_notice_sent_to_housing_authority
+    subsidized_notice_includes_vawa_notice
 
   complaint_intro
   petition_date
   notice_attached_to_complaint
-  subsidized_complaint_includes_hap_tenancy_addendum
-  subsidized_complaint_sent_to_housing_authority
-
+  if is_rent_subsidized:
+    subsidized_complaint_includes_hap_tenancy_addendum
+    subsidized_complaint_sent_to_housing_authority
+    subsidized_complaint_includes_hap_tenancy_addendum
   if not lease_attached:
     petition_states_terms_of_lease
-
-
+  motion_to_dismiss_logic
 
 
 
@@ -433,13 +436,6 @@ code: |
   is_rent_subsidized
   
   set_progress(25)
-
-
-
-
-
-  
-  ######### Questions to see if Motion to Dismiss applies  -- will go here
 
   
 
@@ -530,6 +526,46 @@ code: |
   nav.set_section("review_eviction_answer")
     
   document_order = True
+---
+
+id: logic for including a Motion to Dismiss
+code: |
+  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not landlord_gave_notice_required_by_lease
+  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and notice_stated_more_charges_than_rent
+  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_stated_tenant_can_cure_by_paying
+  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and is_rent_subsidized and not subsidized_notice_sent_to_housing_authority
+  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and is_rent_subsidized and not subsidized_notice_includes_vawa_notice
+  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and is_rent_subsidized and not subsidized_complaint_includes_hap_tenancy_addendum
+  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_attached_to_complaint
+  motion_to_dismiss_attachment.enabled = not lease_attached or not petition_states_terms_of_lease
+  motion_to_dismiss_logic = True
+---
+id: add motion to dismiss if no lease
+code: |
+  motion_to_dismiss_attachment.enabled = not motion_to_set_aside_attachment.enabled and defense_lease_not_attached
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ---
 id: motion_to_shorten_time_order
 code: |
@@ -904,10 +940,6 @@ code: |
   wants_discovery = False
   document_order = True
   motion_to_set_aside_exit = True
----
-id: add motion to dismiss if no lease
-code: |
-  motion_to_dismiss_attachment.enabled = not motion_to_set_aside_attachment.enabled and defense_lease_not_attached
 ---
 id: add notice of hearing if any motions enabled
 code: |

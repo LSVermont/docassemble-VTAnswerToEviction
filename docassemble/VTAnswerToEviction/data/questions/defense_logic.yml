@@ -220,9 +220,9 @@ depends on:
 id: now we will ask you about the notice you got
 question: |
   % if person_answering == "tenant":
-  Questions about the termination notice you got
+  Questions about the landlord's termination notice
   % else: 
-  Questions about the termination notice they got
+  Questions about the landlord's termination notice
   % endif
 subquestion: |
   % if person_answering == "tenant":
@@ -243,20 +243,19 @@ continue button field: notice_intro
 id: now we will ask you about the complaint you got
 question: |
   % if person_answering == "tenant":
-  Questions about the eviction Complaint you got
+  Questions about the eviction Complaint from the court
   % else: 
-  Questions about the eviction Complaint they got
+  Questions about the eviction Complaint from the court
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  To actually start an eviction case in court, a landlord must send the court a Complaint for eviction.
+  To actually start an eviction case in court, a landlord must send the court a Complaint for eviction. The court then stamps the Complaint and you get a copy of it along with a Summons.
 
   The next questions are about the Complaint.
 
   It may help to look at the Complaint. If you do not have it, do your best to answer from your memory.
   % else: 
-  To actually start an eviction case in court, a landlord must send the court a Complaint for eviction.
-
+  To actually start an eviction case in court, a landlord must send the court a Complaint for eviction. The court then stamps the Complaint and the tenant gets a copy of it along with a Summons.
   The next questions are about the Complaint.
 
   It may help to look at the Complaint.
@@ -905,11 +904,11 @@ fields:
   - "Did they attach it?": subsidized_complaint_includes_hap_tenancy_addendum
     datatype: yesnoradio
   - note: |
-
+      % if person_answering == "tenant":
       Since you have subsidized housing, the landlord should have sent a copy of their Complaint to the housing authority. They may have put a "cc:" line at the bottom of the notice.
-
+      % else:
       Since they have subsidized housing, the landlord should have sent a copy of their Complaint to the housing authority. They may have put a "cc:" line at the bottom of the notice.
-
+      % endif
   - "Did they copy the housing authority?": subsidized_complaint_sent_to_housing_authority
     datatype: yesnoradio
 
@@ -1451,25 +1450,25 @@ code: |
 ---
 id: notice to terminate
 question: |
-  The Notice to Vacate
+  Did you get a termination notice from the landlord?
 subquestion: |
   % if person_answering == "tenant":
-  Your landlord must give you a written notice to end your tenancy
+  Your landlord must give you a written termination notice to end your tenancy
   before filing an eviction case. 
   The amount of time that the landlord must give you depends on the kind 
   of tenancy you have.
   % else:
-  The tenant's landlord must give the tenant a written notice to end their tenancy
+  The tenant's landlord must give the tenant a written termination notice to end their tenancy
   before filing an eviction case.
   The amount of time that the landlord must give the tenant depends on the kind
   of tenancy the tenant has.
   % endif
 
-  The termination notice might be called:
+  The termination notice might be called a:
 
-  * Notice to Vacate,
-  * Notice to Quit,
-  * Notice to Terminate Tenancy, 
+  * Notice to Vacate
+  * Notice to Quit
+  * Notice to Terminate Tenancy
   * Lease Termination, or
   * something similar.
 
