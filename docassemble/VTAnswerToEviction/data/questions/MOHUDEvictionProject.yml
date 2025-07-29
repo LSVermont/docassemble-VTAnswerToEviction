@@ -69,7 +69,7 @@ id: main order
 mandatory: True
 code: |
   al_intro_screen
-  track_intro
+  #track_intro
 
   eviction_defender_intro
   document_order
@@ -356,17 +356,18 @@ comment: |
   Controls order and branching logic for questions specific to this form
 code: |
   nav.set_section('section_eviction_answer_intro')
+  person_answering
+  if not tenant_got_summons:
+    posting_warning 
   eviction_reason
   is_rent_subsidized
 
-  tenant_got_summons
-  method_of_summons_service
+
 
 
   ########### Motion to dismiss info here
   notice_intro
   got_notice_to_terminate
-  received_notice_date
   termination_of_tenancy_date
   if lease_says_how_much_notice:
     landlord_gave_notice_required_by_lease
@@ -529,7 +530,12 @@ code: |
   document_order = True
 ---
 
-id: logic for including a Motion to Dismiss
+
+
+
+
+---
+id: VT logic for including a Motion to Dismiss
 code: |
   motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not landlord_gave_notice_required_by_lease
   
@@ -542,8 +548,12 @@ code: |
   motion_to_dismiss_attachment.enabled = not lease_attached or not petition_states_terms_of_lease
   
   if eviction_reason["nonpayment of rent"]:
-      motion_to_dismiss_attachment.enabled = got_notice_to_terminate and notice_stated_more_charges_than_rent
-      motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_stated_tenant_can_cure_by_paying
+    motion_to_dismiss_attachment.enabled = got_notice_to_terminate and notice_stated_more_charges_than_rent
+    motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_stated_tenant_can_cure_by_paying
+
+
+
+
   motion_to_dismiss_logic = True
 ---
 id: add motion to dismiss if no lease

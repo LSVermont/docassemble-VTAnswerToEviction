@@ -1455,13 +1455,9 @@ subquestion: |
   % if person_answering == "tenant":
   Your landlord must give you a written termination notice to end your tenancy
   before filing an eviction case. 
-  The amount of time that the landlord must give you depends on the kind 
-  of tenancy you have.
   % else:
   The tenant's landlord must give the tenant a written termination notice to end their tenancy
   before filing an eviction case.
-  The amount of time that the landlord must give the tenant depends on the kind
-  of tenancy the tenant has.
   % endif
 
   The termination notice might be called a:
