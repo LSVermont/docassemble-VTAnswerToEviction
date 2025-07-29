@@ -551,8 +551,9 @@ code: |
     motion_to_dismiss_attachment.enabled = got_notice_to_terminate and notice_stated_more_charges_than_rent
     motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_stated_tenant_can_cure_by_paying
 
+  motion_to_dismiss_attachment.enabled = petition_date < termination_of_tenancy_date
 
-
+  motion_to_dismiss_attachment.enabled = (petition_date - termination_of_tenancy_date).days < 61
 
   motion_to_dismiss_logic = True
 ---
