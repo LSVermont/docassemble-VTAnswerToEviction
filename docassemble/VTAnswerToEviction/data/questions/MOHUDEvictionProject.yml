@@ -362,7 +362,9 @@ code: |
   eviction_reason
   is_rent_subsidized
 
-
+  notice_of_hearing_attachment.enabled = False
+  eviction_motion_for_leave_attachment.enabled = False
+  original_hearing_date_past = False
 
 
   ########### Motion to dismiss info here
@@ -511,18 +513,18 @@ code: |
   if defined("user_selected_county"):
     trial_court.address.county
   docket_number
-
-  original_hearing_date
-  if original_hearing_date_past:
-    if final_judgment:
-      if motion_to_set_aside_attachment.enabled:
-        if motion_to_set_aside_judgment_order_exit:
-          motion_to_set_aside_exit
-      elif judgment_date_more_than_one_year:
-        old_judgment_warning
-  eviction_motion_to_continue_attachment.enabled
-  eviction_motion_for_leave_attachment.enabled
-  petition_date
+  got_hearing_notice
+  
+  #  if original_hearing_date_past:
+  #    if final_judgment:
+  #      if motion_to_set_aside_attachment.enabled:
+  #        if motion_to_set_aside_judgment_order_exit:
+  #          motion_to_set_aside_exit
+  #      elif judgment_date_more_than_one_year:
+  #        old_judgment_warning
+  #  eviction_motion_to_continue_attachment.enabled
+  #  eviction_motion_for_leave_attachment.enabled
+  #  petition_date
 
   
   nav.set_section("review_eviction_answer")
@@ -913,10 +915,10 @@ depends on: original_hearing_date_past
 code: |
   eviction_motion_to_continue_attachment.enabled = not original_hearing_date_past and not motion_to_set_aside_attachment.enabled
 ---
-id: add motion for leave to file if hearing is in the past
-depends on: original_hearing_date_past
-code: |
-  eviction_motion_for_leave_attachment.enabled = original_hearing_date_past and not motion_to_set_aside_attachment.enabled
+#id: add motion for leave to file if hearing is in the past
+#depends on: original_hearing_date_past
+#code: |
+#  eviction_motion_for_leave_attachment.enabled = original_hearing_date_past and not motion_to_set_aside_attachment.enabled
 ---
 id: add eviction discovery if wants discovery
 code: |
@@ -958,9 +960,9 @@ code: |
   document_order = True
   motion_to_set_aside_exit = True
 ---
-id: add notice of hearing if any motions enabled
-code: |
-  notice_of_hearing_attachment.enabled = motion_to_shorten_time_attachment.enabled or eviction_motion_for_leave_attachment.enabled or eviction_motion_to_continue_attachment.enabled or motion_to_set_aside_attachment.enabled
+#id: add notice of hearing if any motions enabled
+#code: |
+#  notice_of_hearing_attachment.enabled = motion_to_shorten_time_attachment.enabled or eviction_motion_for_leave_attachment.enabled or eviction_motion_to_continue_attachment.enabled or motion_to_set_aside_attachment.enabled
 ---
 id: motions for hearing
 code: |

@@ -1196,30 +1196,23 @@ subquestion: |
     % if person_answering == "tenant":
     Not everyone gets a notice of a "rent escrow hearing" right away. At these hearings, the landlord asks the court to have you pay any rent into the court.
   
-  If you got a notice for a rent escrow hearing, it will will say the time and date of that hearing.
+  If you got a notice for a rent escrow hearing, it will will say the time and date of that hearing. You can also use the courts' public portal to find the time and date of your hearing.
     % else:
     Not everyone gets a notice of a "rent escrow hearing" right away. At these hearings, the landlord asks the court to have the tenant pay any rent into the court.
   
-  If the tenant got a notice for a rent escrow hearing, it will will say the time and date of that hearing.
+  If the tenant got a notice for a rent escrow hearing, it will will say the time and date of that hearing. You can also use the courts' public portal to find the time and date of the hearing.
     % endif
-  
-  % else:
-    % if person_answering == "tenant":
-     If you got a notice for a rent escrow hearing, you can use the courts' public portal to find the time and date of your hearing.
-    % else:
-     If the tenant got a notice for a rent escrow hearing, you can use the courts' public portal to find the time and date of the court hearing.
-    % endif
-    
   % endif
-
-  If there is no notice about a hearing, tap Next.
 fields:
+  - Did you get a hearing notice?: got_hearing_notice
+    datatype: yesnoradio
   - note: |
       **Did you know?** If your rental unit is in one of these five counties, Legal Services Vermont can help you with your rent escrow hearing: Addison, Chittenden, Franklin, Rutland and Washington Counties. [Contact Legal Services Vermont when you are done with this tool.](https://vtlawhelp.org/contact-us)
-    show if: user_selected_county == "Addison" or "Chittenden" or "Franklin" or "Rutland" or "Washington" 
+    #show if: user_selected_county == "Addison" or "Chittenden" or "Franklin" or "Rutland" or "Washington" 
   - "Date of hearing": original_hearing_date
     datatype: date
     required: False
+    show if: got_hearing_notice
   - "Hearing time": original_hearing_time
     datatype: radio
     choices: 
@@ -1227,6 +1220,7 @@ fields:
       - Other
     default: 9:00 AM
     required: False
+    show if: got_hearing_notice
   - Time: other_time
     js show if: |
       val("original_hearing_time") == "Other"
