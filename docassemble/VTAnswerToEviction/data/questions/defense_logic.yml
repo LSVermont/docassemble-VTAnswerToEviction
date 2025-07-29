@@ -862,26 +862,26 @@ fields:
 id: subsidized housing notice requirements
 question: |
   % if person_answering == "tenant":
-  What was included in your notice?
+  What was included in the termination notice?
   % else: 
-  What was included in the notice?
+  What was included in the termination notice?
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  Since you have subsidized housing, the landlord should have included a Violence Against Women notice along with your notice to vacate / notice to quit.
+  Since you have subsidized housing, the landlord should have included a Violence Against Women notice along with your termination notice / notice to vacate.
   % else:
-  Since they have subsidized housing, the landlord should have included a Violence Against Women notice along with the notice to vacate / notice to quit.
+  Since they have subsidized housing, the landlord should have included a Violence Against Women notice along with the termination notice / notice to vacate.
   % endif
 
 fields:
   - "Did they include the VAWA notice?": subsidized_notice_includes_vawa_notice
     datatype: yesnoradio
   - note: |
-
-      Since you have subsidized housing, the landlord should have sent a copy of your notice to vacate / notice to quit to the housing authority. They may have put a "cc:" line at the bottom of the notice.
-
-      Since they have subsidized housing, the landlord should have sent a copy of your notice to vacate / notice to quit to the housing authority. They may have put a "cc:" line at the bottom of the notice.
-
+      % if person_answering == "tenant":
+        Since you have subsidized housing, the landlord should have sent a copy of your termination notice / notice to vacate to the housing authority. They may have put a "cc:" line at the bottom of the notice.
+      % else:
+        Since they have subsidized housing, the landlord should have sent a copy of your termination notice / notice to vacate to the housing authority. They may have put a "cc:" line at the bottom of the notice.
+      % endif
   - "Did they copy the housing authority?": subsidized_notice_sent_to_housing_authority
     datatype: yesnoradio
 

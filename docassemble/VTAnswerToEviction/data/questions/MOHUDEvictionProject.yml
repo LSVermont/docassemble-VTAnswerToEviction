@@ -355,7 +355,7 @@ id: interview_order_eviction
 comment: |
   Controls order and branching logic for questions specific to this form
 code: |
-
+  nav.set_section('section_eviction_answer_intro')
   eviction_reason
   is_rent_subsidized
 
@@ -363,15 +363,16 @@ code: |
   method_of_summons_service
 
 
-  ########### motion to dismiss stuff here ##############
+  ########### Motion to dismiss info here
   notice_intro
   got_notice_to_terminate
   received_notice_date
   termination_of_tenancy_date
   if lease_says_how_much_notice:
     landlord_gave_notice_required_by_lease
-  notice_stated_more_charges_than_rent
-  notice_stated_tenant_can_cure_by_paying
+  if eviction_reason["nonpayment of rent"]:
+    notice_stated_more_charges_than_rent
+    notice_stated_tenant_can_cure_by_paying
   if is_rent_subsidized:
     subsidized_notice_sent_to_housing_authority
     subsidized_notice_includes_vawa_notice
@@ -388,11 +389,17 @@ code: |
   motion_to_dismiss_logic
 
 
+  ########## Should you file an answer?
+  nav.set_section("section_eviction_answer_can_i")
+  if not tenant_got_summons or not (method_of_summons_service['sheriff'] or ((method_of_summons_service['mail'] or method_of_summons_service['certified_mail']) and method_of_summons_service['posting'])):
+    posting_warning
+  else:
+    recommend_filing_answer
 
 
 
-  ############## Intro
-  nav.set_section('section_eviction_answer_intro')
+  ######## About you
+  nav.set_section("section_eviction_answer_you")
   landlord_doc_name
   tenant_doc_name
   users[0].name.first
@@ -406,15 +413,9 @@ code: |
   else:
     users[0].attorney.target_number = 0
 
-  ########## Should you file an answer?
-  nav.set_section("section_eviction_answer_can_i")
-  if not tenant_got_summons or not (method_of_summons_service['sheriff'] or ((method_of_summons_service['mail'] or method_of_summons_service['certified_mail']) and method_of_summons_service['posting'])):
-    posting_warning
-  else:
-    recommend_filing_answer
 
-  ######## About you
-  nav.set_section("section_eviction_answer_you")
+
+
   users[0].address.address
   users[0].address.geocode()
   use_case_net_for_online_docket
@@ -531,13 +532,18 @@ code: |
 id: logic for including a Motion to Dismiss
 code: |
   motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not landlord_gave_notice_required_by_lease
-  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and notice_stated_more_charges_than_rent
-  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_stated_tenant_can_cure_by_paying
-  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and is_rent_subsidized and not subsidized_notice_sent_to_housing_authority
-  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and is_rent_subsidized and not subsidized_notice_includes_vawa_notice
-  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and is_rent_subsidized and not subsidized_complaint_includes_hap_tenancy_addendum
+  
+  if is_rent_subsidized:
+    motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not subsidized_notice_sent_to_housing_authority
+    motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not subsidized_notice_includes_vawa_notice
+    motion_to_dismiss_attachment.enabled = not subsidized_complaint_includes_hap_tenancy_addendum
+  
   motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_attached_to_complaint
   motion_to_dismiss_attachment.enabled = not lease_attached or not petition_states_terms_of_lease
+  
+  if eviction_reason["nonpayment of rent"]:
+      motion_to_dismiss_attachment.enabled = got_notice_to_terminate and notice_stated_more_charges_than_rent
+      motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_stated_tenant_can_cure_by_paying
   motion_to_dismiss_logic = True
 ---
 id: add motion to dismiss if no lease
@@ -617,7 +623,7 @@ buttons:
       code: |
         old_judgment_warning = True
   - Exit: exit
-    url: https://motenanthelp.org/
+    url: https://vtlawhelp.org/
 ---
 id: soft exit posting eviction
 sets: posting_warning
@@ -693,7 +699,7 @@ buttons:
       code: |
         posting_warning = True
   - Exit: exit
-    url: https://motenanthelp.org/
+    url: https://vtlawhelp.org/
 ---
 id: yes file an answer
 question: |
@@ -775,7 +781,7 @@ subquestion: |
   
   <i class="fas fa-file-text fa-2x"></i> This tool is used by residents who got a Summons and Complaint for eviction in Vermont.
   
-  Depending on your responses, this tool will produce a completed eviction Answer, or -- in some cases -- a Motion to Dismiss the case.
+  Depending on your responses, this tool will produce a completed eviction Answer, and -- in some cases -- a Motion to Dismiss the case.
   
   It will also print out other court forms you may need such as a Notice of Appearance, Certificate of Service, Counterclaim, and/or a fee waiver form.
 
