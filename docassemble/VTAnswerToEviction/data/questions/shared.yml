@@ -730,27 +730,6 @@ fields:
     datatype: yesnomaybe
   - label: |
       % if person_answering == "tenant":
-      How did you get the Summons and Complaint?
-      % else:
-      How did the tenant get the Summons and Complaint?
-      % endif
-    field: method_of_summons_service
-    datatype: checkboxes
-    choices:
-      - ${ method_of_summons_service_text["mail"] }: mail
-      - ${ method_of_summons_service_text["certified_mail"] }: certified_mail
-      - ${ method_of_summons_service_text["posting"] }: posting
-      - ${ method_of_summons_service_text["left"] }: left
-      - ${ method_of_summons_service_text["sheriff"] }: sheriff
-      - ${ method_of_summons_service_text["other_delivery"] }: other_delivery
-      - "Some other method of getting the Complaint": other
-    none of the above: False
-    show if: tenant_got_summons
-  - note: |
-      Be sure to select more than one box if they apply to you.
-    show if: tenant_got_summons
-  - label: |
-      % if person_answering == "tenant":
       Do you have the Summons next to you now?
       % else:
       Does the tenant have the Summons next to them now?
@@ -771,6 +750,43 @@ fields:
     show if: 
       variable: petition_available
       is: False
+---
+id: proper or defective service of summons and complaint
+question: |
+  % if person_answering == "tenant":
+  How you got the Summons and Complaint
+  % else: 
+  How the tenant got the Summons and Complaint
+  % endif
+fields:
+  - label: |
+      % if person_answering == "tenant":
+      Did a sheriff or a professional 'process server' hand you the Summons and Complaint papers directly?
+      % else: 
+      Did a sheriff or a professional 'process server' hand the tenant the Summons and Complaint papers directly?
+      % endif
+    field: summons_service_delivered_to_user
+    datatype: yesnoradio
+  - label: |
+      % if person_answering == "tenant":
+      Did a sheriff or a professional 'process server' leave the Summons and Complaint papers with someone at your home who is over the age of 18?
+      % else: 
+      Did a sheriff or a professional 'process server' leave the Summons and Complaint papers with someone at the tenant's home who is over the age of 18?
+      % endif
+    field: summons_service_delivered_to_adult
+    datatype: yesnoradio
+    js show if: |
+      val("summons_service_delivered_to_user") == false
+  - label: |
+      % if person_answering == "tenant":
+      Was the Summons and Complaint posted at your door or in a prominent location at the rental property?"
+      % else: 
+      Was the Summons and Complaint posted at the tenant's door or in a prominent location at the rental property?"
+      % endif
+    field: summons_service_posted
+    datatype: yesnoradio
+    js show if: |
+      val("summons_service_delivered_to_user") == false && val("summons_service_delivered_to_adult") == false
 ---
 id: method_of_summons_service_text
 variable name: method_of_summons_service_text

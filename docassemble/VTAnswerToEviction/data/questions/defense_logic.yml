@@ -1481,6 +1481,11 @@ fields:
       % endif
     field: got_notice_to_terminate
     datatype: yesnomaybe
+---
+id: notice to terminate
+question: |
+  About the notice
+fields:
   - label: |
       % if person_answering == "tenant":
       About what day did you **get** the notice?
@@ -1489,7 +1494,6 @@ fields:
       % endif
     field: received_notice_date
     datatype: date
-    show if: got_notice_to_terminate
     max: ${ today().format("yyyy-MM-dd") }
   - label: |
       % if person_answering == "tenant":
@@ -1504,7 +1508,6 @@ fields:
       - ${ notice_to_terminate_includes_specific_day_text['rental_period'] }: rental_period
       - ${ notice_to_terminate_includes_specific_day_text['no_specific_day'] }: no_specific_day
       - ${ notice_to_terminate_includes_specific_day_text['something_else'] }: something_else
-    show if: got_notice_to_terminate
   - label: |
       % if person_answering == "tenant":
       What day did the notice say it would end your tenancy?
@@ -1547,11 +1550,7 @@ subquestion: |
   it in front of you, do your best to answer from memory.
   %endif
 
-  Most rental agreements will include a specific amount of notice that the landlord
-  must give the tenant before filing an eviction case. For example:
-  it may say that you must act to fix any problem they notify you about
-  within 7, 10 or 30 days. In the rental agreement, look for a section labeled
-  "Termination," "Notice" or "Default."
+  Most rental agreements will include a specific amount of notice that the landlord must give the tenant before filing an eviction case. For example, it may say that you must act to fix any problem they notify you about within 7, 10 or 30 days. In the rental agreement, look for a section labeled "Termination," "Notice" or "Default."
 fields:
   - Does the rental agreement say how much {notice} the landlord must give to the tenant?: lease_says_how_much_notice
     datatype: yesnomaybe

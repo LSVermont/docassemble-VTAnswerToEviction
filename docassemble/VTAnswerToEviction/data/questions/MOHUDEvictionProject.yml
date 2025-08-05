@@ -369,32 +369,34 @@ code: |
 
   ########### Motion to dismiss info here
   notice_intro
-  got_notice_to_terminate
-  termination_of_tenancy_date
-  if lease_says_how_much_notice:
-    landlord_gave_notice_required_by_lease
-  if eviction_reason["nonpayment of rent"]:
-    notice_stated_more_charges_than_rent
-    notice_stated_tenant_can_cure_by_paying
-  if is_rent_subsidized:
-    subsidized_notice_sent_to_housing_authority
-    subsidized_notice_includes_vawa_notice
+  if got_notice_to_terminate:
+    received_notice_date
+    if lease_says_how_much_notice:
+      landlord_gave_notice_required_by_lease
+    if eviction_reason["nonpayment of rent"]:
+      notice_stated_more_charges_than_rent
+      notice_stated_tenant_can_cure_by_paying
+    if is_rent_subsidized:
+      subsidized_notice_sent_to_housing_authority
+      subsidized_notice_includes_vawa_notice
 
-  complaint_intro
-  petition_date
-  notice_attached_to_complaint
-  if is_rent_subsidized:
-    subsidized_complaint_includes_hap_tenancy_addendum
-    subsidized_complaint_sent_to_housing_authority
-    subsidized_complaint_includes_hap_tenancy_addendum
-  if not lease_attached:
-    petition_states_terms_of_lease
-  motion_to_dismiss_logic
+  if tenant_got_summons:
+    complaint_intro
+    summons_service_delivered_to_user
+    petition_date
+    notice_attached_to_complaint
+    if is_rent_subsidized:
+      subsidized_complaint_includes_hap_tenancy_addendum
+      subsidized_complaint_sent_to_housing_authority
+      subsidized_complaint_includes_hap_tenancy_addendum
+    if not lease_attached:
+      petition_states_terms_of_lease
+    motion_to_dismiss_logic
 
 
   ########## Should you file an answer?
   nav.set_section("section_eviction_answer_can_i")
-  if not tenant_got_summons or not (method_of_summons_service['sheriff'] or ((method_of_summons_service['mail'] or method_of_summons_service['certified_mail']) and method_of_summons_service['posting'])):
+  if not tenant_got_summons or not (summons_service_delivered_to_user and summons_service_delivered_to_adult):
     posting_warning
   else:
     recommend_filing_answer
@@ -557,6 +559,8 @@ code: |
 
   motion_to_dismiss_attachment.enabled = (petition_date - termination_of_tenancy_date).days < 61
 
+  motion_to_dismiss_attachment.enabled = not tenant_got_summons or not (summons_service_delivered_to_user and not summons_service_delivered_to_adult)
+  
   motion_to_dismiss_logic = True
 ---
 id: add motion to dismiss if no lease
@@ -663,6 +667,7 @@ subquestion: |
   % endif
   
   By law, these are the ways a landlord must serve the Summons and Complaint to a tenant in Vermont:
+  
   - A sheriff or a professional "process server" must hand you the documents.
   - They can hand them to you directly or leave them with someone at your home of "suitable age" (18 or older).
   - If the sheriff or a professional "process server" are not successful, the landlord can ask the court to grant a "tack order." It allows them to post the eviction court paperwork on your door or in a prominent location at the rental property.
@@ -672,6 +677,7 @@ subquestion: |
   If you file an Answer, the case may proceed when it should not proceed. The court may order you be evicted and pay money that you would not need to pay had the case been thrown out because you did not get the Summons and Complaint in the proper way.
   
   You may still want to keep going if you:
+  
   - want to find out if you have a defense that can stop the eviction, or
   - think your landlord will owe you more money than you owe them.
 
@@ -692,6 +698,7 @@ subquestion: |
   % endif
 
   By law, these are the ways a landlord must serve the Summons and Complaint to a tenant in Vermont:
+  
   - A sheriff or a professional "process server" must hand the tenant the documents.
   - They can hand them to the tenant directly or leave them with someone at the tenant's home of "suitable age" (18 or older).
   - If the sheriff or a professional "process server" are not successful, the landlord can ask the court to grant a "tack order." It allows them to post the eviction court paperwork on the tenant's door or in a prominent location at the rental property.
@@ -701,6 +708,7 @@ subquestion: |
   If the tenant files an Answer, the case may proceed when it should not proceed. The court may order the tenant to be evicted and pay money that they would not need to pay had the case been thrown out because they did not get the Summons and Complaint in the proper way.
   
   The tenant may still want to keep going if they:
+  
   - want to find out if they have a defense that can stop the eviction, or
   - think their landlord will owe the tenant more money than the tenant owes them.
 
@@ -775,6 +783,14 @@ subquestion: |
   Answer.
   % endif
 continue button field: recommend_filing_answer
+---
+
+
+
+
+
+
+
 ---
 id: landlord problems section order
 code: |
