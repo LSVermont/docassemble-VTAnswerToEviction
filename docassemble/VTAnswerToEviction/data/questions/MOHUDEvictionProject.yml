@@ -39,7 +39,7 @@ default screen parts:
 id:  sections block
 sections:
   - section_eviction_answer_intro: Getting started
-  - section_eviction_answer_can_i: Should you file an Answer?
+  - section_eviction_answer_can_i: Should you file an Answer or Motion to Dismiss?
   - section_eviction_answer_you: About you
   - section_eviction_answer_other: About your landlord
   - section_eviction_answer_case: About your court case
@@ -393,13 +393,16 @@ code: |
       petition_states_terms_of_lease
     motion_to_dismiss_logic
 
-
-  ########## Should you file an answer?
   nav.set_section("section_eviction_answer_can_i")
-  if not tenant_got_summons or not (summons_service_delivered_to_user and summons_service_delivered_to_adult):
-    posting_warning
+  
+  ########## Should you file a motion to dismiss or answer?
+  if motion_to_dismiss_attachment.enabled == True:
+    recommend_filing_motion_to_dismiss
   else:
-    recommend_filing_answer
+    if not tenant_got_summons or not (summons_service_delivered_to_user and summons_service_delivered_to_adult):
+      posting_warning
+    else:
+      recommend_filing_answer
 
 
 
@@ -541,6 +544,8 @@ code: |
 ---
 id: VT logic for including a Motion to Dismiss
 code: |
+  motion_to_dismiss_attachment.disabled = True
+  
   motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not landlord_gave_notice_required_by_lease
   
   if is_rent_subsidized:
@@ -618,7 +623,32 @@ code: |
   other_parties[i].attorney[0].name.first
   other_parties[i].attorney.complete = True
 ---
+id: yes file a motion to dismiss
+question: |
+  % if person_answering == "tenant":
+  Tenants in your situation usually {file} a Motion to Dismiss
+  % else: 
+  Tenants in this situation usually {file} a Motion to Dismiss
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  In your situation, most tenants file a Motion to Dismiss the case.
 
+  This tool will gather more information from you to complete your Motion to Dismiss.
+
+  It will also ask questions to create an Answer, because you may need that document in the near future. But you will only give the court the Motion to Dismiss at this time.
+  
+  % else:
+  In this situation, most tenants file a Motion to Dismiss the case.
+
+  This tool will gather more information from the tenant to complete their Motion to Dismiss.
+
+  It will also ask questions to create an Answer for the tenant, because they may need that document in the near future. But they will only give the court the Motion to Dismiss at this time.
+  % endif
+continue button field: recommend_filing_motion_to_dismiss
+---
+
+---
 sets: old_judgment_warning
 id: soft exit old judgment
 decoration: hand
@@ -653,17 +683,10 @@ question: |
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  You said that
   % if tenant_got_summons is None:
-  you do not know if you received the {Summons} and {Complaint}.
+  You said that you do not know if you received the {Summons} and {Complaint}.
   % elif not tenant_got_summons:
-  you did not receive the {Summons} and {Complaint} at all.
-  % else:
-  you got the {Summons} and {Complaint} in the following ways:
-  % for method in method_of_summons_service.true_values():
-  
-   - ${ method_of_summons_service_text[method] }  
-  % endfor
+  You said that you did not receive the {Summons} and {Complaint} at all.
   % endif
   
   By law, these are the ways a landlord must serve the Summons and Complaint to a tenant in Vermont:
@@ -688,13 +711,6 @@ subquestion: |
   The tenant does not know if the tenant received the Summons and Complaint at all.
   % elif not tenant_got_summons:
   The tenant did not receive the Summons and Complaint at all.
-  % else:
-  The tenant got the Summons and Complaint in the following ways:
-  % for method in method_of_summons_service.true_values():
-  
-   - ${ method_of_summons_service_text[method] }
-    
-  % endfor
   % endif
 
   By law, these are the ways a landlord must serve the Summons and Complaint to a tenant in Vermont:
@@ -712,7 +728,8 @@ subquestion: |
   - want to find out if they have a defense that can stop the eviction, or
   - think their landlord will owe the tenant more money than the tenant owes them.
 
-  The tenant does not need to decide now. If they keep going, we will remind them about their choices at the end.
+  The tenant does not need to decide now. If they keep going, we will remind them about their choices at the end
+  
   The tenant may want to talk to a lawyer to decide for sure.
   % endif
 buttons:
@@ -731,16 +748,7 @@ question: |
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  % if tenant_got_summons:
-  You said that you got the Summons and Complaint by 
-  % if method_of_summons_service['sheriff']:
-  personal delivery.
-  % elif method_of_summons_service['certified_mail']:
-  certified mail.
-  % elif method_of_summons_service['posting'] and method_of_summons_service['mail']:
-  mail and posting.
-  % endif
-  
+  % if tenant_got_summons:  
   In your situation, most tenants file an Answer. An Answer is a document that you file with the court to respond to the landlord's Complaint. You can explain why you shouldn't be evicted in an Answer.
   % else:
   You said you do not know if you got the Summons and Complaint. You should try to find out if you received the Summons and Complaint to determine whether you should file an Answer. An Answer makes it easier to defend against an eviction, but if you file an Answer in a case where you were not served the Summons and Complaint, you could end up owing the landlord money.
@@ -753,25 +761,16 @@ subquestion: |
   * lower the amount that you need to pay your landlord, or
   * all of the above.
 
-  The rest of the questions in this tool will complete your
-  Answer.
+  The rest of the questions in this tool will complete your Answer.
   
   % else:
-  % if tenant_got_summons:
-  You said that the tenant got the Summons and Complaint by
-  % if method_of_summons_service['sheriff']:
-  personal delivery.
-  % elif method_of_summons_service['certified_mail']:
-  certified mail.
-  % elif method_of_summons_service['posting'] and method_of_summons_service['mail']:
-  mail and posting.
+  % if tenant_got_summons:  
+  In this situation, most tenants file an Answer. An Answer is a document that is filed with the court to respond to the landlord's Complaint. You can explain why you shouldn't be evicted in an Answer.
+  % else:
+  You said the tenant does not know if they got the Summons and Complaint. You should try to find out to determine whether the tenant should file an Answer. An Answer makes it easier to defend against an eviction, but if the tenant files an Answer in a case where they were not served the Summons and Complaint, they could end up owing the landlord money.
   % endif
   
-  % else:
-  You said the tenant does not know if they got the {Summons} and {Complaint}.
-  % endif
-  In this situation,
-  most tenants file an Answer.  An Answer is a document that the tenant files with the court to respond to the landlord's Complaint.  The tenant can explain why the tenant shouldn't be evicted in an Answer.
+  In this situation, most tenants file an Answer. An Answer is a document that the tenant files with the court to respond to the landlord's Complaint.  The tenant can explain why the tenant shouldn't be evicted in an Answer.
 
   Filing an Answer may:
 

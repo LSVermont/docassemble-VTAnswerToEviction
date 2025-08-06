@@ -787,6 +787,10 @@ fields:
     datatype: yesnoradio
     js show if: |
       val("summons_service_delivered_to_user") == false && val("summons_service_delivered_to_adult") == false
+  - note: |
+      You may want to speak to a lawyer to see if that counts as a legal way to serve you the papers. Posting the Summons and Complaint is only allowed when the sheriff or a professional "process server" were not successful in serving the papers to you.
+    js show if: |
+      val("summons_service_posted") == true
 ---
 id: method_of_summons_service_text
 variable name: method_of_summons_service_text
