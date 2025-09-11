@@ -593,6 +593,14 @@ fields:
       % endif
     field: notice_of_breach_to_landlord
     datatype: yesnomaybe
+  - label: |
+      % if person_answering == "tenant":
+      Did you let the Division of Fire Safety or town health officer know about the defects?
+      % else: 
+      Did the tenant let the Division of Fire Safety or town health officer know about the defects?
+      % endif
+    field: notice_of_breach_to_official
+    datatype: yesnomaybe
 ---
 id: foreclosure defense logic
 code: |
@@ -2167,11 +2175,11 @@ data:
   visits:
     question: |
       % if person_answering == "tenant":
-      Make frequent or unnecessary visits or inspections of the property\
+      Make frequent or unnecessary visits or inspections of the property, or entered property without permission\
       % else:
-      Made frequent or unnecessary visits or inspections of the property\
+      Made frequent or unnecessary visits or inspections of the property, or entered property without permission\
       % endif
-    document: Made frequent or unnecessary visits or inspections of the property
+    document: Made frequent or unnecessary visits or inspections of the property, or entered property without permission
   remodeling:
     question: |
       % if person_answering == "tenant":
