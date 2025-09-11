@@ -137,7 +137,7 @@ content: |
 id: defense_failure_to_terminate_template
 template: defense_failure_to_terminate_template
 subject: |
-  Landlord did not properly terminate the tenancy in accordance with RSMo § 441.060
+  Landlord did not properly terminate the tenancy in accordance with VSA § xxxx
 content: |
   A landlord must give proper notice to terminate a lease.
 ---
@@ -1454,7 +1454,7 @@ review:
       ${ end_accordion() }
     show if: defense_estoppel_illegality
   - raw html: |
-      ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with RSMo § 441.060') }
+      ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with VSA § xxxx') }
     show if: defense_failure_to_terminate
   - note: |
       A landlord must give proper notice to evict.

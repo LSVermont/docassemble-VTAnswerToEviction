@@ -88,7 +88,7 @@ depends on:
   - lease_says_how_much_notice
   - landlord_gave_notice_required_by_lease
 code: |
-  if case_type["AC Unlawful Detainer"]:
+  if got_notice_to_terminate:
     defense_ud_lease_requirements = got_notice_to_terminate and (
       has_written_lease and
       lease_says_how_much_notice and
@@ -113,7 +113,7 @@ depends on:
   - notice_to_terminate_includes_specific_day
   - termination_of_tenancy_date
 code: |
-  if case_type["AC Unlawful Detainer"]:
+  if got_notice_to_terminate:
     defense_termination_notice_required_by_law = got_notice_to_terminate and has_improper_notice_required_by_law(
         is_federal_emergency,
         eviction_reason,
@@ -138,7 +138,7 @@ depends on:
   - defense_ud_lease_requirements
   - defense_termination_notice_required_by_law
 code: |
-  if case_type["AC Unlawful Detainer"] or eviction_reason["holdover tenancy"] or eviction_reason["lease violation"] or eviction_reason["other good cause"] or is_rent_subsidized:
+  if eviction_reason["holdover tenancy"] or eviction_reason["lease violation"] or eviction_reason["other good cause"] or is_rent_subsidized:
     defense_failure_to_terminate = (not got_notice_to_terminate) or (
       defense_ud_no_written_notice or 
       defense_ud_no_rental_period_notice or
@@ -1646,7 +1646,7 @@ id: ud notice logic
 depends on:
   - got_notice_to_terminate
 code: |
-  if case_type["AC Unlawful Detainer"]:
+  if not got_notice_to_terminate:
     defense_ud_no_written_notice = not got_notice_to_terminate
   else:
     defense_ud_no_written_notice = None
@@ -1660,7 +1660,7 @@ depends on:
   - notice_to_terminate_includes_specific_day
   - termination_of_tenancy_date
 code: |
-  if case_type["AC Unlawful Detainer"]:
+  if got_notice_to_terminate:
     defense_ud_no_rental_period_notice = got_notice_to_terminate and has_improper_notice(
       showifdef("is_mobile_home_owner"),
       int(showifdef("rent_day", 1)),
