@@ -454,6 +454,17 @@ validation code: |
   if users[0].address.state != "VT":
     validation_error("Write an address that you are being evicted from in Vermont", field="users[0].address.state")
 ---
+id: your phone and email
+question: |
+  Your phone and email
+fields:
+  - "Your home or cell phone number": users[0].phone_number
+    datatype: al_international_phone
+    required: false
+  - "Your email address": users[0].email
+    maxlength: 38
+    required: false
+---
 question: Final Judgment or Hearing Date?
 subquestion: |
   If there has been a judgment, then the judgment and the date will be listed ....
@@ -1651,7 +1662,7 @@ objects:
 ---
 id: motion_to_dismiss_attachment
 objects:
-  - motion_to_dismiss_attachment: ALDocument.using(title="File a Motion to Dismiss", filename="motion_to_dismiss.docx", has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
+  - motion_to_dismiss_attachment: ALDocument.using(title="Motion to Dismiss", filename="motion_to_dismiss.docx", has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
 ---
 id: notice_of_hearing_attachment
 objects:
@@ -1662,22 +1673,21 @@ objects:
   - motion_to_set_aside_attachment: ALDocument.using(title="File a Motion to Set Aside Judgment", filename="motion_to_set_aside.docx", has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
 ---
 objects:
-  - al_user_bundle: ALDocumentBundle.using(elements=[eviction_defender_post_interview_instructions,eviction_answer_attachment,eviction_motion_for_leave_attachment,motion_to_shorten_time_attachment,eviction_discovery_attachment,motion_to_dismiss_attachment,motion_to_set_aside_attachment,notice_of_hearing_attachment], filename="eviction_helper.docx_package.pdf", title="All forms to download for your records", enabled=True)
-  - al_court_bundle: ALDocumentBundle.using(elements=attachment_list_court, filename="eviction_helper.docx_package.pdf", title="All forms to download for your records", enabled=True)
+  - al_user_bundle: ALDocumentBundle.using(elements=[eviction_defender_post_interview_instructions,eviction_answer_attachment,eviction_motion_for_leave_attachment,motion_to_shorten_time_attachment,eviction_discovery_attachment,motion_to_dismiss_attachment,motion_to_set_aside_attachment,notice_of_hearing_attachment], filename="VT_eviction_helper.docx_package.pdf", title="All forms to download for your records", enabled=True)
+  - al_court_bundle: ALDocumentBundle.using(elements=attachment_list_court, filename="VT_eviction_helper.docx_package.pdf", title="All forms to download for your records", enabled=True)
 ---
-id: about_page_contents
-template: about_page_contents
-subject: Terms of Use and Privacy Policy
-content: |
-  Terms of use ...
+#id: about_page_contents
+#template: about_page_contents
+#subject: Terms of Use and Privacy Policy
+#content: |
+#  Terms of use ...
 ---
 id: signpost service of process
 #decoration: clipboard-check
 question: |
   You are almost done!
 subquestion: |
-  The last few questions are about getting a copy
-  of the documents to the landlord.
+  The last few questions are about getting a copy of the documents to the landlord or their lawyer.
 continue button field: signpost_service_of_process
 ---
 id: collapsible_info_template

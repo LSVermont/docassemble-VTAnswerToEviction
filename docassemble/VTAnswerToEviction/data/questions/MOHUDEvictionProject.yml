@@ -360,7 +360,7 @@ code: |
   if not tenant_got_summons:
     posting_warning 
   eviction_reason
-  is_rent_subsidized
+  rent_is_subsidized
 
   notice_of_hearing_attachment.enabled = False
   eviction_motion_for_leave_attachment.enabled = False
@@ -376,7 +376,7 @@ code: |
     if eviction_reason["nonpayment of rent"]:
       notice_stated_more_charges_than_rent
       notice_stated_tenant_can_cure_by_paying
-    if is_rent_subsidized:
+    if rent_is_subsidized:
       subsidized_notice_sent_to_housing_authority
       subsidized_notice_includes_vawa_notice
 
@@ -385,7 +385,7 @@ code: |
     summons_service_delivered_to_user
     petition_date
     notice_attached_to_complaint
-    if is_rent_subsidized:
+    if rent_is_subsidized:
       subsidized_complaint_includes_hap_tenancy_addendum
       subsidized_complaint_sent_to_housing_authority
       subsidized_complaint_includes_hap_tenancy_addendum
@@ -399,7 +399,7 @@ code: |
   if motion_to_dismiss_attachment.enabled == True:
     recommend_filing_motion_to_dismiss
   else:
-    if not tenant_got_summons or not (summons_service_delivered_to_user and summons_service_delivered_to_adult):
+    if not tenant_got_summons or (not summons_service_delivered_to_user and not summons_service_delivered_to_adult):
       posting_warning
     else:
       recommend_filing_answer
@@ -426,6 +426,7 @@ code: |
 
   users[0].address.address
   users[0].address.geocode()
+  users[0].phone_number
   use_case_net_for_online_docket
   users.gather()
   wants_to_stay_in_rental_unit
@@ -442,7 +443,7 @@ code: |
 
   ######## About your tenancy
   nav.set_section("section_eviction_answer_tenancy")  
-  is_rent_subsidized
+  rent_is_subsidized
   
   set_progress(25)
 
@@ -474,7 +475,7 @@ code: |
   
   
   if got_notice_to_terminate:
-    if not is_rent_subsidized and kind_of_lease_agreement == "fixed_period":
+    if not rent_is_subsidized and kind_of_lease_agreement == "fixed_period":
       lease_says_how_much_notice
   if (
     (has_written_lease and not lease_attached) 
@@ -496,7 +497,7 @@ code: |
     offer_attempts.gather()
     was_rent_paid
     will_offer_payment
-    if is_rent_subsidized:
+    if rent_is_subsidized:
       excessive_rent
     if late_fees_assessed:
       petition_separates_nonrent
@@ -548,13 +549,13 @@ code: |
   
   motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not landlord_gave_notice_required_by_lease
   
-  if is_rent_subsidized:
+  if rent_is_subsidized:
     motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not subsidized_notice_sent_to_housing_authority
     motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not subsidized_notice_includes_vawa_notice
     motion_to_dismiss_attachment.enabled = not subsidized_complaint_includes_hap_tenancy_addendum
   
   motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_attached_to_complaint
-  motion_to_dismiss_attachment.enabled = not lease_attached or not petition_states_terms_of_lease
+  motion_to_dismiss_attachment.enabled = not lease_attached and not petition_states_terms_of_lease
   
   if eviction_reason["nonpayment of rent"]:
     motion_to_dismiss_attachment.enabled = got_notice_to_terminate and notice_stated_more_charges_than_rent
@@ -564,7 +565,9 @@ code: |
 
   motion_to_dismiss_attachment.enabled = (petition_date - termination_of_tenancy_date).days < 61
 
-  motion_to_dismiss_attachment.enabled = not tenant_got_summons or not (summons_service_delivered_to_user and not summons_service_delivered_to_adult)
+  motion_to_dismiss_attachment.enabled = not tenant_got_summons 
+
+  motion_to_dismiss_attachment.enabled = not summons_service_delivered_to_user and not summons_service_delivered_to_adult
   
   motion_to_dismiss_logic = True
 ---
