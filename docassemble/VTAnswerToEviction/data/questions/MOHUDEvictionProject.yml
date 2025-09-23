@@ -367,7 +367,7 @@ code: |
   original_hearing_date_past = False
 
 
-  ########### Motion to dismiss info here
+  ########### Motion to dismiss interview order  ###########
   notice_intro
   if got_notice_to_terminate:
     received_notice_date
@@ -391,6 +391,9 @@ code: |
       subsidized_complaint_includes_hap_tenancy_addendum
     if not lease_attached:
       petition_states_terms_of_lease
+
+    cares_act_attached_to_complaint
+  
     motion_to_dismiss_logic
 
   nav.set_section("section_eviction_answer_can_i")
@@ -547,14 +550,14 @@ id: VT logic for including a Motion to Dismiss
 code: |
   motion_to_dismiss_attachment.disabled = True
   
-  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not landlord_gave_notice_required_by_lease
-  
   if rent_is_subsidized:
     motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not subsidized_notice_sent_to_housing_authority
     motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not subsidized_notice_includes_vawa_notice
     motion_to_dismiss_attachment.enabled = not subsidized_complaint_includes_hap_tenancy_addendum
   
   motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_attached_to_complaint
+  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not landlord_gave_notice_required_by_lease
+  
   motion_to_dismiss_attachment.enabled = not lease_attached and not petition_states_terms_of_lease
   
   if eviction_reason["nonpayment of rent"]:
@@ -565,15 +568,19 @@ code: |
 
   motion_to_dismiss_attachment.enabled = (petition_date - termination_of_tenancy_date).days < 61
 
-  motion_to_dismiss_attachment.enabled = not tenant_got_summons 
+  motion_to_dismiss_attachment.enabled = not tenant_got_summons
 
   motion_to_dismiss_attachment.enabled = not summons_service_delivered_to_user and not summons_service_delivered_to_adult
+
+  motion_to_dismiss_attachment.enabled = not cares_act_attached_to_complaint
+  
+  motion_to_dismiss_attachment.enabled = cares_act_attached_to_complaint and (not cares_act_documentation_not_30_days or not cares_act_documentation_got_30_days)
   
   motion_to_dismiss_logic = True
 ---
-id: add motion to dismiss if no lease
-code: |
-  motion_to_dismiss_attachment.enabled = not motion_to_set_aside_attachment.enabled and defense_lease_not_attached
+#id: add motion to dismiss if no lease
+#code: |
+#  motion_to_dismiss_attachment.enabled = not motion_to_set_aside_attachment.enabled and defense_lease_not_attached
 ---
 
 

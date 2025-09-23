@@ -40,7 +40,7 @@ content: |
   % if defense_lease_not_attached:
   ${ collapse_template(defense_lease_not_attached_template) }
   % endif
-  % if defense_cares_act_not_attached:
+  % if not cares_act_attached_to_complaint :
   ${ collapse_template(defense_cares_act_not_attached_template) }
   % endif
   % if defense_tender_refused:
@@ -1225,7 +1225,6 @@ review:
   - Edit:
       - cares_act_attached_to_complaint
       - recompute:
-        - defense_cares_act_not_attached
         - defense_rent_pleading_requirement
     button: |
       Is the CARES Act declaration attached to the landlord's Complaint? <strong>${ word(yesno(cares_act_attached_to_complaint)) }</strong>

@@ -13,7 +13,7 @@ code: |
   defense_ll_refused_section_8
   if eviction_reason["nonpayment of rent"]:
     defense_rent_pleading_requirement
-    defense_cares_act_not_attached
+    cares_act_attached_to_complaint
   defense_lease_not_attached
   if eviction_reason["nonpayment of rent"]:
     defense_tender_refused
@@ -156,7 +156,7 @@ depends on:
   - petition_alleges_nonrent
   - petition_states_rent_amount
   - lease_attached
-  - defense_cares_act_not_attached
+  - cares_act_attached_to_complaint
   - petition_states_terms_of_lease
   - petition_states_rent_periods
   - petition_states_demand_made
@@ -1702,21 +1702,28 @@ fields:
   - "Is a copy of the rental agreement attached to the Complaint?": lease_attached
     datatype: yesnoradio
 ---
-id: notice attached to complaint
-question: |
-  Is termination notice attached to the landlord's Complaint?
-fields:
-  - "Is a copy of the termination notice attached to the Complaint?": notice_attached_to_complaint
-    datatype: yesnoradio
----
 id: CARES Act notice attached to complaint
 question: |
   Is a CARES Act declaration attached to the landlord's Complaint?
 subquestion: |
-  For evictions that allege nonpayment of rent, the Complaint needs to include a CARES Act declaration. It shows either compliance with the 30-day notice requirement of the CARES Act, 15 U.S.C. § 9058(c), or that the dwelling from which the plaintiff seeks to evict the tenant is not located on or in a “covered property” as defined in the CARES Act, 15 U.S.C. § 9058(a)(2). V.R.C.P. 9.2(b). Failure to attach the required declaration under this rule is grounds for dismissal of the case.
+  For evictions that allege nonpayment of rent, the Complaint needs to include a CARES Act declaration. It shows either compliance with the 30-day notice requirement of the CARES Act, or that the rental unit is not located on or in a “covered property” as defined in the CARES Act. 
 fields:
   - "Is a CARES Act declaration attached to the Complaint?": cares_act_attached_to_complaint
     datatype: yesnoradio
+  - "In the declaration, did the landlord say the rental unit is covered by the Cares Act?": cares_act_rental_unit
+    datatype: yesnoradio
+    show if: cares_act_attached_to_complaint
+  - "In the termination notice you got, did you get at least 30 days' notice before they would terminate your tenancy?": cares_act_got_30_days
+    datatype: yesnoradio
+  - "Did the landlord attach documentation and certify compliance with the 30 days' notice of the CARES Act?": cares_act_documentation_not_30_days
+    datatype: yesnoradio
+    show if: cares_act_attached_to_complaint and not cares_act_got_30_days
+  - "Did the landlord attach documentation and certify compliance with the 30 days' notice of the CARES Act?": cares_act_documentation_got_30_days
+    datatype: yesnoradio
+    show if: cares_act_attached_to_complaint and cares_act_got_30_days
+---
+
+
 ---
 id: Complaint requirements - terms of lease
 question: |
