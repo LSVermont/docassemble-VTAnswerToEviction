@@ -475,6 +475,8 @@ review:
       Service address: 
       
       **${ other_parties[0].service_address }**
+
+      
   - raw html: |
       ${ next_accordion("About your rental agreement", showing=False) }
   - Edit:
@@ -505,7 +507,6 @@ review:
       % if showifdef('is_rent_subsidized') == True:
       What kind? <strong>${ subsidized_housing_text[subsidized_housing_type] }</strong>
       % endif
-      
       % if showifdef('is_rent_subsidized') == False:
       % if person_answering == "tenant":
       Do you live in a mobile home that you own and rent the land?
@@ -536,7 +537,10 @@ review:
       How often is rent due?<strong> ${ [tpyl[1] for tpyl in times_per_year_list if tpyl[0] == rent_period][0] }</strong>
       
       What day is rent due? (enter a number, like 1 for the first day of the month or week) <strong>${ showifdef('rent_day') }</strong>
-      % endif
+      % endif      
+
+
+      
   - raw html: |
       ${ next_accordion("About the eviction", showing=False) }
   - Edit:

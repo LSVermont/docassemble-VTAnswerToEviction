@@ -249,9 +249,11 @@ id: trial and counterclaim
 question: |
   Asking for a trial or filing a counterclaim
 subquestion: |
-  Are there reasons why you want to file a counterclaim against the landlord? If you do, there will be a filing fee of $90. If you have a low income, you can [apply to waive the counterclaim filing fee.](https://vtlawhelp.org/vtcourtforms/fee-waiver)
+  Are there reasons why you might want to file a counterclaim against the landlord? If you do file a counterclaim, there will be a filing fee of $90. If you have a low income, you can [apply to waive the counterclaim filing fee.](https://vtlawhelp.org/vtcourtforms/fee-waiver)
   
   You should speak with a lawyer before filing a counterclaim.
+  
+  [Learn more about eviction counterclaims on our VTLawHelp.org website.](https://www.vtlawhelp.org/court-process-eviction#answer)
 fields:
   - Do you want to file a counterclaim?: has_counterclaim
     datatype: yesnoradio
@@ -1238,8 +1240,10 @@ fields:
   - Did you get a hearing notice?: got_hearing_notice
     datatype: yesnoradio
   - note: |
-      **Did you know?** If your rental unit is in one of these five counties, Legal Services Vermont can help you with your rent escrow hearing: Addison, Chittenden, Franklin, Rutland and Washington Counties. [Contact Legal Services Vermont when you are done with this tool.](https://vtlawhelp.org/contact-us)
-    #show if: user_selected_county == "Addison" or "Chittenden" or "Franklin" or "Rutland" or "Washington" 
+      **Did you know?** If your rental unit is in one of these counties, Legal Services Vermont can help you with your rent escrow hearing: Chittenden, Franklin and Washington Counties. [Contact Legal Services Vermont when you are done with this tool.](https://vtlawhelp.org/contact-us)
+    show if:
+      code: |
+        user_selected_county == "Chittenden" or "Franklin" or "Washington" 
   - "Date of hearing": original_hearing_date
     datatype: date
     required: False
@@ -1616,12 +1620,14 @@ subquestion: |
   ###Deadline to deliver and file the forms###
   
   Deliver and file these forms **as soon as possible**. 
+
+  % if got_hearing_notice:
   % if original_hearing_date_past: 
   The original hearing date on ${ original_hearing_date } was the deadline to file the Answer. Ask the court for more time to file the Answer by delivering and filing the **Motion for Leave to File Responsive Pleadings**.
   % else:
   The forms must be delivered and filed by **${ original_hearing_date }**. Bring copies with you to court for the hearing.
   % endif
-
+  % endif
   ${ action_button_html(url_action('review_eviction_answer'), label='Edit your answers', color='info') }
     
   % if device().is_mobile:
@@ -1687,7 +1693,7 @@ id: signpost service of process
 question: |
   You are almost done!
 subquestion: |
-  The last few questions are about getting a copy of the documents to the landlord or their lawyer.
+  The last few questions are about getting a copy of your completed documents to the landlord or their lawyer.
 continue button field: signpost_service_of_process
 ---
 id: collapsible_info_template

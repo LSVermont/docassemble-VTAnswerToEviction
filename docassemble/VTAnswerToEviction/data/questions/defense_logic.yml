@@ -12,8 +12,9 @@ code: |
   defense_discrimination
   defense_ll_refused_section_8
   if eviction_reason["nonpayment of rent"]:
+    if cares_act_attached_to_complaint and cares_act_rental_unit:
+      cares_act_got_30_days
     defense_rent_pleading_requirement
-    cares_act_attached_to_complaint
   defense_lease_not_attached
   if eviction_reason["nonpayment of rent"]:
     defense_tender_refused
@@ -240,9 +241,9 @@ continue button field: notice_intro
 id: now we will ask you about the complaint you got
 question: |
   % if person_answering == "tenant":
-  Questions about the eviction Complaint from the court
+  Questions about the eviction Complaint
   % else: 
-  Questions about the eviction Complaint from the court
+  Questions about the eviction Complaint
   % endif
 subquestion: |
   % if person_answering == "tenant":
@@ -867,9 +868,9 @@ fields:
 id: subsidized housing notice requirements
 question: |
   % if person_answering == "tenant":
-  What was included in the termination notice?
+  Were these included in the termination notice?
   % else: 
-  What was included in the termination notice?
+  Were these included in the termination notice?
   % endif
 subquestion: |
   % if person_answering == "tenant":
@@ -894,9 +895,9 @@ fields:
 id: subsidized housing complaint requirements
 question: |
   % if person_answering == "tenant":
-  About the Complaint from the landlord
+  Were these included with the Complaint?
   % else: 
-  About the Complaint from the landlord
+  Were these included with the Complaint?
   % endif
 subquestion: |
   % if person_answering == "tenant":
@@ -1004,8 +1005,8 @@ subquestion: |
 
   You may have the right to a change in:
 
-  * The rules of your housing, or
-  * The physical structure of your housing.
+  * the rules of your housing, or
+  * the physical structure of your housing.
   
   If the change would help you stay in your housing or solve the problem that
   the landlord is complaining about, it may be a defense (stop your eviction).
@@ -1196,7 +1197,7 @@ subquestion: |
 
   1. you are a member of a protected class, and
   2. the reason you are being treated differently or denied housing is 
-     **because** of your protected class,
+     **because** of your protected class.
 
   Discrimination law protects you from:
   % else:
@@ -1208,12 +1209,12 @@ subquestion: |
 
   1. the tenant is a member of a protected class, and
   2. the reason the tenant is being treated differently or denied housing is 
-     **because** of their protected class,
+     **because** of their protected class.
 
   Discrimination law protects the tenant from:
   % endif
   
-  * being treated differently,
+  * being treated differently
   * being denied housing, or
   * being unfairly evicted.
 fields:
@@ -1276,10 +1277,10 @@ subquestion: |
   If the tenant is a survivor of:
   % endif
   
-  * Domestic violence,
-  * Dating violence,
-  * Sexual assault, or
-  * Stalking
+  * domestic violence
+  * dating violence
+  * sexual assault, or
+  * stalking
 
   % if person_answering == "tenant":
   And you are being evicted **because** of something related to the
@@ -1710,17 +1711,25 @@ subquestion: |
 fields:
   - "Is a CARES Act declaration attached to the Complaint?": cares_act_attached_to_complaint
     datatype: yesnoradio
-  - "In the declaration, did the landlord say the rental unit is covered by the Cares Act?": cares_act_rental_unit
-    datatype: yesnoradio
+  - "In the declaration, did the landlord say the rental unit is covered by the CARES Act?": cares_act_rental_unit
+    datatype: radio
+    choices:
+      - Yes, it is covered by the CARES Act: True
+      - No, it is not covered by the CARES Act: False
     show if: cares_act_attached_to_complaint
+---
+id: CARES Act 30-day notice and documentation
+question: |
+  30 days' notice to comply with the CARES Act
+fields:
   - "In the termination notice you got, did you get at least 30 days' notice before they would terminate your tenancy?": cares_act_got_30_days
     datatype: yesnoradio
-  - "Did the landlord attach documentation and certify compliance with the 30 days' notice of the CARES Act?": cares_act_documentation_not_30_days
-    datatype: yesnoradio
-    show if: cares_act_attached_to_complaint and not cares_act_got_30_days
   - "Did the landlord attach documentation and certify compliance with the 30 days' notice of the CARES Act?": cares_act_documentation_got_30_days
     datatype: yesnoradio
-    show if: cares_act_attached_to_complaint and cares_act_got_30_days
+    show if: cares_act_got_30_days
+  - "Did the landlord attach documentation and certify compliance with the 30 days' notice of the CARES Act?": cares_act_documentation_not_30_days
+    datatype: yesnoradio
+    show if: not cares_act_got_30_days
 ---
 
 
