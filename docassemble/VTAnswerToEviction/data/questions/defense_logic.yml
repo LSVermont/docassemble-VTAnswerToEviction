@@ -2231,7 +2231,7 @@ data:
       % if person_answering == "tenant":
       Allow construction that stops you from easily getting into your home or makes you take a long detour\
       % else:
-      Allows construction that stops the tenant from easily getting into their home or makes them take a long detour\
+      Allowed construction that stops the tenant from easily getting into their home or makes them take a long detour\
       % endif
     document: Allows construction that stops the tenant from easily getting into their home or makes them take a long detour
   animal:
@@ -2245,7 +2245,7 @@ data:
   vermin:
     question: |
       % if person_answering == "tenant":
-      Not exterminate or take care of vermin or pests in the walls making disruptive noises\
+      Did not exterminate or take care of vermin or pests in the walls making disruptive noises\
       % else:
       Failed to exterminate or take care of vermin or pests in the walls making disruptive noises\
       % endif

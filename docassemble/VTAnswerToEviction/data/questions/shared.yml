@@ -1426,6 +1426,8 @@ fields:
     js show if: |
       val("new_hearing_time") == "Other"
 ---
+
+##################   ATTACHMENTS  ##################
 id: attach motion to continue post interview instructions
 attachment:
   - name: eviction motion to continue post interview instructions
