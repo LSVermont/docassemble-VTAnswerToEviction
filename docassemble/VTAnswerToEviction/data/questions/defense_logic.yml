@@ -1094,9 +1094,9 @@ fields:
       val("tenant_has_disability") && val("tenant_asked_for_accommodation") == false
   - label: |
       % if person_answering == "tenant":
-      Did your landlord say **no**?
+      Did your landlord refuse?
       % else:
-      Did the tenant's landlord **refuse** the request?
+      Did the tenant's landlord refuse the request?
       % endif
     field: landlord_refused_accommodation
     datatype: yesnomaybe
@@ -1932,17 +1932,17 @@ fields:
       - Part of the money: False
   - label: |
       % if person_answering == "tenant":
-      Did your landlord say no to your offer to pay?
+      Did your landlord refuse your offer to pay?
       % else:
-      Did the landlord say no to the tenant's offer to pay?
+      Did the landlord refuse the tenant's offer to pay?
       % endif 
     field: offer_attempts[i].has_refused_payment
     datatype: yesnoradio
   - label: |
       % if person_answering == "tenant":
-      Did your landlord say no in a writing that you can bring to court? Did someone else see your landlord say "no"?
+      Did your landlord say no in writing that you can bring to court? Did someone else see your landlord say "no"?
       % else:
-      Did the landlord say no in a writing that the tenant can bring to court? Did someone else see the tenant's landlord say "no"?
+      Did the landlord say no in writing that the tenant can bring to court? Did someone else see the tenant's landlord say "no"?
       % endif 
     field: offer_attempts[i].has_attempt_evidence
     datatype: yesnoradio
