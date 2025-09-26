@@ -1,0 +1,513 @@
+metadata:
+  title: |
+    File A Motion to Continue in Your Eviction Case
+  short title: |
+    Motion to Continue
+  title url: |
+    https://www.vtcourtforms.org/
+  tags:
+    - HO-02-00-00-00
+  authors:
+    - Authors
+---
+id: main interview order
+comment: |
+  I added document_order, which is set in the individual interviews.
+###################### Main order ######################
+mandatory: True
+code: |
+  al_intro_screen
+  eviction_defender_intro
+  document_order
+
+  # Store anonymous data for analytics / statistics
+  nav.set_section("review_eviction_answer")
+  review_eviction_answer
+  store_variables_snapshot(
+      persistent=True,
+      data={
+          "zip": showifdef("users[0].address.zip"),
+          "reached_interview_end": True,
+      },
+  )
+  set_progress(90)
+  signpost_service_of_process
+  nav.set_section("section_eviction_answer_download")  
+  signature_date
+  if other_parties[0].service_method == "email":
+    other_parties[0].service_email
+  elif other_parties[0].service_method in ["mail", "hand"]:
+    if other_parties[0].attorney.there_are_any:
+      other_parties[0].attorney[0].address.address
+    other_parties[0].service_address.address
+
+  set_progress(100)
+  eviction_defender_download
+---
+#################### Interview order #####################
+id: interview_order_eviction_motion_to_continue
+comment: |
+  Controls order and branching logic for the motion to continue, which may be used in a standalone interview and may be used in other interviews with other forms.
+code: |
+  # Set the allowed courts for this interview REMOVED
+  nav.set_section('section_eviction_answer_intro')
+  user_role = 'defendant'
+  landlord_doc_name
+  tenant_doc_name
+  users[0].name.first
+  greet_user
+  nav.set_section("section_eviction_answer_can_i")
+  if not tenant_got_summons or not (method_of_summons_service['sheriff'] or ((method_of_summons_service['mail'] or method_of_summons_service['certified_mail']) and method_of_summons_service['posting'])):
+    posting_warning
+  else:
+    recommend_filing_answer
+  nav.set_section("section_eviction_answer_you")
+  users[0].address.address
+  users[0].address.geocode()
+  nav.set_section("section_eviction_answer_casenet")
+  trial_court.name
+  use_case_net_for_online_docket
+  nav.set_section("section_eviction_answer_other")
+  other_parties.gather()
+  for party in other_parties:
+    if party.attorney.there_are_any == False:
+      party.address.address
+  users.gather()
+  nav.set_section("section_eviction_answer_case")
+  original_hearing_date
+  docket_number
+  set_progress(50)
+  motion_to_continue_order = True
+---
+id: eviction defender metadata
+comment: |
+  Global interview metadata
+  This block needs to be above the include block so that this mandatory block is run before any mandatory blocks in the shared.yml
+variable name: interview_metadata["eviction_defender"]
+data:
+  al_weaver_version: "1.7.0"
+  generated on: "2022-09-08"
+  title: >-
+    File A Motion to Continue in Your Eviction Case
+  short title: >-
+    Motion to Continue
+  description: |-
+    This interview will help you complete a Motion to Continue in your eviction case.
+  original_form: >-
+    
+  allowed courts: 
+    - "Missouri"
+  categories:
+    - "HO-00-00-00-00"
+  typical role: "defendant"
+  generate download screen: True
+---
+id: include motion to continue
+comment: |
+  This needs to be below the global interview metadata
+include:
+  - shared.yml
+---
+id: interview_short_title
+code: |
+  interview_short_title = "Motion to Continue"
+---
+id: sections block
+sections:
+  - section_eviction_answer_intro: Introduction
+  - section_eviction_answer_can_i: Should you file a Motion to Continue?
+  - section_eviction_answer_you: Information about you
+  - section_eviction_answer_casenet: Using Case.net
+  - section_eviction_answer_other: Information about the other party
+  - section_eviction_answer_case: Information about the eviction
+  - review_eviction_answer: Review your answers
+  - section_serve_other_side: Getting a copy to your landlord
+  - section_eviction_answer_download: Download, print and file
+---
+id: order for motion to continue interview
+code: |
+  motion_to_continue_order
+  document_order = True
+---
+id: case type kickout - motion to continue
+code: |
+  case_type_kickout = True
+---
+id: basic questions intro screen
+decoration: form-lineal
+question: |
+  File a {Motion} to {continuance|Continue} in an {Eviction|Eviction Case}: VTCourtForms
+subquestion: |
+  VTCourtForms can help you complete and download forms in 3 steps:
+
+  
+  Step 1. 
+  
+
+fields:
+  - To continue, you must accept our [terms of use](https://vtlawhelp.org/vtcourtforms/terms-of-use): acknowledged_information_use
+    datatype: checkboxes
+    none of the above: False    
+    minlength: 1
+    choices:
+      - I accept the terms of use.
+    validation messages:
+      minlength: |
+        You cannot continue unless you agree to the terms of use.        
+continue button field: al_intro_screen
+---
+id: eviction_defender_introduction motion to continue
+continue button field: eviction_defender_intro
+question: |
+  File a {Motion} To {continuance|Continue}
+subquestion: |
+  <h2 class="h4">How this works</h2>
+  One the next screens you will tell us the details about your eviction case that are needed to complete a Motion to ontinue.
+
+  Your answers will complete your forms. You will need to deliver your forms to the court on your own.
+
+  <h2 class="h4">Before you start</h2>
+  1. Get ready to download, print, and deliver your forms to the court. This tool will help you fill in your forms, but you need to deliver them to the court on your own.
+  1. Do your best to find the needed information, which you can find in:
+      - The {Summons} from the court
+      - The Online Docket for your case
+
+---
+id: you can do it affirmation
+question: |
+  ${ users[0].familiar() }, you can do this!
+subquestion: |
+  It takes most tenants about **10 minutes** to use this website. But you can 
+  save your work and come back at any time.
+
+  Just answer the questions on each screen as well as you can. Make sure
+  to tell the truth.
+
+  At the end you will have customized documents, ready to {file} in court.
+continue button field: greet_user
+---
+id: soft exit posting for motion for continuance
+sets: posting_warning
+decoration: hand
+question: |
+  % if person_answering == "tenant":
+  You may not want to {file} a {motion} to {continuance|continue}
+  % else: 
+  The tenant may not want to {file} a {motion} to {continuance|continue}
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  You said that
+  % if tenant_got_summons is None:
+  you do not know if you received the {Summons} and {Petition}.
+  % elif not tenant_got_summons:
+  you did not receive the {Summons} and {Petition} at all.
+  % else:
+  you got the {Summons} and {Petition} in the following ways:
+  % for method in method_of_summons_service.true_values():
+  
+   - ${ method_of_summons_service_text[method] }  
+  % endfor
+  % endif
+  
+  In order to serve a tenant personally a landlord must do one of the following things:
+  
+   - Have the sheriff or a process server hand the tenant the summons and petition
+   - Send the summons and petition to the tenant through certified mail
+   - Send the summons and petition to the tenant through regular mail and post the summons and petition at the tenant's door.
+
+  If your landlord did not serve you personally, the landlord cannot sue you for money damages.  If you file anything in court, including a motion to continue, the court may order you to pay money that you would not need to pay otherwise.
+
+  You may still want to keep going if you:
+
+  * Want to find out if you have a defense that can stop the {eviction}, or
+  * Think your landlord will owe you more money than you owe them.
+
+  You do not need to decide now. If you keep going, we will remind you about your choices at the end.
+  You may want to talk to a {attorney|lawyer} to decide for sure.
+  % else: 
+  % if tenant_got_summons is None:
+  The tenant does not know if the tenant received the {Summons} and {Petition} at all.
+  % elif not tenant_got_summons:
+  The tenant did not receive the Summons and Petition at all.
+  % else:
+  The tenant got the {Summons} and {Petition} in the following ways:
+  % for method in method_of_summons_service.true_values():
+   - method_of_summons_service_text[method]
+    
+  % endfor
+  % endif
+
+  In order to serve a tenant personally a landlord must do one of the following things:
+  
+   - Have the sheriff or a process server hand the tenant the summons and petition
+   - Send the summons and petition to the tenant through certified mail
+   - Send the summons and petition to the tenant through regular mail and post the summons and petition at the tenant's door.
+
+  If their landlord did not serve the tenant personally, if they file a motion to continue, the court may order 
+  the tenant to pay money that they would not need to pay otherwise.
+
+  The tenant may still want to keep going if they:
+
+  * Want to find out if they have a defense that can stop their eviction, or
+  * Think their landlord will owe them more money then they owe the landlord.
+
+  The tenant does not need to decide now. If they keep going, we will remind them about their choices at the end.
+  The tenant may want to talk to a {attorney|lawyer} to decide for sure.
+  % endif
+buttons:
+  - ${"I understand, let me keep going" if person_answering == "tenant" else "The tenant understands, let them keep going"}:
+      code: |
+        posting_warning = True
+  - Exit: exit
+    url: https://motenanthelp.org/
+---
+id: yep motion for continuance
+question: |
+  % if person_answering == "tenant":
+  Tenants in your situation may be able to {file} a {motion} to {continuance|continue}
+  % else: 
+  Tenants in this situation may be able to {file} a {motion} to {continuance|continue}
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  % if tenant_got_summons:
+  You said that you got the {Summons} and {Petition} by 
+  % if method_of_summons_service['sheriff']:
+  personal delivery.
+  % elif method_of_summons_service['certified_mail']:
+  certified mail.
+  % elif method_of_summons_service['posting'] and method_of_summons_service['mail']:
+  mail and posting.
+  % endif
+  % endif
+  
+  In your situation,
+  most tenants may be able to file a motion to continue
+
+  Filing a motion to continue may delay your court {hearing}.
+
+  The rest of the questions on this website will complete your
+  motion to continue.
+  
+  % else:
+  % if tenant_got_summons:
+  You said that the tenant got the {Summons} and {Petition} by
+  % if method_of_summons_service['sheriff']:
+  personal delivery.
+  % elif method_of_summons_service['certified_mail']:
+  certified mail.
+  % elif method_of_summons_service['posting'] and method_of_summons_service['mail']:
+  mail and posting.
+  % endif
+  % else:
+  You said the tenant does not know if they got the Summons and Petition.
+  % endif
+  
+  In this situation,
+  most tenants can file a motion to continue.
+
+  Filing a motion to continue may delay the tenant's court {hearing}.
+
+  The rest of the questions on this website will complete the tenant's
+  motion to continue.
+  % endif
+continue button field: recommend_filing_answer
+---
+
+id: original hearing
+question: |
+  % if person_answering == "tenant":
+  When is your court {hearing}?
+  % else:
+  When is the tenant's court {hearing}?
+  % endif
+subquestion: |
+  % if tenant_got_summons and petition_available:
+    % if person_answering == "tenant":
+    The {Summons} will say the time and date of your original court hearing.
+    % else:
+    The {Summons} will say the time and date of the tenant's original court hearing.
+    % endif
+  
+  [FILE MOSummonsHearingDate.png, 100%]
+  
+  ${ collapse_template(find_original_hearing_on_casenet_template) }
+  
+  % else:
+    % if person_answering == "tenant":
+    Using [Case.net](https://www.courts.mo.gov/cnet), you can find the time and date of your original court hearing on the "Scheduled Hearings and Trials" tab of your case.
+    % else:
+  Using [Case.net](https://www.courts.mo.gov/cnet), you can find the time and date of the tenant's original court hearing on the "Scheduled Hearings and Trials" tab of their case.
+    % endif
+    
+    ${ collapse_template(find_original_hearing_on_casenet_template) }
+    
+  % endif
+fields:
+  - "Date of original hearing": original_hearing_date
+    datatype: date
+    min: ${ today() }
+  - "Original hearing time": original_hearing_time
+    datatype: radio
+    choices: 
+      - 9:00 AM
+      - Other
+    default: 9:00 AM
+  - Time: other_time
+    js show if: |
+      val("original_hearing_time") == "Other"
+---
+id: eviction_answer_attachment enabled
+code: |
+  eviction_motion_to_continue_attachment.enabled = True
+---
+id: eviction_answer_attachment disabled
+code: |
+  eviction_answer_attachment.enabled = False
+---
+id: eviction_defender_post_interview_instructions disabled
+code: |
+  eviction_defender_post_interview_instructions.enabled  = False
+---
+id: eviction_motion_for_leave_attachment disabled
+code: |
+  eviction_motion_for_leave_attachment.enabled = False
+---
+id: motion_to_shorten_time_attachment disabled
+code: |
+  motion_to_shorten_time_attachment.enabled = False
+---
+id: eviction_discovery_attachment disabled
+code: |
+  eviction_discovery_attachment.enabled = False
+---
+id: eviction motion to continue review screen
+continue button field: review_eviction_answer
+question: |
+  % if person_answering == "tenant":
+  Review your answers
+  % else: 
+  Review the answers
+  % endif
+review:
+  - note: | 
+      % if person_answering == "tenant":
+      ##Information about you##
+      % else:
+      ##Information about the tenant##
+      % endif
+  - Edit:
+      - users.revisit
+    button: |
+      Defendants:
+      % if users.there_are_any:
+      % for item in users:
+
+         - **${ item }**
+
+      % endfor
+      % else:
+      **None**
+      % endif
+  - Edit:
+      - will_offer_payment
+    button: |
+      % if person_answering == "tenant":
+      You are able to pay rent and {court costs}
+      % else:
+      The tenant is able to pay rent and {court costs}
+      % endif
+      **${ "Maybe" if will_offer_payment is None else yesno(will_offer_payment) }**
+  - note: | 
+      ##Information about the other party##
+  - Edit:
+      - other_parties.revisit
+    button: |
+      Plaintiffs:
+      % if other_parties.there_are_any:
+      % for item in other_parties:
+      
+       - **${ item }**
+      
+      % if item.attorney.there_are_any:
+         - Attorney: **${ item.attorney[0] }**
+      **${ item.attorney[0].address }**
+      
+      % else:
+         - Attorney: **None**
+      
+      % endif
+         - Person or Business: **${ "Person" if item.person_type == "individual" else "Business" }**
+      % endfor
+      % else:
+      **None**
+      % endif
+  - note: | 
+      ##Information about the eviction##
+  - Edit:
+      - trial_court_name
+    button: |
+      Trial Court Name:
+      **${ trial_court_name }**
+  - Edit:
+      - docket_number
+    button: |
+      Docket number:
+      **${ docket_number }**
+  - Edit:
+      - original_hearing_date
+    button: |
+      Date of hearing:
+      **${ original_hearing_date }**
+  - Edit:
+      - original_hearing_time
+    button: |
+      Time of hearing:
+      **${ original_hearing_time }**
+  - Edit:
+      - case_type
+    button: |
+      Case Type:
+      % if case_type.any_true():
+      % for item in case_type.true_values():
+        **${ item }**
+      % endfor
+      % else:
+      **None**
+      % endif
+  - Edit:
+      - filing_date
+    button: |
+      Filing Date:
+      **${ filing_date }**
+  - Edit:
+      - tenant_got_summons
+    button: |
+      % if person_answering == "tenant":
+      Did you receive the {summons}?
+      % else:
+      Did the tenant receive a copy of the {Summons} and {petition|Landlord's Petition}?
+      % endif
+      **${ "Maybe" if tenant_got_summons is None else yesno(tenant_got_summons) }**
+  - Edit:
+      - method_of_summons_service
+    button: |
+      % if person_answering == "tenant":
+      How did you receive the Summons and Landlord's Petition?
+      % else:
+      How did the tenant receive the Summons and Landlord's Petition?
+      % endif
+      % if method_of_summons_service.any_true():
+      % for item in method_of_summons_service.true_values():
+        **${ method_of_summons_service_text["item"] }**
+      % endfor
+      % else:
+      **None**
+      % endif
+  - Edit:
+      - petition_available
+    button: |
+      Do you have a copy of the Landlord's Petition available?
+      **${ yesno(petition_available) }**
+---
