@@ -13,6 +13,7 @@ code: |
   defense_ll_refused_section_8
   if eviction_reason["nonpayment of rent"]:
     defense_rent_pleading_requirement
+    cares_act_attached_to_complaint
   defense_lease_not_attached
   if eviction_reason["nonpayment of rent"]:
     defense_tender_refused
@@ -88,7 +89,7 @@ depends on:
   - lease_says_how_much_notice
   - landlord_gave_notice_required_by_lease
 code: |
-  if case_type["AC Unlawful Detainer"]:
+  if got_notice_to_terminate:
     defense_ud_lease_requirements = got_notice_to_terminate and (
       has_written_lease and
       lease_says_how_much_notice and
@@ -113,11 +114,11 @@ depends on:
   - notice_to_terminate_includes_specific_day
   - termination_of_tenancy_date
 code: |
-  if case_type["AC Unlawful Detainer"]:
+  if got_notice_to_terminate:
     defense_termination_notice_required_by_law = got_notice_to_terminate and has_improper_notice_required_by_law(
         is_federal_emergency,
         eviction_reason,
-        is_rent_subsidized,
+        rent_is_subsidized,
         received_notice_date,
         notice_to_terminate_includes_specific_day,
         showifdef("rent_day", 1),
@@ -131,14 +132,14 @@ id: failure to terminate logic
 depends on:
   - case_type
   - eviction_reason
-  - is_rent_subsidized
+  - rent_is_subsidized
   - got_notice_to_terminate
   - defense_ud_no_written_notice
   - defense_ud_no_rental_period_notice
   - defense_ud_lease_requirements
   - defense_termination_notice_required_by_law
 code: |
-  if case_type["AC Unlawful Detainer"] or eviction_reason["holdover tenancy"] or eviction_reason["lease violation"] or eviction_reason["other good cause"] or is_rent_subsidized:
+  if eviction_reason["holdover tenancy"] or eviction_reason["lease violation"] or eviction_reason["other good cause"] or rent_is_subsidized:
     defense_failure_to_terminate = (not got_notice_to_terminate) or (
       defense_ud_no_written_notice or 
       defense_ud_no_rental_period_notice or
@@ -155,6 +156,7 @@ depends on:
   - petition_alleges_nonrent
   - petition_states_rent_amount
   - lease_attached
+  - cares_act_attached_to_complaint
   - petition_states_terms_of_lease
   - petition_states_rent_periods
   - petition_states_demand_made
@@ -162,7 +164,7 @@ depends on:
   - has_written_lease
 code: |
   if eviction_reason["nonpayment of rent"] and tenant_got_summons:
-    if petition_alleges_nonrent or not petition_states_rent_amount or (not has_written_lease and not petition_states_terms_of_lease) or (has_written_lease and not lease_attached and not petition_states_terms_of_lease) or not petition_states_rent_periods or not petition_states_demand_made:
+    if petition_alleges_nonrent or not petition_states_rent_amount or (not has_written_lease and not petition_states_terms_of_lease) or (has_written_lease and not lease_attached and not petition_states_terms_of_lease) or not cares_act_attached_to_complaint or not petition_states_rent_periods or not petition_states_demand_made:
       defense_rent_pleading_requirement = True
     else:
       defense_rent_pleading_requirement = False
@@ -171,17 +173,12 @@ code: |
 ---
 id: lease not attached logic
 depends on:
-  - tenant_got_summons
   - lease_attached
-  - has_written_lease
 code: |
-  if tenant_got_summons:
-    if has_written_lease and not lease_attached:
-      defense_lease_not_attached = True
-    else:
-      defense_lease_not_attached = False
+  if not lease_attached:
+    defense_lease_not_attached = True
   else:
-      defense_lease_not_attached = None
+    defense_lease_not_attached = True
 ---
 id: tender refused logic
 depends on:
@@ -211,6 +208,61 @@ code: |
 depends on:
   - landlord_agreement
   - tenant_compliance_with_agreement
+---
+
+
+
+
+---
+id: now we will ask you about the notice you got
+question: |
+  % if person_answering == "tenant":
+  Questions about the landlord's termination notice
+  % else: 
+  Questions about the landlord's termination notice
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  To start the eviction process, a landlord must first send a termination notice to you. That has to happen before they file an eviction case in court.
+
+  The next questions are about the notice that you got.
+
+  It may help to look at the notice. If you do not have it, do your best to answer from your memory.
+  % else: 
+  To start the eviction process, a landlord must first send a termination notice to you. That has to happen before they file an eviction case in court.
+
+  The next questions are about the notice that the tenant got.
+
+  It may help to look at the notice.
+  % endif
+continue button field: notice_intro
+---
+id: now we will ask you about the complaint you got
+question: |
+  % if person_answering == "tenant":
+  Questions about the eviction Complaint from the court
+  % else: 
+  Questions about the eviction Complaint from the court
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  To actually start an eviction case in court, a landlord must send the court a Complaint for eviction. The court then stamps the Complaint and you get a copy of it along with a Summons.
+
+  The next questions are about the Complaint.
+
+  It may help to look at the Complaint. If you do not have it, do your best to answer from your memory.
+  % else: 
+  To actually start an eviction case in court, a landlord must send the court a Complaint for eviction. The court then stamps the Complaint and the tenant gets a copy of it along with a Summons.
+  The next questions are about the Complaint.
+
+  It may help to look at the Complaint.
+  % endif
+continue button field: complaint_intro
+---
+
+
+
+
 ---
 id: made settlement
 question: |
@@ -538,6 +590,14 @@ fields:
       % endif
     field: notice_of_breach_to_landlord
     datatype: yesnomaybe
+  - label: |
+      % if person_answering == "tenant":
+      Did you let the Division of Fire Safety or town health officer know about the defects?
+      % else: 
+      Did the tenant let the Division of Fire Safety or town health officer know about the defects?
+      % endif
+    field: notice_of_breach_to_official
+    datatype: yesnomaybe
 ---
 id: foreclosure defense logic
 code: |
@@ -657,12 +717,12 @@ depends on:
 ---
 id: subsidized excessive rent defense
 code: |
-  if is_rent_subsidized and excessive_rent:
+  if rent_is_subsidized and excessive_rent:
     defense_excessive_rent_for_subsidized_housing = True
   else:
     defense_excessive_rent_for_subsidized_housing = False
 depends on:
-  - is_rent_subsidized
+  - rent_is_subsidized
   - excessive_rent
 ---
 id: times_per_year_list
@@ -701,7 +761,7 @@ fields:
       % else: 
       Does the tenant live in subsidized housing, including getting a rent {subsidy} or living in public housing?
       % endif
-    field: is_rent_subsidized
+    field: rent_is_subsidized
     datatype: yesnoradio
   - label: |
       What kind?
@@ -720,7 +780,7 @@ fields:
       - ${ subsidized_housing_text["taxcredit"] }: taxcredit
       - ${ subsidized_housing_text["project"] }: project   
     show if:
-      variable: is_rent_subsidized
+      variable: rent_is_subsidized
       is: True
   - label: |
       % if person_answering == "tenant":
@@ -731,14 +791,14 @@ fields:
     field: is_mobile_home_owner
     datatype: yesnoradio
     show if:
-      variable: is_rent_subsidized
+      variable: rent_is_subsidized
       is: False
   - label: |
       How many units are in the building or apartment complex?
     field: number_of_units_in_building
     input type: radio
     show if:
-      variable: is_rent_subsidized
+      variable: rent_is_subsidized
       is: False
     choices:
       - ${ number_of_units_in_building_text['one'] }: one
@@ -798,6 +858,74 @@ fields:
     show if:
       variable: kind_of_lease_agreement
       is: periodic
+---
+
+
+
+
+---
+id: subsidized housing notice requirements
+question: |
+  % if person_answering == "tenant":
+  What was included in the termination notice?
+  % else: 
+  What was included in the termination notice?
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  Since you have subsidized housing, the landlord should have included a Violence Against Women notice along with your termination notice / notice to vacate.
+  % else:
+  Since they have subsidized housing, the landlord should have included a Violence Against Women notice along with the termination notice / notice to vacate.
+  % endif
+
+fields:
+  - "Did they include the VAWA notice?": subsidized_notice_includes_vawa_notice
+    datatype: yesnoradio
+  - note: |
+      % if person_answering == "tenant":
+        Since you have subsidized housing, the landlord should have sent a copy of your termination notice / notice to vacate to the housing authority. They may have put a "cc:" line at the bottom of the notice.
+      % else:
+        Since they have subsidized housing, the landlord should have sent a copy of your termination notice / notice to vacate to the housing authority. They may have put a "cc:" line at the bottom of the notice.
+      % endif
+  - "Did they copy the housing authority?": subsidized_notice_sent_to_housing_authority
+    datatype: yesnoradio
+
+---
+id: subsidized housing complaint requirements
+question: |
+  % if person_answering == "tenant":
+  About the Complaint from the landlord
+  % else: 
+  About the Complaint from the landlord
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  Since you have subsidized housing, the landlord should have attached to the Complaint the tenancy addendum of the Housing Assistance Payments (HAP) contract.
+  % else:
+  Since the tenant has subsidized housing, the landlord should have attached to the Complaint the tenancy addendum of the Housing Assistance Payments (HAP) contract.
+  % endif
+
+fields:
+  - "Did they attach it?": subsidized_complaint_includes_hap_tenancy_addendum
+    datatype: yesnoradio
+  - note: |
+      % if person_answering == "tenant":
+      Since you have subsidized housing, the landlord should have sent a copy of their Complaint to the housing authority. They may have put a "cc:" line at the bottom of the notice.
+      % else:
+      Since they have subsidized housing, the landlord should have sent a copy of their Complaint to the housing authority. They may have put a "cc:" line at the bottom of the notice.
+      % endif
+  - "Did they copy the housing authority?": subsidized_complaint_sent_to_housing_authority
+    datatype: yesnoradio
+
+---
+
+
+
+
+
+
+
+  
 ---
 id: lease_type_text
 variable name: lease_type_text
@@ -1134,7 +1262,7 @@ depends on:
   - tenant_protected_classes
 code: |
   defense_discrimination = (
-    (is_rent_subsidized or number_of_units_in_building == "four_or_more") and
+    (rent_is_subsidized or number_of_units_in_building == "four_or_more") and
     tenant_believes_discrimination and tenant_protected_classes.any_true()
   )
 ---
@@ -1188,12 +1316,12 @@ fields:
 ---
 id: vawa logic
 depends on:
-  - is_rent_subsidized
+  - rent_is_subsidized
   - tenant_is_dv_survivor
   - tenant_is_being_evicted_because_of_dv
 code: |
   defense_vawa = (
-    is_rent_subsidized and
+    rent_is_subsidized and
     tenant_is_dv_survivor and 
     tenant_is_being_evicted_because_of_dv
   )
@@ -1301,7 +1429,7 @@ fields:
       % else:
       Does the Complaint say the tenant owes an amount **other** than rent? (Not including attorney fees and {court costs|costs from the eviction case}.)
       % endif 
-    field: other_charges_alleged
+    field: nonrent_charges_alleged
     datatype: yesnomaybe
   - note: |
       Other charges may include a pet fee, late fee, cleaning fee, fee for repairs, etc.
@@ -1327,26 +1455,23 @@ code: |
 ---
 id: notice to terminate
 question: |
-  Notice to Vacate
+  Did you get a termination notice from the landlord?
 subquestion: |
   % if person_answering == "tenant":
-  Your landlord must give you a written notice to end your tenancy
+  Your landlord must give you a written termination notice to end your tenancy
   before filing an eviction case. 
-  The amount of time that the landlord must give you depends on the kind 
-  of tenancy you have.
   % else:
-  The tenant's landlord must give the tenant a written notice to end their tenancy
+  The tenant's landlord must give the tenant a written termination notice to end their tenancy
   before filing an eviction case.
-  The amount of time that the landlord must give the tenant depends on the kind
-  of tenancy the tenant has.
   % endif
 
-  The notice might be called:
+  The termination notice might be called a:
 
-  * Lease termination,
-  * Notice to Quit,
-  * Notice to Terminate Tenancy, or
-  * Notice to Vacate.
+  * Notice to Vacate
+  * Notice to Quit
+  * Notice to Terminate Tenancy
+  * Lease Termination, or
+  * something similar.
 
   There is no standard form for the notice.
   % if person_answering == "tenant":
@@ -1361,6 +1486,11 @@ fields:
       % endif
     field: got_notice_to_terminate
     datatype: yesnomaybe
+---
+id: notice to terminate
+question: |
+  About the notice
+fields:
   - label: |
       % if person_answering == "tenant":
       About what day did you **get** the notice?
@@ -1369,7 +1499,6 @@ fields:
       % endif
     field: received_notice_date
     datatype: date
-    show if: got_notice_to_terminate
     max: ${ today().format("yyyy-MM-dd") }
   - label: |
       % if person_answering == "tenant":
@@ -1384,7 +1513,6 @@ fields:
       - ${ notice_to_terminate_includes_specific_day_text['rental_period'] }: rental_period
       - ${ notice_to_terminate_includes_specific_day_text['no_specific_day'] }: no_specific_day
       - ${ notice_to_terminate_includes_specific_day_text['something_else'] }: something_else
-    show if: got_notice_to_terminate
   - label: |
       % if person_answering == "tenant":
       What day did the notice say it would end your tenancy?
@@ -1427,11 +1555,7 @@ subquestion: |
   it in front of you, do your best to answer from memory.
   %endif
 
-  Most rental agreements will include a specific amount of notice that the landlord
-  must give the tenant before filing an eviction case. For example:
-  it may say that you must act to fix any problem they notify you about
-  within 7, 10, or 30 days. In the rental agreement, look for a section labeled
-  "Termination," "Notice" or "Default."
+  Most rental agreements will include a specific amount of notice that the landlord must give the tenant before filing an eviction case. For example, it may say that you must act to fix any problem they notify you about within 7, 10 or 30 days. In the rental agreement, look for a section labeled "Termination," "Notice" or "Default."
 fields:
   - Does the rental agreement say how much {notice} the landlord must give to the tenant?: lease_says_how_much_notice
     datatype: yesnomaybe
@@ -1440,13 +1564,15 @@ fields:
       
       For example:
 
-      you can write "30 days" or "the end of next rental period,"
-      depending on what the rental agreement says.
+      you can write "30 days" or "the end of next rental period," depending on what the rental agreement says.
+
+      **Important**: If the landlord or their lawyer **mailed the termination notice** you automatically get **three extra days** added to the notice period. That's to allow for the mail to get to you. Include the three extra days in your answer below.
     label above field: True
     field: notice_required_by_lease
     datatype: area
     rows: 2
     show if: lease_says_how_much_notice
+
   - label: |
       % if person_answering == "tenant":
       **Did the landlord give you the amount of notice required by the rental agreement?**
@@ -1470,11 +1596,63 @@ fields:
     datatype: yesnomaybe
     show if: lease_says_how_much_notice
 ---
+id: notice must say tenant can cure by paying all
+question: |
+  % if person_answering == "tenant":
+  Full payment mentioned in notice?
+  % else:
+  Full payment mentioned in notice?
+  % endif
+subquestion: |
+  % if person_answering == "tenant": 
+  Did the termination notice for non-payment say you can pay all the rent owed and the tenancy will not be terminated?
+  % else:
+  Did the termination notice for non-payment say that the tenant can pay all the rent owed and the tenancy will not be terminated?
+  % endif
+fields:
+  - "Did the notice say that?": notice_stated_tenant_can_cure_by_paying
+    datatype: yesnomaybe
+---
+id: notice included
+question: |
+  % if person_answering == "tenant":
+  What charges were in the notice?
+  % else:
+  What charges were in the notice?
+  % endif
+subquestion: |
+  % if person_answering == "tenant": 
+  Did the termination notice state an amount of money that includes charges for things other than rent?
+
+  Other charges may include a pet fee, late fee, cleaning fee, fee for repairs, etc.
+  % else:
+  Did the termination notice state an amount of money that includes charges for things other than rent?
+
+  Other charges may include a pet fee, late fee, cleaning fee, fee for repairs, etc.
+  % endif
+fields:
+  - "Did the notice have other charges?": notice_stated_more_charges_than_rent
+    datatype: yesnomaybe
+
+  - note: |
+      Look at your termination notice. Does it list anything besides rent is due? Or look at any info or ledger that the landlord provided. Does it list anything besides rent is due?
+
+  - "What other charges did it include? Write them in a list with commas.": list_of_non_rent_charges
+    maxlength: 40
+    show if: notice_stated_more_charges_than_rent
+
+
+---
+
+
+
+
+---
 id: ud notice logic
 depends on:
   - got_notice_to_terminate
 code: |
-  if case_type["AC Unlawful Detainer"]:
+  if not got_notice_to_terminate:
     defense_ud_no_written_notice = not got_notice_to_terminate
   else:
     defense_ud_no_written_notice = None
@@ -1488,7 +1666,7 @@ depends on:
   - notice_to_terminate_includes_specific_day
   - termination_of_tenancy_date
 code: |
-  if case_type["AC Unlawful Detainer"]:
+  if got_notice_to_terminate:
     defense_ud_no_rental_period_notice = got_notice_to_terminate and has_improper_notice(
       showifdef("is_mobile_home_owner"),
       int(showifdef("rent_day", 1)),
@@ -1510,12 +1688,42 @@ code: |
   else:
     has_written_lease = True
 ---
-id: lease attached to petition
+id: notice attached to complaint
 question: |
-  Is a copy of the rental agreement attached to the Complaint?
+  Is termination notice attached to the landlord's Complaint?
 fields:
-  - "Is the rental agreement attached to the landlord's Complaint?": lease_attached
+  - "Is a copy of the termination notice attached to the Complaint?": notice_attached_to_complaint
     datatype: yesnoradio
+---
+id: lease attached to complaint
+question: |
+  Is rental agreement attached to the landlord's Complaint?
+fields:
+  - "Is a copy of the rental agreement attached to the Complaint?": lease_attached
+    datatype: yesnoradio
+---
+id: CARES Act notice attached to complaint
+question: |
+  Is a CARES Act declaration attached to the landlord's Complaint?
+subquestion: |
+  For evictions that allege nonpayment of rent, the Complaint needs to include a CARES Act declaration. It shows either compliance with the 30-day notice requirement of the CARES Act, or that the rental unit is not located on or in a “covered property” as defined in the CARES Act. 
+fields:
+  - "Is a CARES Act declaration attached to the Complaint?": cares_act_attached_to_complaint
+    datatype: yesnoradio
+  - "In the declaration, did the landlord say the rental unit is covered by the Cares Act?": cares_act_rental_unit
+    datatype: yesnoradio
+    show if: cares_act_attached_to_complaint
+  - "In the termination notice you got, did you get at least 30 days' notice before they would terminate your tenancy?": cares_act_got_30_days
+    datatype: yesnoradio
+  - "Did the landlord attach documentation and certify compliance with the 30 days' notice of the CARES Act?": cares_act_documentation_not_30_days
+    datatype: yesnoradio
+    show if: cares_act_attached_to_complaint and not cares_act_got_30_days
+  - "Did the landlord attach documentation and certify compliance with the 30 days' notice of the CARES Act?": cares_act_documentation_got_30_days
+    datatype: yesnoradio
+    show if: cares_act_attached_to_complaint and cares_act_got_30_days
+---
+
+
 ---
 id: Complaint requirements - terms of lease
 question: |
@@ -1996,11 +2204,11 @@ data:
   visits:
     question: |
       % if person_answering == "tenant":
-      Make frequent or unnecessary visits or inspections of the property\
+      Make frequent or unnecessary visits or inspections of the property, or entered property without permission\
       % else:
-      Made frequent or unnecessary visits or inspections of the property\
+      Made frequent or unnecessary visits or inspections of the property, or entered property without permission\
       % endif
-    document: Made frequent or unnecessary visits or inspections of the property
+    document: Made frequent or unnecessary visits or inspections of the property, or entered property without permission
   remodeling:
     question: |
       % if person_answering == "tenant":

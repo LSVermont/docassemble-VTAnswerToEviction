@@ -454,6 +454,17 @@ validation code: |
   if users[0].address.state != "VT":
     validation_error("Write an address that you are being evicted from in Vermont", field="users[0].address.state")
 ---
+id: your phone and email
+question: |
+  Your phone and email
+fields:
+  - "Your home or cell phone number": users[0].phone_number
+    datatype: al_international_phone
+    required: false
+  - "Your email address": users[0].email
+    maxlength: 38
+    required: false
+---
 question: Final Judgment or Hearing Date?
 subquestion: |
   If there has been a judgment, then the judgment and the date will be listed ....
@@ -730,27 +741,6 @@ fields:
     datatype: yesnomaybe
   - label: |
       % if person_answering == "tenant":
-      How did you get the Summons and Complaint?
-      % else:
-      How did the tenant get the Summons and Complaint?
-      % endif
-    field: method_of_summons_service
-    datatype: checkboxes
-    choices:
-      - ${ method_of_summons_service_text["mail"] }: mail
-      - ${ method_of_summons_service_text["certified_mail"] }: certified_mail
-      - ${ method_of_summons_service_text["posting"] }: posting
-      - ${ method_of_summons_service_text["left"] }: left
-      - ${ method_of_summons_service_text["sheriff"] }: sheriff
-      - ${ method_of_summons_service_text["other_delivery"] }: other_delivery
-      - "Some other method of getting the Complaint": other
-    none of the above: False
-    show if: tenant_got_summons
-  - note: |
-      Be sure to select more than one box if they apply to you.
-    show if: tenant_got_summons
-  - label: |
-      % if person_answering == "tenant":
       Do you have the Summons next to you now?
       % else:
       Does the tenant have the Summons next to them now?
@@ -771,6 +761,47 @@ fields:
     show if: 
       variable: petition_available
       is: False
+---
+id: proper or defective service of summons and complaint
+question: |
+  % if person_answering == "tenant":
+  How you got the Summons and Complaint
+  % else: 
+  How the tenant got the Summons and Complaint
+  % endif
+fields:
+  - label: |
+      % if person_answering == "tenant":
+      Did a sheriff or a professional 'process server' hand you the Summons and Complaint papers directly?
+      % else: 
+      Did a sheriff or a professional 'process server' hand the tenant the Summons and Complaint papers directly?
+      % endif
+    field: summons_service_delivered_to_user
+    datatype: yesnoradio
+  - label: |
+      % if person_answering == "tenant":
+      Did a sheriff or a professional 'process server' leave the Summons and Complaint papers with someone at your home who is over the age of 18?
+      % else: 
+      Did a sheriff or a professional 'process server' leave the Summons and Complaint papers with someone at the tenant's home who is over the age of 18?
+      % endif
+    field: summons_service_delivered_to_adult
+    datatype: yesnoradio
+    js show if: |
+      val("summons_service_delivered_to_user") == false
+  - label: |
+      % if person_answering == "tenant":
+      Was the Summons and Complaint posted at your door or in a prominent location at the rental property?"
+      % else: 
+      Was the Summons and Complaint posted at the tenant's door or in a prominent location at the rental property?"
+      % endif
+    field: summons_service_posted
+    datatype: yesnoradio
+    js show if: |
+      val("summons_service_delivered_to_user") == false && val("summons_service_delivered_to_adult") == false
+  - note: |
+      You may want to speak to a lawyer to see if that counts as a legal way to serve you the papers. Posting the Summons and Complaint is only allowed when the sheriff or a professional "process server" were not successful in serving the papers to you.
+    js show if: |
+      val("summons_service_posted") == true
 ---
 id: method_of_summons_service_text
 variable name: method_of_summons_service_text
@@ -1196,30 +1227,23 @@ subquestion: |
     % if person_answering == "tenant":
     Not everyone gets a notice of a "rent escrow hearing" right away. At these hearings, the landlord asks the court to have you pay any rent into the court.
   
-  If you got a notice for a rent escrow hearing, it will will say the time and date of that hearing.
+  If you got a notice for a rent escrow hearing, it will will say the time and date of that hearing. You can also use the courts' public portal to find the time and date of your hearing.
     % else:
     Not everyone gets a notice of a "rent escrow hearing" right away. At these hearings, the landlord asks the court to have the tenant pay any rent into the court.
   
-  If the tenant got a notice for a rent escrow hearing, it will will say the time and date of that hearing.
+  If the tenant got a notice for a rent escrow hearing, it will will say the time and date of that hearing. You can also use the courts' public portal to find the time and date of the hearing.
     % endif
-  
-  % else:
-    % if person_answering == "tenant":
-     If you got a notice for a rent escrow hearing, you can use the courts' public portal to find the time and date of your hearing.
-    % else:
-     If the tenant got a notice for a rent escrow hearing, you can use the courts' public portal to find the time and date of the court hearing.
-    % endif
-    
   % endif
-
-  If there is no notice about a hearing, tap Next.
 fields:
+  - Did you get a hearing notice?: got_hearing_notice
+    datatype: yesnoradio
   - note: |
       **Did you know?** If your rental unit is in one of these five counties, Legal Services Vermont can help you with your rent escrow hearing: Addison, Chittenden, Franklin, Rutland and Washington Counties. [Contact Legal Services Vermont when you are done with this tool.](https://vtlawhelp.org/contact-us)
-    show if: user_selected_county == "Addison" or "Chittenden" or "Franklin" or "Rutland" or "Washington" 
+    #show if: user_selected_county == "Addison" or "Chittenden" or "Franklin" or "Rutland" or "Washington" 
   - "Date of hearing": original_hearing_date
     datatype: date
     required: False
+    show if: got_hearing_notice
   - "Hearing time": original_hearing_time
     datatype: radio
     choices: 
@@ -1227,6 +1251,7 @@ fields:
       - Other
     default: 9:00 AM
     required: False
+    show if: got_hearing_notice
   - Time: other_time
     js show if: |
       val("original_hearing_time") == "Other"
@@ -1621,7 +1646,7 @@ objects:
 ---
 id: eviction_answer_attachment
 objects:
-  - eviction_answer_attachment: ALDocument.using(title="Answer and Affirmative Defenses", filename="answer_defenses.docx", enabled=True, has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
+  - eviction_answer_attachment: ALDocument.using(title="Answer", filename="answer_defenses.docx", enabled=True, has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
 ---
 id: eviction_motion_for_leave_attachment
 objects:
@@ -1637,7 +1662,7 @@ objects:
 ---
 id: motion_to_dismiss_attachment
 objects:
-  - motion_to_dismiss_attachment: ALDocument.using(title="File a Motion to Dismiss", filename="motion_to_dismiss.docx", has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
+  - motion_to_dismiss_attachment: ALDocument.using(title="Motion to Dismiss", filename="motion_to_dismiss.docx", has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
 ---
 id: notice_of_hearing_attachment
 objects:
@@ -1648,22 +1673,21 @@ objects:
   - motion_to_set_aside_attachment: ALDocument.using(title="File a Motion to Set Aside Judgment", filename="motion_to_set_aside.docx", has_addendum=False, default_overflow_message=AL_DEFAULT_OVERFLOW_MESSAGE)
 ---
 objects:
-  - al_user_bundle: ALDocumentBundle.using(elements=[eviction_defender_post_interview_instructions,eviction_answer_attachment,eviction_motion_for_leave_attachment,motion_to_shorten_time_attachment,eviction_discovery_attachment,motion_to_dismiss_attachment,motion_to_set_aside_attachment,notice_of_hearing_attachment], filename="eviction_helper.docx_package.pdf", title="All forms to download for your records", enabled=True)
-  - al_court_bundle: ALDocumentBundle.using(elements=attachment_list_court, filename="eviction_helper.docx_package.pdf", title="All forms to download for your records", enabled=True)
+  - al_user_bundle: ALDocumentBundle.using(elements=[eviction_defender_post_interview_instructions,eviction_answer_attachment,eviction_motion_for_leave_attachment,motion_to_shorten_time_attachment,eviction_discovery_attachment,motion_to_dismiss_attachment,motion_to_set_aside_attachment,notice_of_hearing_attachment], filename="VT_eviction_helper.docx_package.pdf", title="All forms to download for your records", enabled=True)
+  - al_court_bundle: ALDocumentBundle.using(elements=attachment_list_court, filename="VT_eviction_helper.docx_package.pdf", title="All forms to download for your records", enabled=True)
 ---
-id: about_page_contents
-template: about_page_contents
-subject: Terms of Use and Privacy Policy
-content: |
-  Terms of use ...
+#id: about_page_contents
+#template: about_page_contents
+#subject: Terms of Use and Privacy Policy
+#content: |
+#  Terms of use ...
 ---
 id: signpost service of process
 #decoration: clipboard-check
 question: |
   You are almost done!
 subquestion: |
-  The last few questions are about getting a copy
-  of the documents to the landlord.
+  The last few questions are about getting a copy of the documents to the landlord or their lawyer.
 continue button field: signpost_service_of_process
 ---
 id: collapsible_info_template

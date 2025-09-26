@@ -39,7 +39,7 @@ default screen parts:
 id:  sections block
 sections:
   - section_eviction_answer_intro: Getting started
-  - section_eviction_answer_can_i: Should you file an Answer?
+  - section_eviction_answer_can_i: Should you file an Answer or Motion to Dismiss?
   - section_eviction_answer_you: About you
   - section_eviction_answer_other: About your landlord
   - section_eviction_answer_case: About your court case
@@ -69,7 +69,7 @@ id: main order
 mandatory: True
 code: |
   al_intro_screen
-  track_intro
+  #track_intro
 
   eviction_defender_intro
   document_order
@@ -355,8 +355,62 @@ id: interview_order_eviction
 comment: |
   Controls order and branching logic for questions specific to this form
 code: |
-  ############## Intro
   nav.set_section('section_eviction_answer_intro')
+  person_answering
+  if not tenant_got_summons:
+    posting_warning 
+  eviction_reason
+  rent_is_subsidized
+
+  notice_of_hearing_attachment.enabled = False
+  eviction_motion_for_leave_attachment.enabled = False
+  original_hearing_date_past = False
+
+
+  ########### Motion to dismiss interview order  ###########
+  notice_intro
+  if got_notice_to_terminate:
+    received_notice_date
+    if lease_says_how_much_notice:
+      landlord_gave_notice_required_by_lease
+    if eviction_reason["nonpayment of rent"]:
+      notice_stated_more_charges_than_rent
+      notice_stated_tenant_can_cure_by_paying
+    if rent_is_subsidized:
+      subsidized_notice_sent_to_housing_authority
+      subsidized_notice_includes_vawa_notice
+
+  if tenant_got_summons:
+    complaint_intro
+    summons_service_delivered_to_user
+    petition_date
+    notice_attached_to_complaint
+    if rent_is_subsidized:
+      subsidized_complaint_includes_hap_tenancy_addendum
+      subsidized_complaint_sent_to_housing_authority
+      subsidized_complaint_includes_hap_tenancy_addendum
+    if not lease_attached:
+      petition_states_terms_of_lease
+
+    cares_act_attached_to_complaint
+  
+    motion_to_dismiss_logic
+
+  nav.set_section("section_eviction_answer_can_i")
+  
+  ########## Should you file a motion to dismiss or answer?
+  if motion_to_dismiss_attachment.enabled == True:
+    recommend_filing_motion_to_dismiss
+  else:
+    if not tenant_got_summons or (not summons_service_delivered_to_user and not summons_service_delivered_to_adult):
+      posting_warning
+    else:
+      recommend_filing_answer
+
+
+
+  ######## About you
+  nav.set_section("section_eviction_answer_you")
   landlord_doc_name
   tenant_doc_name
   users[0].name.first
@@ -370,17 +424,12 @@ code: |
   else:
     users[0].attorney.target_number = 0
 
-  ########## Should you file an answer?
-  nav.set_section("section_eviction_answer_can_i")
-  if not tenant_got_summons or not (method_of_summons_service['sheriff'] or ((method_of_summons_service['mail'] or method_of_summons_service['certified_mail']) and method_of_summons_service['posting'])):
-    posting_warning
-  else:
-    recommend_filing_answer
 
-  ######## About you
-  nav.set_section("section_eviction_answer_you")
+
+
   users[0].address.address
   users[0].address.geocode()
+  users[0].phone_number
   use_case_net_for_online_docket
   users.gather()
   wants_to_stay_in_rental_unit
@@ -395,37 +444,23 @@ code: |
     
   other_parties.gather()
 
-  set_progress(25)
-  ######### About your court case
-  nav.set_section("section_eviction_answer_case")
-  user_selected_county
-  if defined("user_selected_county"):
-    trial_court.address.county
-  docket_number
-
-  original_hearing_date
-  if original_hearing_date_past:
-    if final_judgment:
-      if motion_to_set_aside_attachment.enabled:
-        if motion_to_set_aside_judgment_order_exit:
-          motion_to_set_aside_exit
-      elif judgment_date_more_than_one_year:
-        old_judgment_warning
-  eviction_motion_to_continue_attachment.enabled
-  eviction_motion_for_leave_attachment.enabled
-  petition_date
-    
-  # Eviction reasons
-  eviction_reason
-
-  if eviction_reason.any_true("lease violation", "criminal activity"):
-    defense_no_breach
-
   ######## About your tenancy
   nav.set_section("section_eviction_answer_tenancy")  
-  is_rent_subsidized
-  # put kind of lease question here
+  rent_is_subsidized
+  
+  set_progress(25)
 
+  
+
+
+
+
+
+
+  
+  if eviction_reason.any_true("lease violation", "criminal activity"):
+    defense_no_breach
+  
   ######### Claims and defenses
 
   set_progress(50)  
@@ -443,7 +478,7 @@ code: |
   
   
   if got_notice_to_terminate:
-    if not is_rent_subsidized and kind_of_lease_agreement == "fixed_period":
+    if not rent_is_subsidized and kind_of_lease_agreement == "fixed_period":
       lease_says_how_much_notice
   if (
     (has_written_lease and not lease_attached) 
@@ -465,7 +500,7 @@ code: |
     offer_attempts.gather()
     was_rent_paid
     will_offer_payment
-    if is_rent_subsidized:
+    if rent_is_subsidized:
       excessive_rent
     if late_fees_assessed:
       petition_separates_nonrent
@@ -479,10 +514,96 @@ code: |
   defense_logic
   any_defense_true
   information_collected
+
+
+  ######### About your court case and hearing
+  nav.set_section("section_eviction_answer_case")
+  user_selected_county
+  if defined("user_selected_county"):
+    trial_court.address.county
+  docket_number
+  got_hearing_notice
+  
+  #  if original_hearing_date_past:
+  #    if final_judgment:
+  #      if motion_to_set_aside_attachment.enabled:
+  #        if motion_to_set_aside_judgment_order_exit:
+  #          motion_to_set_aside_exit
+  #      elif judgment_date_more_than_one_year:
+  #        old_judgment_warning
+  #  eviction_motion_to_continue_attachment.enabled
+  #  eviction_motion_for_leave_attachment.enabled
+  #  petition_date
+
   
   nav.set_section("review_eviction_answer")
     
   document_order = True
+---
+
+
+
+
+
+---
+id: VT logic for including a Motion to Dismiss
+code: |
+  motion_to_dismiss_attachment.disabled = True
+  
+  if rent_is_subsidized:
+    motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not subsidized_notice_sent_to_housing_authority
+    motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not subsidized_notice_includes_vawa_notice
+    motion_to_dismiss_attachment.enabled = not subsidized_complaint_includes_hap_tenancy_addendum
+  
+  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_attached_to_complaint
+  motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not landlord_gave_notice_required_by_lease
+  
+  motion_to_dismiss_attachment.enabled = not lease_attached and not petition_states_terms_of_lease
+  
+  if eviction_reason["nonpayment of rent"]:
+    motion_to_dismiss_attachment.enabled = got_notice_to_terminate and notice_stated_more_charges_than_rent
+    motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_stated_tenant_can_cure_by_paying
+
+  motion_to_dismiss_attachment.enabled = petition_date < termination_of_tenancy_date
+
+  motion_to_dismiss_attachment.enabled = (petition_date - termination_of_tenancy_date).days < 61
+
+  motion_to_dismiss_attachment.enabled = not tenant_got_summons
+
+  motion_to_dismiss_attachment.enabled = not summons_service_delivered_to_user and not summons_service_delivered_to_adult
+
+  motion_to_dismiss_attachment.enabled = not cares_act_attached_to_complaint
+  
+  motion_to_dismiss_attachment.enabled = cares_act_attached_to_complaint and (not cares_act_documentation_not_30_days or not cares_act_documentation_got_30_days)
+  
+  motion_to_dismiss_logic = True
+---
+#id: add motion to dismiss if no lease
+#code: |
+#  motion_to_dismiss_attachment.enabled = not motion_to_set_aside_attachment.enabled and defense_lease_not_attached
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ---
 id: motion_to_shorten_time_order
 code: |
@@ -512,7 +633,32 @@ code: |
   other_parties[i].attorney[0].name.first
   other_parties[i].attorney.complete = True
 ---
+id: yes file a motion to dismiss
+question: |
+  % if person_answering == "tenant":
+  Tenants in your situation usually {file} a Motion to Dismiss
+  % else: 
+  Tenants in this situation usually {file} a Motion to Dismiss
+  % endif
+subquestion: |
+  % if person_answering == "tenant":
+  In your situation, most tenants file a Motion to Dismiss the case.
 
+  This tool will gather more information from you to complete your Motion to Dismiss.
+
+  It will also ask questions to create an Answer, because you may need that document in the near future. But you will only give the court the Motion to Dismiss at this time.
+  
+  % else:
+  In this situation, most tenants file a Motion to Dismiss the case.
+
+  This tool will gather more information from the tenant to complete their Motion to Dismiss.
+
+  It will also ask questions to create an Answer for the tenant, because they may need that document in the near future. But they will only give the court the Motion to Dismiss at this time.
+  % endif
+continue button field: recommend_filing_motion_to_dismiss
+---
+
+---
 sets: old_judgment_warning
 id: soft exit old judgment
 decoration: hand
@@ -534,7 +680,7 @@ buttons:
       code: |
         old_judgment_warning = True
   - Exit: exit
-    url: https://motenanthelp.org/
+    url: https://vtlawhelp.org/
 ---
 id: soft exit posting eviction
 sets: posting_warning
@@ -547,31 +693,26 @@ question: |
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  You said that
   % if tenant_got_summons is None:
-  you do not know if you received the {Summons} and {Complaint}.
+  You said that you do not know if you received the {Summons} and {Complaint}.
   % elif not tenant_got_summons:
-  you did not receive the {Summons} and {Complaint} at all.
-  % else:
-  you got the {Summons} and {Complaint} in the following ways:
-  % for method in method_of_summons_service.true_values():
-  
-   - ${ method_of_summons_service_text[method] }  
-  % endfor
+  You said that you did not receive the {Summons} and {Complaint} at all.
   % endif
   
-  In order to serve a tenant personally a landlord must:
+  By law, these are the ways a landlord must serve the Summons and Complaint to a tenant in Vermont:
   
-   - Have the sheriff or a "process server" hand the tenant the Summons and Complaint; OR
-   - Send the Summons and Complaint to the tenant through regular or certified mail and post the Summons and Complaint at the tenant's door.
-  
-  If your landlord did not serve you personally, the landlord cannot sue you for money damages.  If you file an Answer, the court may order 
-  you to pay money that you would not need to pay otherwise.
+  - A sheriff or a professional "process server" must hand you the documents.
+  - They can hand them to you directly or leave them with someone at your home of "suitable age" (18 or older).
+  - If the sheriff or a professional "process server" are not successful, the landlord can ask the court to grant a "tack order." It allows them to post the eviction court paperwork on your door or in a prominent location at the rental property.
 
+  If the Summons and Complaint were not served correctly, the landlord cannot evict you. You may not want to file an Answer.
+  
+  If you file an Answer, the case may proceed when it should not proceed. The court may order you be evicted and pay money that you would not need to pay had the case been thrown out because you did not get the Summons and Complaint in the proper way.
+  
   You may still want to keep going if you:
-
-  * Want to find out if you have a defense that can stop the eviction, or
-  * Think your landlord will owe you more money than you owe them.
+  
+  - want to find out if you have a defense that can stop the eviction, or
+  - think your landlord will owe you more money than you owe them.
 
   You do not need to decide now. If you keep going, we will remind you about your choices at the end.
   You may want to talk to a lawyer to decide for sure.
@@ -580,29 +721,25 @@ subquestion: |
   The tenant does not know if the tenant received the Summons and Complaint at all.
   % elif not tenant_got_summons:
   The tenant did not receive the Summons and Complaint at all.
-  % else:
-  The tenant got the Summons and Complaint in the following ways:
-  % for method in method_of_summons_service.true_values():
-  
-   - ${ method_of_summons_service_text[method] }
-    
-  % endfor
   % endif
 
-  In order to serve a tenant personally a landlord must:
+  By law, these are the ways a landlord must serve the Summons and Complaint to a tenant in Vermont:
   
-   - Have the sheriff or a process server hand the tenant the Summons and Complaint; OR
-   - Send the Summons and Complaint to the tenant through regular or certified mail and post the Summons and Complaint at the tenant's door.
-  
-  If the landlord did not serve the tenant personally, the landlord cannot sue the tenant for money damages.  If the tenant files an Answer, the court may order 
-  the tenant to pay money that the tenant would not need to pay otherwise.
+  - A sheriff or a professional "process server" must hand the tenant the documents.
+  - They can hand them to the tenant directly or leave them with someone at the tenant's home of "suitable age" (18 or older).
+  - If the sheriff or a professional "process server" are not successful, the landlord can ask the court to grant a "tack order." It allows them to post the eviction court paperwork on the tenant's door or in a prominent location at the rental property.
 
+  If the Summons and Complaint were not served correctly, the landlord cannot evict the tenant. The tenant may not want to file an Answer.
+  
+  If the tenant files an Answer, the case may proceed when it should not proceed. The court may order the tenant to be evicted and pay money that they would not need to pay had the case been thrown out because they did not get the Summons and Complaint in the proper way.
+  
   The tenant may still want to keep going if they:
+  
+  - want to find out if they have a defense that can stop the eviction, or
+  - think their landlord will owe the tenant more money than the tenant owes them.
 
-  * Want to find out if they have a defense that can stop their eviction, or
-  * Think their landlord will owe them more money than they owe the landlord.
-
-  The tenant does not need to decide now. If they keep going, we will remind them about their choices at the end.
+  The tenant does not need to decide now. If they keep going, we will remind them about their choices at the end
+  
   The tenant may want to talk to a lawyer to decide for sure.
   % endif
 buttons:
@@ -610,7 +747,7 @@ buttons:
       code: |
         posting_warning = True
   - Exit: exit
-    url: https://motenanthelp.org/
+    url: https://vtlawhelp.org/
 ---
 id: yes file an answer
 question: |
@@ -621,16 +758,7 @@ question: |
   % endif
 subquestion: |
   % if person_answering == "tenant":
-  % if tenant_got_summons:
-  You said that you got the Summons and Complaint by 
-  % if method_of_summons_service['sheriff']:
-  personal delivery.
-  % elif method_of_summons_service['certified_mail']:
-  certified mail.
-  % elif method_of_summons_service['posting'] and method_of_summons_service['mail']:
-  mail and posting.
-  % endif
-  
+  % if tenant_got_summons:  
   In your situation, most tenants file an Answer. An Answer is a document that you file with the court to respond to the landlord's Complaint. You can explain why you shouldn't be evicted in an Answer.
   % else:
   You said you do not know if you got the Summons and Complaint. You should try to find out if you received the Summons and Complaint to determine whether you should file an Answer. An Answer makes it easier to defend against an eviction, but if you file an Answer in a case where you were not served the Summons and Complaint, you could end up owing the landlord money.
@@ -643,25 +771,16 @@ subquestion: |
   * lower the amount that you need to pay your landlord, or
   * all of the above.
 
-  The rest of the questions in this tool will complete your
-  Answer.
+  The rest of the questions in this tool will complete your Answer.
   
   % else:
-  % if tenant_got_summons:
-  You said that the tenant got the Summons and Complaint by
-  % if method_of_summons_service['sheriff']:
-  personal delivery.
-  % elif method_of_summons_service['certified_mail']:
-  certified mail.
-  % elif method_of_summons_service['posting'] and method_of_summons_service['mail']:
-  mail and posting.
+  % if tenant_got_summons:  
+  In this situation, most tenants file an Answer. An Answer is a document that is filed with the court to respond to the landlord's Complaint. You can explain why you shouldn't be evicted in an Answer.
+  % else:
+  You said the tenant does not know if they got the Summons and Complaint. You should try to find out to determine whether the tenant should file an Answer. An Answer makes it easier to defend against an eviction, but if the tenant files an Answer in a case where they were not served the Summons and Complaint, they could end up owing the landlord money.
   % endif
   
-  % else:
-  You said the tenant does not know if they got the {Summons} and {Complaint}.
-  % endif
-  In this situation,
-  most tenants file an Answer.  An Answer is a document that the tenant files with the court to respond to the landlord's Complaint.  The tenant can explain why the tenant shouldn't be evicted in an Answer.
+  In this situation, most tenants file an Answer. An Answer is a document that the tenant files with the court to respond to the landlord's Complaint.  The tenant can explain why the tenant shouldn't be evicted in an Answer.
 
   Filing an Answer may:
 
@@ -673,6 +792,14 @@ subquestion: |
   Answer.
   % endif
 continue button field: recommend_filing_answer
+---
+
+
+
+
+
+
+
 ---
 id: landlord problems section order
 code: |
@@ -686,13 +813,13 @@ code: |
 id: basic questions intro screen
 decoration: form-lineal
 question: | 
-  **ROUGH DRAFT WE'RE CUSTOMIZING FOR VT --- ${interview_short_title} in Vermont**
+  **DRAFT WE'RE CUSTOMIZING FOR VT --- ${interview_short_title} in Vermont**
 subquestion: |   
   <p>${ intro_vtcourtforms_3_steps }</p>
   
-  <i class="fas fa-file-text fa-2x"></i> This tool is used by residents who got a Summons and Complaint for eviction from a Vermont court.
+  <i class="fas fa-file-text fa-2x"></i> This tool is used by residents who got a Summons and Complaint for eviction in Vermont.
   
-  Depending on your responses, this tool will produce a completed eviction Answer, or in some cases a Motion to Dismiss the case.
+  Depending on your responses, this tool will produce a completed eviction Answer, and -- in some cases -- a Motion to Dismiss the case.
   
   It will also print out other court forms you may need such as a Notice of Appearance, Certificate of Service, Counterclaim, and/or a fee waiver form.
 
@@ -700,7 +827,7 @@ subquestion: |
   
   <i class="fas fa-clock fa-2x"></i> It may take you 45 minutes to complete this.
 
-  <i class="fas fa-circle-info fa-2x"></i> It is free to use this program. This site is not a lawyer. Visit our [VTLawHelp.org website](https://vtlawhelp.org/) for legal information.
+  <i class="fas fa-circle-info fa-2x"></i> It is free to use this program. This site is not a lawyer. Visit our [VTLawHelp.org website](https://vtlawhelp.org) for legal information.
 
   Learn about the full eviction process on the [VTLawHelp.org website](https://vtlawhelp.org/evictions).
 
@@ -813,10 +940,10 @@ depends on: original_hearing_date_past
 code: |
   eviction_motion_to_continue_attachment.enabled = not original_hearing_date_past and not motion_to_set_aside_attachment.enabled
 ---
-id: add motion for leave to file if hearing is in the past
-depends on: original_hearing_date_past
-code: |
-  eviction_motion_for_leave_attachment.enabled = original_hearing_date_past and not motion_to_set_aside_attachment.enabled
+#id: add motion for leave to file if hearing is in the past
+#depends on: original_hearing_date_past
+#code: |
+#  eviction_motion_for_leave_attachment.enabled = original_hearing_date_past and not motion_to_set_aside_attachment.enabled
 ---
 id: add eviction discovery if wants discovery
 code: |
@@ -858,13 +985,9 @@ code: |
   document_order = True
   motion_to_set_aside_exit = True
 ---
-id: add motion to dismiss if no lease
-code: |
-  motion_to_dismiss_attachment.enabled = not motion_to_set_aside_attachment.enabled and defense_lease_not_attached
----
-id: add notice of hearing if any motions enabled
-code: |
-  notice_of_hearing_attachment.enabled = motion_to_shorten_time_attachment.enabled or eviction_motion_for_leave_attachment.enabled or eviction_motion_to_continue_attachment.enabled or motion_to_set_aside_attachment.enabled
+#id: add notice of hearing if any motions enabled
+#code: |
+#  notice_of_hearing_attachment.enabled = motion_to_shorten_time_attachment.enabled or eviction_motion_for_leave_attachment.enabled or eviction_motion_to_continue_attachment.enabled or motion_to_set_aside_attachment.enabled
 ---
 id: motions for hearing
 code: |

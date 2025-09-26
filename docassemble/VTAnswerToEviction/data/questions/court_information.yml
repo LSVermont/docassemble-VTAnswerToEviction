@@ -19,12 +19,12 @@ question: |
   What county is your case in?
 subquestion: |
   % if person_answering == "tenant":
-    You can find the county on the upper-right of the Summons and Complaint. It is next to the word "Unit."
+    You can find the county on the upper-left or upper-right of the Summons and Complaint. It is next to the word "Unit."
 
     [FILE VTsummons_courtstamp.png, 100%]
 
   % else:
-    You can find the county on the upper-right of the Summons and Complaint. It is next to the word "Unit."
+    You can find the county on the upper-left or upper-right of the Summons and Complaint. It is next to the word "Unit."
 
     [FILE VTsummons_courtstamp.png, 100%]
   % endif

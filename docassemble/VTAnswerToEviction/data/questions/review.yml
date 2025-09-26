@@ -40,6 +40,9 @@ content: |
   % if defense_lease_not_attached:
   ${ collapse_template(defense_lease_not_attached_template) }
   % endif
+  % if not cares_act_attached_to_complaint :
+  ${ collapse_template(defense_cares_act_not_attached_template) }
+  % endif
   % if defense_tender_refused:
   ${ collapse_template(defense_tender_refused_template) } 	
   % endif
@@ -137,7 +140,7 @@ content: |
 id: defense_failure_to_terminate_template
 template: defense_failure_to_terminate_template
 subject: |
-  Landlord did not properly terminate the tenancy in accordance with RSMo § 441.060
+  Landlord did not properly terminate the tenancy in accordance with VSA § xxxx
 content: |
   A landlord must give proper notice to terminate a lease.
 ---
@@ -279,6 +282,13 @@ subject: |
   V.S.A. § xxxx
 content: |
   A landlord must attach the written {lease} to the landlord's complaint to be able to evict.  
+---
+id: defense_cares_act_not_attached_template
+template: defense_cares_act_not_attached_template
+subject: | 
+  Plaintiff did not attach the required CARES Act Declaration to the Complaint and therefore failed to comply with V.R.C.P. 9.2.
+content: |
+  A landlord must attach the CARES Act Declaration to the landlord's complaint to be able to evict.
 ---
 id: defense_tender_refused_template
 template: defense_tender_refused_template
@@ -1197,7 +1207,9 @@ review:
     show if: defense_rent_pleading_requirement
   - note: |
       An eviction complaint must contain certain statements by the landlord, or the landlord should not be allowed to evict.
-    show if: defense_rent_pleading_requirement      
+    show if: defense_rent_pleading_requirement   
+
+  
   - Edit:
       - lease_attached
       - recompute:
@@ -1207,6 +1219,19 @@ review:
     button: |
       Is the lease attached to the landlord's Complaint? <strong>${ word(yesno(lease_attached)) }</strong>
     show if: defense_rent_pleading_requirement
+
+
+  
+  - Edit:
+      - cares_act_attached_to_complaint
+      - recompute:
+        - defense_rent_pleading_requirement
+    button: |
+      Is the CARES Act declaration attached to the landlord's Complaint? <strong>${ word(yesno(cares_act_attached_to_complaint)) }</strong>
+    show if: defense_rent_pleading_requirement
+
+
+  
   - Edit:
       - petition_states_terms_of_lease
       - recompute:
@@ -1215,6 +1240,7 @@ review:
       Does the Complaint have a summary of the terms of the rental agreement?
       **${ "Maybe" if petition_states_terms_of_lease is None else yesno(petition_states_terms_of_lease) }**
     show if: defense_rent_pleading_requirement
+    
   - Edit: 
       - petition_states_rent_amount
       - recompute:
@@ -1454,7 +1480,7 @@ review:
       ${ end_accordion() }
     show if: defense_estoppel_illegality
   - raw html: |
-      ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with RSMo § 441.060') }
+      ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with VSA § xxxx') }
     show if: defense_failure_to_terminate
   - note: |
       A landlord must give proper notice to evict.
