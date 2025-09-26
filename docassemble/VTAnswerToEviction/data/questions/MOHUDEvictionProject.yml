@@ -392,7 +392,8 @@ code: |
     if not lease_attached:
       petition_states_terms_of_lease
 
-    cares_act_attached_to_complaint
+    if cares_act_attached_to_complaint and cares_act_rental_unit:
+      cares_act_got_30_days
   
     motion_to_dismiss_logic
 
@@ -401,11 +402,12 @@ code: |
   ########## Should you file a motion to dismiss or answer?
   if motion_to_dismiss_attachment.enabled == True:
     recommend_filing_motion_to_dismiss
+  elif not tenant_got_summons:
+    posting_warning
+  elif not summons_service_delivered_to_user and not summons_service_delivered_to_adult:
+    posting_warning
   else:
-    if not tenant_got_summons or (not summons_service_delivered_to_user and not summons_service_delivered_to_adult):
-      posting_warning
-    else:
-      recommend_filing_answer
+    recommend_filing_answer
 
 
 
@@ -572,9 +574,7 @@ code: |
 
   motion_to_dismiss_attachment.enabled = not summons_service_delivered_to_user and not summons_service_delivered_to_adult
 
-  motion_to_dismiss_attachment.enabled = not cares_act_attached_to_complaint
-  
-  motion_to_dismiss_attachment.enabled = cares_act_attached_to_complaint and (not cares_act_documentation_not_30_days or not cares_act_documentation_got_30_days)
+  motion_to_dismiss_attachment.enabled = not cares_act_attached_to_complaint 
   
   motion_to_dismiss_logic = True
 ---
@@ -838,7 +838,7 @@ id: to keep in mind
 question: |
   To keep in mind...
 subquestion: |
-  ${ users[0].name.first }, it may take you about **45 minutes** to use this tool. 
+  ${ users[0].name.first }, there are many questions in this tool to help you answer an eviction case.
   
   - You can make an account to save your work and come back at any time.
 
@@ -992,17 +992,18 @@ code: |
 id: motions for hearing
 code: |
   motions_for_hearing_temp = list()
-  if motion_to_set_aside_attachment.enabled and "Motion to Set Aside" not in motions_for_hearing_temp:
-    motions_for_hearing_temp.append("Motion to Set Aside")
-  if eviction_motion_for_leave_attachment.enabled and "Motion for Leave to File Responsive Pleadings" not in motions_for_hearing_temp:
-    motions_for_hearing_temp.append("Motion for Leave to File Responsive Pleadings")
-  if eviction_motion_to_continue_attachment.enabled and "Motion to Continue" not in motions_for_hearing_temp:
-    motions_for_hearing_temp.append("Motion to Continue")
-  if motion_to_shorten_time_attachment.enabled and "Motion to Shorten Time" not in motions_for_hearing_temp:
-    motions_for_hearing_temp.append("Motion to Shorten Time")
   if motion_to_dismiss_attachment.enabled and "Motion to Dismiss" not in motions_for_hearing_temp:
     motions_for_hearing_temp.append("Motion to Dismiss")
   motions_for_hearing = motions_for_hearing_temp
+#  if motion_to_set_aside_attachment.enabled and "Motion to Set Aside" not in motions_for_hearing_temp:
+#    motions_for_hearing_temp.append("Motion to Set Aside")
+#  if eviction_motion_for_leave_attachment.enabled and "Motion for Leave to File Responsive Pleadings" not in motions_for_hearing_temp:
+#    motions_for_hearing_temp.append("Motion for Leave to File Responsive Pleadings")
+#  if eviction_motion_to_continue_attachment.enabled and "Motion to Continue" not in motions_for_hearing_temp:
+#    motions_for_hearing_temp.append("Motion to Continue")
+#  if motion_to_shorten_time_attachment.enabled and "Motion to Shorten Time" not in motions_for_hearing_temp:
+#    motions_for_hearing_temp.append("Motion to Shorten Time")
+
 
 ---
 id: assembled_documents
