@@ -28,7 +28,7 @@ code: |
   interview_short_title = "Eviction Answer"
 ---
 #code: |
-#  al_interview_languages = ["en", "es"]  
+#  al_interview_languages = ["en"]  
 ---
 default screen parts:
   navigation bar html: |
