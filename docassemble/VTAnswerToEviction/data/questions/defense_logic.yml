@@ -29,6 +29,7 @@ code: |
     defense_breach_of_habitability
     defense_breach_of_cqe
     defense_estoppel_illegality
+  defense_retaliation
   defense_foreclosure
   defense_new_owner_failed_to_provide_notice_of_sale
   defense_unrepresented_corporation
@@ -59,6 +60,7 @@ depends on:
   - defense_liquidated_damages_late_fees
   - defense_breach_of_habitability
   - defense_breach_of_cqe
+  - defense_retaliation
   - defense_estoppel_illegality
   - defense_foreclosure
   - defense_new_owner_failed_to_provide_notice_of_sale
@@ -69,7 +71,7 @@ depends on:
   - defense_termination_notice_required_by_law
   - defense_failure_to_terminate
 code: |
-  any_defense_true = defense_vawa or defense_reasonable_accommodation or defense_discrimination or defense_ll_refused_section_8 or defense_rent_pleading_requirement or defense_lease_not_attached or defense_tender_refused or defense_rent_payment or defense_excessive_rent_for_subsidized_housing or defense_settlement or defense_lease_signed_under_duress or defense_fraud_lease or defense_liquidated_damages_late_fees or defense_breach_of_habitability or defense_breach_of_cqe or defense_estoppel_illegality or defense_foreclosure or defense_new_owner_failed_to_provide_notice_of_sale or defense_unrepresented_corporation or defense_ud_no_written_notice or defense_ud_no_rental_period_notice or defense_ud_lease_requirements or defense_termination_notice_required_by_law or  defense_failure_to_terminate
+  any_defense_true = defense_vawa or defense_reasonable_accommodation or defense_discrimination or defense_ll_refused_section_8 or defense_rent_pleading_requirement or defense_lease_not_attached or defense_tender_refused or defense_rent_payment or defense_excessive_rent_for_subsidized_housing or defense_settlement or defense_lease_signed_under_duress or defense_fraud_lease or defense_liquidated_damages_late_fees or defense_breach_of_habitability or defense_breach_of_cqe or defense_retaliation or defense_estoppel_illegality or defense_foreclosure or defense_new_owner_failed_to_provide_notice_of_sale or defense_unrepresented_corporation or defense_ud_no_written_notice or defense_ud_no_rental_period_notice or defense_ud_lease_requirements or defense_termination_notice_required_by_law or  defense_failure_to_terminate
 ---
 depends on:
   - defense_no_breach
@@ -262,6 +264,67 @@ continue button field: complaint_intro
 ---
 
 
+
+
+---
+id: retaliation defense logic
+code: |
+  if landlord_retaliation:
+    defense_retaliation = True
+  else:
+    defense_retaliation = False
+depends on:
+  - landlord_retaliation
+  - landlord_retaliation_reason
+---
+id: retaliation defense
+question: |
+  % if person_answering == "tenant":
+  Is your landlord evicting you because you complained?
+  % else: 
+  Is the tenant's landlord evicting them because they complained?
+  % endif
+subquestion: |
+  Sometimes a landlord retaliates if a tenant complains about a problem or reports a problem to authorities.
+
+fields:
+  - label: |
+      % if person_answering == "tenant":
+      Do you think the eviction is retaliation?
+      % else: 
+      Does the tenant think the eviction is retaliation?
+      % endif
+    field: landlord_retaliation
+    datatype: yesnoradio
+  - label: |
+      % if person_answering == "tenant":
+      What did you do? How did you complain?
+      % else: 
+      What did the tenant do? How did they complain?
+      % endif
+    field: landlord_retaliation_reason
+    maxlength: 200
+    show if: landlord_retaliation
+  - label: |
+      % if person_answering == "tenant":
+      Did this happen within the 90 days / 3 months before getting the termination notice?
+      % else: 
+      Did this happen within the last 90 days / 3 months before getting the termination notice?
+      % endif
+    field: landlord_retaliation_within_90days
+    datatype: yesnoradio
+    show if: landlord_retaliation
+  - label: |
+      % if person_answering == "tenant":
+      How did the landlord react? What did they say or do?
+      % else: 
+      How did the landlord react? What did they say or do?
+      % endif
+    field: landlord_retaliation_reaction
+    maxlength: 200
+    show if: landlord_retaliation
+  
+---
 
 
 ---
