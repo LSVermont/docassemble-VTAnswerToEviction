@@ -1522,11 +1522,9 @@ question: |
   Did you get a termination notice from the landlord?
 subquestion: |
   % if person_answering == "tenant":
-  Your landlord must give you a written termination notice to end your tenancy
-  before filing an eviction case. 
+  Your landlord must give you a written termination notice to end your tenancy **before** filing an eviction case. 
   % else:
-  The tenant's landlord must give the tenant a written termination notice to end their tenancy
-  before filing an eviction case.
+  The tenant's landlord must give the tenant a written termination notice to end their tenancy **before** filing an eviction case.
   % endif
 
   The termination notice might be called a:
@@ -1624,15 +1622,9 @@ fields:
   - Does the rental agreement say how much {notice} the landlord must give to the tenant?: lease_says_how_much_notice
     datatype: yesnomaybe
   - label: |
-      **Summarize the notice amount from the rental agreement.**
-      
-      For example:
-
-      you can write "30 days" or "the end of next rental period," depending on what the rental agreement says.
-
-      **Important**: If the landlord or their lawyer **mailed the termination notice** you automatically get **three extra days** added to the notice period. That's to allow for the mail to get to you. Include the three extra days in your answer below.
-    label above field: True
+      **Summarize the notice amount from the rental agreement.** For example: You can write "30 days" or "the end of next rental period," depending on what the rental agreement says. **Important**: If the landlord or their lawyer mailed the termination notice you automatically get three extra days added to the notice period. That's to allow for the mail to get to you. **If you got it by mail, also say "plus 3 days for mailing the notice"** in your answer below. Your answer:
     field: notice_required_by_lease
+    label above field: True
     datatype: area
     rows: 2
     show if: lease_says_how_much_notice

@@ -43,7 +43,7 @@ sections:
   - section_eviction_answer_you: About you
   - section_eviction_answer_other: About your landlord
   - section_eviction_answer_case: About your court case
-  - section_eviction_answer_tenancy: About your tenancy
+  #- section_eviction_answer_tenancy: About your tenancy
   - section_eviction_answer_defenses: Claims and defenses
   - review_eviction_answer: Review your answers
   - section_eviction_answer_download: Download, print, deliver and file
@@ -92,7 +92,6 @@ code: |
 
   
   motions_for_hearing
-  notice_of_hearing_attachment.enabled
   
 
   set_progress(90)
@@ -376,6 +375,8 @@ code: |
     if eviction_reason["nonpayment of rent"]:
       notice_stated_more_charges_than_rent
       notice_stated_tenant_can_cure_by_paying
+      if cares_act_attached_to_complaint and cares_act_rental_unit:
+        cares_act_got_30_days
     if rent_is_subsidized:
       subsidized_notice_sent_to_housing_authority
       subsidized_notice_includes_vawa_notice
@@ -391,9 +392,6 @@ code: |
       subsidized_complaint_includes_hap_tenancy_addendum
     if not lease_attached:
       petition_states_terms_of_lease
-
-    if cares_act_attached_to_complaint and cares_act_rental_unit:
-      cares_act_got_30_days
   
     motion_to_dismiss_logic
 
@@ -446,11 +444,9 @@ code: |
     
   other_parties.gather()
 
-  ######## About your tenancy
-  nav.set_section("section_eviction_answer_tenancy")  
-  rent_is_subsidized
-  
-  set_progress(25)
+
+
+
 
   
 
@@ -567,16 +563,17 @@ code: |
   if eviction_reason["nonpayment of rent"]:
     motion_to_dismiss_attachment.enabled = got_notice_to_terminate and notice_stated_more_charges_than_rent
     motion_to_dismiss_attachment.enabled = got_notice_to_terminate and not notice_stated_tenant_can_cure_by_paying
+    motion_to_dismiss_attachment.enabled = not cares_act_attached_to_complaint
+  
+  if defined("termination_of_tenancy_date"):
+    motion_to_dismiss_attachment.enabled = petition_date < termination_of_tenancy_date
 
-  motion_to_dismiss_attachment.enabled = petition_date < termination_of_tenancy_date
-
-  motion_to_dismiss_attachment.enabled = (petition_date - termination_of_tenancy_date).days < 61
+    motion_to_dismiss_attachment.enabled = (petition_date - termination_of_tenancy_date).days < 61
 
   motion_to_dismiss_attachment.enabled = not tenant_got_summons
 
   motion_to_dismiss_attachment.enabled = not summons_service_delivered_to_user and not summons_service_delivered_to_adult
 
-  motion_to_dismiss_attachment.enabled = not cares_act_attached_to_complaint 
   
   motion_to_dismiss_logic = True
 ---
@@ -997,6 +994,7 @@ code: |
   if motion_to_dismiss_attachment.enabled and "Motion to Dismiss" not in motions_for_hearing_temp:
     motions_for_hearing_temp.append("Motion to Dismiss")
   motions_for_hearing = motions_for_hearing_temp
+---
 #  if motion_to_set_aside_attachment.enabled and "Motion to Set Aside" not in motions_for_hearing_temp:
 #    motions_for_hearing_temp.append("Motion to Set Aside")
 #  if eviction_motion_for_leave_attachment.enabled and "Motion for Leave to File Responsive Pleadings" not in motions_for_hearing_temp:

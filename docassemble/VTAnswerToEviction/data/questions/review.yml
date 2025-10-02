@@ -67,6 +67,9 @@ content: |
   % if defense_breach_of_habitability:
   ${ collapse_template(defense_breach_of_habitability_template) }
   % endif
+  % if defense_retaliation:
+  ${ collapse_template(defense_retaliation_template) }
+  % endif
   % if defense_foreclosure:
   ${ collapse_template(defense_foreclosure_template) }
   % endif
@@ -365,6 +368,17 @@ content: |
   For example, the landlord has let the building run down and has not fixed major problems such as lack of running water, even after being notified of such problems. The tenant should ask the judge to let the tenant stay and either continue to pay a lower rent, make the landlord pay the tenant for damages caused by the landlord’s failure to make needed repairs or excuse the tenant from paying all, or part of, the back rent owed. The tenant will need proof such as photos, letters to the tenant's landlord asking for repairs, copies of code violation reports or witnesses such as the building inspector. In some cases, the court may ask for proof that the tenant has set aside the money the tenant did not pay.
   % endif
 ---
+id: retaliation defense template
+template: defense_retaliation_template
+subject: | 
+  Landlord has retaliated against the tenant
+content: |
+  % if person_answering == "tenant":
+  For example, you complained about the condition of your rental unit or building. They then started an eviction against you.
+  % else:
+  For example, the tenant complained about the condition of their rental unit or building. The landlord then started an eviction against the tenant.
+  % endif
+---
 id: defense_new_owner_failed_to_provide_notice_of_sale_template
 template: defense_new_owner_failed_to_provide_notice_of_sale_template
 subject: | 
@@ -627,6 +641,7 @@ review:
         - defense_breach_of_cqe
         - defense_estoppel_illegality
         - defense_breach_of_habitability
+        - defense_retaliation
         - defense_foreclosure
         - defense_new_owner_failed_to_provide_notice_of_sale
         - defense_unrepresented_corporation
@@ -1387,6 +1402,28 @@ review:
       For example, the landlord has let the building run down and has not fixed major problems such as lack of running water, even after being notified of such problems. The tenant should ask the judge to let the tenant stay and either continue to pay a lower rent, make the landlord pay the tenant for damages caused by the landlord’s failure to make needed repairs or excuse the tenant from paying all, or part of, the back rent owed. The tenant will need proof such as photos, letters to the tenant's landlord asking for repairs, copies of code violation reports or witnesses such as the building inspector. In some cases, the court may ask for proof that the tenant has set aside the money the tenant did not pay.
       % endif
     show if: defense_breach_of_habitability
+  - raw html: |
+      ${ end_accordion() }
+
+      
+  - raw html: |
+      ${ start_accordion('Landlord has retaliated against the tenant') }
+    show if: defense_retaliation
+  - Edit:
+      - landlord_retaliation
+      - recompute:
+        - defense_retaliation
+    button: |
+      % if person_answering == "tenant":
+      For example, you complained about the condition of your rental unit or building. They then started an eviction against you.
+      % else:
+      For example, the tenant complained about the condition of their rental unit or building. The landlord then started an eviction against the tenant.
+      % endif
+    show if: defense_retaliation
+  - raw html: |
+      ${ end_accordion() }
+    show if: defense_retaliation
+    
   - Edit:
       - warranty_breaches
       - recompute:
@@ -1628,12 +1665,14 @@ review:
       <strong> ${ word(yesno(defense_breach_not_material)) }</strong>
     show if: defense_ud_did_not_violate_lease
   - raw html: |
-      ${ end_accordion() }
+      ${ end_accordion() }  
     show if: defense_ud_did_not_violate_lease
   - raw html: |
-      ${ next_accordion('Eviction defenses not included in your Answer', showing=False) }
+      ${ start_accordion('Eviction defenses not included in your Answer', showing=False) }
   - note: | 
-      Based on your answers, the following eviction defenses do not apply in your case.  These defenses are not included in your Answer.
+      Based on your answers, the following eviction defenses do not apply in your case.  These defenses are **not** included in your Answer.
+  - raw html: |
+      ${ end_accordion() }  
   - raw html: |
       ${ start_accordion('Landlord discriminated against the Tenant in violation of state and federal law') }
     show if: not defense_discrimination
@@ -2239,6 +2278,7 @@ review:
       - recompute:
         - landlord_problems_section
         - defense_breach_of_habitability
+        - defense_retaliation
         - defense_logic
     button: |
       Problems Landlord Failed to Repair:
@@ -2262,6 +2302,7 @@ review:
       - notice_of_breach_to_landlord
       - recompute:
         - defense_breach_of_habitability
+        - defense_retaliation
         - defense_logic
     button: |
       % if person_answering == "tenant":
@@ -2274,6 +2315,23 @@ review:
   - raw html: |
       ${ end_accordion() }
     show if: not defense_breach_of_habitability
+  - raw html: |
+      ${ start_accordion('Landlord has retaliated against the tenant') }
+    show if: not defense_retaliation
+  - Edit:
+      - landlord_retaliation
+      - recompute:
+        - defense_retaliation
+    button: |
+      % if person_answering == "tenant":
+      For example, you complained about the condition of your rental unit or building. They then started an eviction against you.
+      % else:
+      For example, the tenant complained about the condition of their rental unit or building. The landlord then started an eviction against the tenant.
+      % endif
+    show if: not defense_retaliation
+  - raw html: |
+      ${ end_accordion() }
+    show if: not defense_retaliation
   - raw html: |
       ${ start_accordion('Landlord is estopped from enforcement of the lease because it has violated Vermont law') }
     show if: not defense_estoppel_illegality
@@ -2481,27 +2539,6 @@ review:
   - raw html: |
       ${ end_accordion() }
     show if: not defense_ud_did_not_violate_lease
-
-  - raw html: |
-      ${ start_accordion('Landlord brought this eviction as retaliation after I complained') }
-      ${ end_accordion() }
-  - raw html: |
-      ${ start_accordion('Waiver - a new tenancy was created or my landlord said I could stay') }
-      ${ end_accordion() }
-  - raw html: |
-      ${ start_accordion('Other affirmative defense') }
-      ${ end_accordion() }
-  - raw html: |
-      ${ end_accordion() }
-
-
-      
-
-
-
-
-
-
 ---
 id: users.revisit
 continue button field: users.revisit
