@@ -812,7 +812,7 @@ code: |
 id: basic questions intro screen
 decoration: form-lineal
 question: | 
-  **DRAFT WE'RE CUSTOMIZING FOR VT --- ${interview_short_title} in Vermont**
+  **DRAFT --- ${interview_short_title} in Vermont**
 subquestion: |   
   <p>${ intro_vtcourtforms_3_steps }</p>
   
