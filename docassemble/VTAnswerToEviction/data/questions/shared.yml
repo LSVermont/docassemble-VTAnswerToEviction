@@ -90,11 +90,11 @@ code: |
 ---
 id: landlord_doc_name
 code: |
-  landlord_doc_name = "Plaintiff"
+  landlord_doc_name = "plaintiff"
 ---
 id: tenant_doc_name
 code: |
-  tenant_doc_name = "Defendant"
+  tenant_doc_name = "defendant"
 ---
 id: about AssemblyLine project
 event: about_this_interview
@@ -1571,7 +1571,13 @@ decoration: file-signature
 question: |
   Your documents are almost ready
 subquestion: |
+  % if len(users) > 1:
   How do you want to sign them?
+
+  FYI: You can sign online if you wish. The other defendants will sign by hand on the completed document.
+  % else:
+  How do you want to sign them?
+  % endif
 fields: 
   - I will sign: signature_choice
     input type: radio

@@ -52,6 +52,9 @@ content: |
   % if defense_settlement:
   ${ collapse_template(defense_settlement_template) }
   % endif
+  % if defense_waiver:
+  ${ collapse_template(defense_waiver_template) }
+  % endif
   % if defense_lease_signed_under_duress:
   ${ collapse_template(defense_lease_signed_under_duress_template) }
   % endif
@@ -368,6 +371,17 @@ content: |
   For example, the landlord has let the building run down and has not fixed major problems such as lack of running water, even after being notified of such problems. The tenant should ask the judge to let the tenant stay and either continue to pay a lower rent, make the landlord pay the tenant for damages caused by the landlord’s failure to make needed repairs or excuse the tenant from paying all, or part of, the back rent owed. The tenant will need proof such as photos, letters to the tenant's landlord asking for repairs, copies of code violation reports or witnesses such as the building inspector. In some cases, the court may ask for proof that the tenant has set aside the money the tenant did not pay.
   % endif
 ---
+id: waiver defense template
+template: defense_waiver_template
+subject: | 
+  Waiver: Landlord took action to indicate they are giving up eviction claim
+content: |
+  % if person_answering == "tenant":
+  For example, the landlord withdrew or cancelled their notice of termination; or they signed a new lease with you; or they sent you a notice to increase your rent.
+  % else:
+  For example, the landlord withdrew or cancelled their notice of termination; or they signed a new lease with the tenant; or they sent the tenant a notice to increase their rent.
+  % endif
+---
 id: retaliation defense template
 template: defense_retaliation_template
 subject: | 
@@ -639,6 +653,7 @@ review:
         - defense_breach_of_cqe
         - defense_estoppel_illegality
         - defense_breach_of_habitability
+        - defense_waiver
         - defense_retaliation
         - defense_foreclosure
         - defense_new_owner_failed_to_provide_notice_of_sale
@@ -1403,7 +1418,24 @@ review:
   - raw html: |
       ${ end_accordion() }
 
-      
+  - raw html: |
+      ${ start_accordion('Waiver: Landlord took action to indicate they are giving up eviction claim') }
+    show if: defense_waiver
+  - Edit:
+      - waiver_withdrawal
+      - recompute:
+        - defense_waiver
+    button: |
+      % if person_answering == "tenant":
+        For example, the landlord withdrew or cancelled their notice of termination; or they signed a new lease with you; or they sent you a notice to increase your rent.
+      % else:
+        For example, the landlord withdrew or cancelled their notice of termination; or they signed a new lease with the tenant; or they sent the tenant a notice to increase their rent.
+      % endif
+    show if: defense_waiver
+  - raw html: |
+      ${ end_accordion() }
+    show if: defense_waiver
+  
   - raw html: |
       ${ start_accordion('Landlord has retaliated against the tenant') }
     show if: defense_retaliation
@@ -2313,6 +2345,25 @@ review:
   - raw html: |
       ${ end_accordion() }
     show if: not defense_breach_of_habitability
+
+  - raw html: |
+      ${ start_accordion('Waiver: Landlord took action to indicate they are giving up eviction claim') }
+    show if: not defense_waiver
+  - Edit:
+      - waiver_withdrawal
+      - recompute:
+        - defense_waiver
+    button: |
+      % if person_answering == "tenant":
+        For example, the landlord withdrew or cancelled their notice of termination; or they signed a new lease with you; or they sent you a notice to increase your rent.
+      % else:
+        For example, the landlord withdrew or cancelled their notice of termination; or they signed a new lease with the tenant; or they sent the tenant a notice to increase their rent.
+      % endif
+    show if: not defense_waiver
+  - raw html: |
+      ${ end_accordion() }
+    show if: not defense_waiver
+    
   - raw html: |
       ${ start_accordion('Landlord has retaliated against the tenant') }
     show if: not defense_retaliation

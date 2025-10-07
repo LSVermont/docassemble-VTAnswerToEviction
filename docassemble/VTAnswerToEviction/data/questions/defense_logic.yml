@@ -21,6 +21,7 @@ code: |
     defense_rent_payment
     defense_excessive_rent_for_subsidized_housing
   defense_settlement
+  defense_waiver
   defense_lease_signed_under_duress
   defense_fraud_lease
   if eviction_reason["nonpayment of rent"]:
@@ -55,6 +56,7 @@ depends on:
   - defense_rent_payment
   - defense_excessive_rent_for_subsidized_housing
   - defense_settlement
+  - defense_waiver
   - defense_lease_signed_under_duress
   - defense_fraud_lease
   - defense_liquidated_damages_late_fees
@@ -71,7 +73,7 @@ depends on:
   - defense_termination_notice_required_by_law
   - defense_failure_to_terminate
 code: |
-  any_defense_true = defense_vawa or defense_reasonable_accommodation or defense_discrimination or defense_ll_refused_section_8 or defense_rent_pleading_requirement or defense_lease_not_attached or defense_tender_refused or defense_rent_payment or defense_excessive_rent_for_subsidized_housing or defense_settlement or defense_lease_signed_under_duress or defense_fraud_lease or defense_liquidated_damages_late_fees or defense_breach_of_habitability or defense_breach_of_cqe or defense_retaliation or defense_estoppel_illegality or defense_foreclosure or defense_new_owner_failed_to_provide_notice_of_sale or defense_unrepresented_corporation or defense_ud_no_written_notice or defense_ud_no_rental_period_notice or defense_ud_lease_requirements or defense_termination_notice_required_by_law or  defense_failure_to_terminate
+  any_defense_true = defense_vawa or defense_reasonable_accommodation or defense_discrimination or defense_ll_refused_section_8 or defense_rent_pleading_requirement or defense_lease_not_attached or defense_tender_refused or defense_rent_payment or defense_excessive_rent_for_subsidized_housing or defense_settlement or defense_waiver or defense_lease_signed_under_duress or defense_fraud_lease or defense_liquidated_damages_late_fees or defense_breach_of_habitability or defense_breach_of_cqe or defense_retaliation or defense_estoppel_illegality or defense_foreclosure or defense_new_owner_failed_to_provide_notice_of_sale or defense_unrepresented_corporation or defense_ud_no_written_notice or defense_ud_no_rental_period_notice or defense_ud_lease_requirements or defense_termination_notice_required_by_law or defense_failure_to_terminate
 ---
 depends on:
   - defense_no_breach
@@ -212,7 +214,17 @@ depends on:
   - landlord_agreement
   - tenant_compliance_with_agreement
 ---
-
+id: waiver defense logic
+code: |
+  if waiver_withdrawal or waiver_new_lease or waiver_rent_increase:
+    defense_waiver = True
+  else:
+    defense_waiver = False
+depends on:
+  - waiver_withdrawal
+  - waiver_new_lease
+  - waiver_rent_increase
+---
 
 
 
@@ -347,6 +359,68 @@ fields:
     field: tenant_compliance_with_agreement
     datatype: yesnoradio
     show if: landlord_agreement
+---
+id: waiver
+question: |
+  % if person_answering == "tenant":
+  Did your landlord take one of these actions?
+  % else: 
+  Did the landlord take one of these actions?
+  % endif
+subquestion: |
+  If so, you may have a defense called a "waiver."
+fields:
+  - label: |
+      % if person_answering == "tenant":
+      Did the landlord write that they are formally withdrawing the notice of termination and you can stay in the rental unit?
+      % else: 
+      Did the landlord write that they are formally withdrawing the notice of termination and the tenant can stay in the rental unit?
+      % endif
+    field: waiver_withdrawal
+    datatype: yesnoradio
+  - label: |
+      % if person_answering == "tenant":
+      When did you get that withdrawal notice?
+      % else: 
+      When did they get that withdrawal notice?
+      % endif
+    field: waiver_withdrawal_date
+    datatype: date
+    show if: waiver_withdrawal
+  - label: |
+      % if person_answering == "tenant":
+      After sending the termination notice, did the landlord sign a new lease with you?
+      % else: 
+      After sending the termination notice, did the landlord sign a new lease with the tenant?
+      % endif
+    field: waiver_new_lease
+    datatype: yesnoradio
+  - label: |
+      % if person_answering == "tenant":
+      When did you sign the new lease?
+      % else: 
+      When did they sign the new lease?
+      % endif
+    field: waiver_new_lease_date
+    datatype: date
+    show if: waiver_new_lease
+  - label: |
+      % if person_answering == "tenant":
+      After sending the termination notice, did the landlord send a notice to increase your rent?
+      % else: 
+      After sending the termination notice, did the landlord send a notice to increase the rent?
+      % endif
+    field: waiver_rent_increase
+    datatype: yesnoradio
+  - label: |
+      % if person_answering == "tenant":
+      When did you get that notice?
+      % else: 
+      When did they get that notice?
+      % endif
+    field: waiver_rent_increase_date
+    datatype: date
+    show if: waiver_rent_increase
 ---
 id: unfair duress defense logic
 code: |

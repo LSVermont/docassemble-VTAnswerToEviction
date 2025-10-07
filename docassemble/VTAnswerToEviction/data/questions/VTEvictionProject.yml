@@ -220,6 +220,10 @@ code: |
     temp_defenses_list.append("Rent Payment")
   if defense_settlement and "Settlement" not in temp_defenses_list:
     temp_defenses_list.append("Settlement")
+  if defense_waiver and "Waiver" not in temp_defenses_list:
+    temp_defenses_list.append("Waiver")
+  if defense_retaliation and "Retaliation" not in temp_defenses_list:
+    temp_defenses_list.append("Retaliation")
   if defense_lease_signed_under_duress and "Lease Signed Under Duress" not in temp_defenses_list:
     temp_defenses_list.append("Lease Signed Under Duress")
   if defense_fraud_lease and "Fraud in the inducement of the rental agreement" not in temp_defenses_list:
