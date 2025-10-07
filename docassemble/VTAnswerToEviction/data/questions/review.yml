@@ -143,7 +143,7 @@ content: |
 id: defense_failure_to_terminate_template
 template: defense_failure_to_terminate_template
 subject: |
-  Landlord did not properly terminate the tenancy in accordance with VSA § xxxx
+  Landlord did not properly terminate the tenancy in accordance with 9 V.S.A. § 4667
 content: |
   A landlord must give proper notice to terminate a lease.
 ---
@@ -198,7 +198,7 @@ content: |
   
    - a claim that the landlord demanded rent from you
   % endif
-  % if trial_court.circuit == 21 and not petition_separates_nonrent:
+  % if not petition_separates_nonrent:
   
    - rent charges that are separated from other charges
   % endif
@@ -406,8 +406,6 @@ review:
   - Edit:
       - users.revisit
       - recompute:
-        - trial_court.circuit
-        - trial_court.classification
         - defense_rent_pleading_requirement
         - defense_new_owner_failed_to_provide_notice_of_sale
         - defense_logic
@@ -1521,7 +1519,7 @@ review:
       ${ end_accordion() }
     show if: defense_estoppel_illegality
   - raw html: |
-      ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with VSA § xxxx') }
+      ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with 9 V.S.A. § 4667') }
     show if: defense_failure_to_terminate
   - note: |
       A landlord must give proper notice to evict.
@@ -2389,7 +2387,7 @@ review:
       ${ end_accordion() }
     show if: not defense_estoppel_illegality
   - raw html: |
-      ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with V.S.A. § xxxx') }
+      ${ start_accordion('Landlord did not properly terminate the tenancy in accordance with 9 V.S.A. § 4667') }
     show if: not defense_failure_to_terminate
   - note: |
       A landlord must give proper notice to evict.

@@ -86,17 +86,12 @@ code: |
   review_eviction_answer
   track_review
 
-  
   precheck_items
-  
-
   
   motions_for_hearing
   
-
   set_progress(90)
   track_discovery
-
 
   signpost_service_of_process
   nav.set_section("section_eviction_answer_download")  
