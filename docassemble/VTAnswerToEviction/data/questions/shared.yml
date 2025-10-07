@@ -1536,11 +1536,6 @@ continue button field: eviction_defender_preview_question
 
 #################### SIGNATURE ####################
 ---
-id: signature fields set to list
-code: |
-  signature_fields = []
-
----
 id: signing your forms
 question: |
   Attestation and signature
@@ -1563,6 +1558,38 @@ fields:
   -  note: |
        You can change this date later if you want.
      show if: attestation
+---
+############################# SIGNATURE #############################
+---
+id: User signature
+question: |
+  User signature
+continue button field: User_signature
+---
+id: signature choice
+decoration: file-signature
+question: |
+  Your documents are almost ready
+subquestion: |
+  How do you want to sign them?
+fields: 
+  - I will sign: signature_choice
+    input type: radio
+    choices:
+      - On my computer or phone: this_device
+    show if:
+      code: |
+        al_form_requires_digital_signature
+  - I will sign: signature_choice
+    input type: radio
+    choices:
+      - On my computer or phone: this_device
+      - On the paper with a pen after I print the documents: sign_after_printing
+    show if:
+      code: |
+        not al_form_requires_digital_signature
+continue button field: saw_signature_choice    
+---
 ---
 id: Placeholder for addressses
 code: |

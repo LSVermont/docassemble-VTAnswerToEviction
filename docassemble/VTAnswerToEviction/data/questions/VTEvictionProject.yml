@@ -64,6 +64,11 @@ id:  user role
 code: |
   user_role = user_ask_role = "defendant"
 ---
+id: This adds the signature feature to the interview
+code: |
+  signature_fields = ['users[0].signature']
+---
+
 ###################### Main order ######################
 id: main order
 mandatory: True
@@ -102,6 +107,8 @@ code: |
     other_parties[0].service_address.address
 
   signature_date
+  al_form_requires_digital_signature = False
+  basic_questions_signature_flow
   docket_review_conclusion
   set_progress(100)
   store_variables_snapshot(
