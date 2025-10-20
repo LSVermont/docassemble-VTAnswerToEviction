@@ -1596,6 +1596,8 @@ review:
     show if: termination_notice_required_by_law
   - Edit:
       - got_notice_to_terminate
+      - termination_of_tenancy_date
+      - received_notice_date
       - recompute:
         - defense_failure_to_terminate
         - defense_ud_no_written_notice
