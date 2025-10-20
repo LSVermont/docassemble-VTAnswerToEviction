@@ -1582,6 +1582,11 @@ code: |
   else:
     petition_alleges_nonrent = True
 ---
+
+
+
+################## DID TENANT GET PROPER NOTICE ###################
+---
 id: notice to terminate
 question: |
   Did you get a termination notice from the landlord?
@@ -1716,6 +1721,28 @@ fields:
     field: landlord_gave_notice_required_by_lease
     datatype: yesnomaybe
     show if: lease_says_how_much_notice
+---
+code: |
+  termination_of_tenancy_date - received_notice_date == days_notice
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ---
 id: notice must say tenant can cure by paying all
 question: |
