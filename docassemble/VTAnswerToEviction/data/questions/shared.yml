@@ -727,10 +727,10 @@ subquestion: |
   [CENTER]
   [FILE VTsummons.png, 60%]
  
-  The Complaint, which should be stamped by the court, may look like this redacted example:  NEED TO DO THE VT VERSION
+  The Complaint, which should be stamped by the court, may look like this redacted example:
  
   [CENTER]
-  [FILE ComplaintForm.png, 60%]
+  [FILE VTcomplaint.png, 60%]
   
 fields:
   - label: |
@@ -774,17 +774,17 @@ question: |
 fields:
   - label: |
       % if person_answering == "tenant":
-      Did a sheriff or a professional 'process server' hand you the Summons and Complaint papers directly?
+      Did a sheriff or a person called a 'process server' hand you the Summons and Complaint papers directly?
       % else: 
-      Did a sheriff or a professional 'process server' hand the tenant the Summons and Complaint papers directly?
+      Did a sheriff or a person called a 'process server' hand the tenant the Summons and Complaint papers directly?
       % endif
     field: summons_service_delivered_to_user
     datatype: yesnoradio
   - label: |
       % if person_answering == "tenant":
-      Did a sheriff or a professional 'process server' leave the Summons and Complaint papers with someone at your home who is over the age of 18?
+      Did a sheriff or a person called a 'process server' leave the Summons and Complaint papers with someone at your home who is over the age of 18?
       % else: 
-      Did a sheriff or a professional 'process server' leave the Summons and Complaint papers with someone at the tenant's home who is over the age of 18?
+      Did a sheriff or a person called a 'process server' leave the Summons and Complaint papers with someone at the tenant's home who is over the age of 18?
       % endif
     field: summons_service_delivered_to_adult
     datatype: yesnoradio

@@ -1873,10 +1873,12 @@ fields:
     datatype: yesnoradio
   - "Did the landlord attach documentation and certify compliance with the 30 days' notice of the CARES Act?": cares_act_documentation_got_30_days
     datatype: yesnoradio
-    show if: cares_act_got_30_days
+    js show if: |
+      val("cares_act_got_30_days") == true
   - "Did the landlord attach documentation and certify compliance with the 30 days' notice of the CARES Act?": cares_act_documentation_not_30_days
     datatype: yesnoradio
-    show if: not cares_act_got_30_days
+    js show if: |
+      val("cares_act_got_30_days") == false
 ---
 
 
