@@ -191,14 +191,14 @@ subquestion: |
   In your Answer, you must reply to each allegation.
   
   On the Complaint from the landlord, look at the **${ ordinal(i) }** allegation.
+
+  If you don't know, it's OK to select "I don't know if this is true."
 fields:
   - How do you reply to this allegation?: allegation_answers[i].choice
     datatype: radio
     code: |
       response_options
-
-  - note: |
-      If you don't know, it's OK to select "I don't know if this is true."
+      
   - note: |
       Explain what you disagree with. 
       
@@ -387,7 +387,7 @@ id: Landlord representation
 question: |
   Does ${ other_parties[i] } have a lawyer?
 subquestion: |
-    If the landlord is represented by an attorney, then the attorney's name and address will be found on the court papers where???.
+    If the landlord is represented by an attorney, then the attorney's name and address will be found at the bottom of the Complaint.
 
     You can check the courts' public portal if you need to.
 fields:
@@ -585,7 +585,7 @@ question: |
 subquestion: |
   Look at the Summons and Complaint, and write the name of the ${ ordinal(i) } "Plaintiff" exactly as it is written on the Summons and Complaint.   
     
-  If you don't enter the landlord's name as seen on the court papers, it might be a bit tricky for the court staff to put your Answer in the right place. If you need to, use the courts' public portal to find how to spell their name or company name.
+  If you don't enter the landlord's name as seen on the court papers, it might be a hard for the court staff to put your Answer in the right place. If you need to, use the courts' public portal to find how to spell their name or company name.
 
   [FILE VTsummons_plaintiffs.png, 100%]
 
@@ -722,12 +722,12 @@ question: |
   Did the tenant get a Summons and Complaint?
   % endif
 subquestion: |
-  The Summons, which should be stamped by the court, may look like this redacted example:
+  The Summons, which should be stamped by the court near the top, may look like this redacted example:
  
   [CENTER]
   [FILE VTsummons.png, 60%]
  
-  The Complaint, which should be stamped by the court, may look like this redacted example:
+  The Complaint, which should be stamped by the court near the top, may look like this redacted example:
  
   [CENTER]
   [FILE VTcomplaint.png, 60%]
@@ -735,9 +735,9 @@ subquestion: |
 fields:
   - label: |
       % if person_answering == "tenant":
-      I got a copy of the Summons and Complaint.
+      I got a Summons and Complaint.
       % else:
-      Did the tenant get a copy of the Summons and Complaint?
+      Did the tenant get a Summons and Complaint?
       % endif
     field: tenant_got_summons
     datatype: yesnomaybe
@@ -792,9 +792,9 @@ fields:
       val("summons_service_delivered_to_user") == false
   - label: |
       % if person_answering == "tenant":
-      Was the Summons and Complaint posted at your door or in a prominent location at the rental property?"
+      Was the Summons and Complaint posted at your door or in a prominent location at the rental unit?"
       % else: 
-      Was the Summons and Complaint posted at the tenant's door or in a prominent location at the rental property?"
+      Was the Summons and Complaint posted at the tenant's door or in a prominent location at the rental unit?"
       % endif
     field: summons_service_posted
     datatype: yesnoradio
@@ -1084,12 +1084,12 @@ objects:
 id: rental address
 question: |
   % if person_answering == "tenant":
-  What is the address of your rental property?
+  What is the address of your rental unit?
   % else:
-  What is the address of the tenant's rental property?
+  What is the address of the tenant's rental unit?
   % endif
 fields:
-  - Rental property address: rental_address
+  - Rental unit address: rental_address
     datatype: object_radio
     default: 
       - users[0].address if defined(users[0].address.attr_name("address")) else None

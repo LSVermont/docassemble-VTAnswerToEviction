@@ -378,6 +378,8 @@ code: |
     received_notice_date
     if lease_says_how_much_notice:
       landlord_gave_notice_required_by_lease
+    else:
+      landlord_gave_notice_required_by_lease = False
     if eviction_reason["nonpayment of rent"]:
       notice_stated_more_charges_than_rent
       notice_stated_tenant_can_cure_by_paying
@@ -822,7 +824,7 @@ question: |
 subquestion: |   
   <p>${ intro_vtcourtforms_3_steps }</p>
   
-  <i class="fas fa-file-text fa-2x"></i> This tool is used by residents who got a Summons and Complaint for eviction in Vermont.
+  <i class="fas fa-file-text fa-2x"></i> This tool is used by tenants who got a Summons and Complaint for eviction in Vermont.
   
   Depending on your responses, this tool will produce a completed eviction Answer, and -- in some cases -- a Motion to Dismiss the case.
   
